@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Энергодетектив: Тайна невидимой энергии — образовательная игра-детектив об энергосбережении. Энергомарафон 2026–2027.">
+  <meta name="theme-color" content="#0b1424">
+  <title>Энергодетектив: Тайна невидимой энергии</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/puzzles.css">
+  <link rel="stylesheet" href="css/events.css">
+</head>
+<body>
+  <!-- иконки -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24"><path d="M14 4a2 2 0 0 0-4 0v10.5a4 4 0 1 0 4 0z"/><path d="M12 10v7"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4-4.6-4.5 6.4-.9z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-journal" viewBox="0 0 24 24"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM8 8h7M8 12h7M8 16h4"/></symbol>
+    <symbol id="i-clue" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v8H6z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M7 4v16l13-8z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18 9 12l6-6"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 1.5-4S9 10 10.5 10C10.5 6 12 2 12 2z"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+    <symbol id="i-test" viewBox="0 0 24 24"><path d="M9 3h6v3H9zM15 4.5h3V21H6V4.5h3"/><path d="m9 13 2 2 4-4"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h4"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7M9 8h3"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
+    <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="4"/><path d="M6 16l4-7h6l2 7M10 9 8 6H6M16 9l-1-3h2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+
+  <!-- хэдер -->
+  <header class="topbar">
+    <a class="logo" href="#" data-go="menu" aria-label="Энергодетектив — в главное меню">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="M20 20l8 8"/><path d="M14 7l-4 7h4l-1 5 4-7h-4z" class="logo-bolt"/></svg>
+      <span>Энерго<b>детектив</b></span>
+    </a>
+    <p class="topbar-case" id="topbar-case" hidden></p>
+    <nav class="topbar-nav" aria-label="Быстрые действия">
+      <button class="icon-btn" type="button" data-go="map" aria-label="Карта города"><svg class="ico"><use href="#i-map"/></svg></button>
+      <button class="icon-btn" type="button" data-go="archive" aria-label="Архив открытий"><svg class="ico"><use href="#i-archive"/></svg></button>
+      <button class="icon-btn" type="button" id="btn-sound" aria-label="Звук" aria-pressed="true"><svg class="ico"><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" type="button" data-open="dlg-help" aria-label="Как играть"><svg class="ico"><use href="#i-help"/></svg></button>
+      <button class="icon-btn" type="button" data-open="dlg-settings" aria-label="Настройки"><svg class="ico"><use href="#i-gear"/></svg></button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- главное меню -->
+    <section class="screen screen-menu is-active" id="screen-menu" aria-labelledby="menu-title">
+      <div class="menu-art" id="menu-art" aria-hidden="true"></div>
+      <div class="menu-panel">
+        <h1 class="menu-title" id="menu-title"><span>Энерго</span>детектив</h1>
+        <p class="menu-sub">Тайна невидимой энергии</p>
+        <button class="profile-chip" type="button" id="btn-profile" aria-haspopup="dialog">
+          <svg class="ico"><use href="#i-user"/></svg><span>Детектив: <b id="profile-name">без имени</b></span><small>сменить</small>
+        </button>
+        <p class="menu-text">Стань сотрудником агентства энергодетективов. Найди с помощью сканера ЭС-01 скрытые потери энергии и разберись, где они настоящие, а где — ложная тревога.</p>
+        <nav class="menu-actions" aria-label="Главное меню">
+          <button class="btn btn-primary btn-lg" type="button" id="btn-play"><svg class="ico"><use href="#i-play"/></svg>Играть</button>
+          <button class="btn btn-lg" type="button" id="btn-continue" hidden>Продолжить дело</button>
+          <button class="btn" type="button" data-go="archive"><svg class="ico"><use href="#i-archive"/></svg>Архив открытий</button>
+          <button class="btn" type="button" id="btn-quiz"><svg class="ico"><use href="#i-test"/></svg>Тест знаний</button>
+          <button class="btn" type="button" data-open="dlg-help"><svg class="ico"><use href="#i-help"/></svg>Как играть</button>
+          <a class="btn btn-ghost" href="teacher.html"><svg class="ico"><use href="#i-journal"/></svg>Для педагога</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- карта города -->
+    <section class="screen screen-map" id="screen-map" aria-labelledby="map-title">
+      <header class="screen-head">
+        <button class="icon-btn" type="button" data-go="menu" aria-label="Назад в меню"><svg class="ico"><use href="#i-back"/></svg></button>
+        <div>
+          <h2 id="map-title">Карта Энергограда</h2>
+          <p>Выбери дело. Новые расследования открываются по мере работы агентства.</p>
+        </div>
+      </header>
+      <p class="map-quiz" id="map-quiz" hidden>
+        <svg class="ico"><use href="#i-test"/></svg>
+        <span>Сначала проверь себя: 7 вопросов за минуту. После игры пройдёшь второй тест и увидишь, на сколько вырос.</span>
+        <button class="btn btn-sm btn-primary" type="button" id="map-quiz-btn">Тест до игры</button>
+      </p>
+      <div class="map-wrap" id="map"></div>
+      <ul class="case-list" id="case-list" aria-label="Список дел"></ul>
+
+      <!-- городские акции -->
+      <section class="events" id="events" aria-labelledby="events-title">
+        <header class="events-head">
+          <h3 id="events-title"><svg class="ico"><use href="#i-calendar"/></svg>Городские акции</h3>
+          <p id="events-sub">Реальные даты календаря — особые задания в Энергограде.</p>
+        </header>
+        <ul class="events-list" id="events-list"></ul>
+      </section>
+    </section>
+
+    <!-- экран игры -->
+    <section class="screen screen-game" id="screen-game" aria-label="Расследование">
+      <div class="game">
+        <!-- инструменты слева -->
+        <aside class="tools panel" aria-label="Энергосканер ЭС-01">
+          <h2 class="panel-title">Сканер ЭС-01</h2>
+          <div class="modes" role="radiogroup" aria-label="Режим сканера">
+            <button class="mode is-active" type="button" role="radio" aria-checked="true" data-mode="look"><svg class="ico"><use href="#i-eye"/></svg><span>Осмотр</span><kbd>1</kbd></button>
+            <button class="mode mode-electric" type="button" role="radio" aria-checked="false" data-mode="electric"><svg class="ico"><use href="#i-bolt"/></svg><span>Электро</span><kbd>2</kbd></button>
+            <button class="mode mode-thermal" type="button" role="radio" aria-checked="false" data-mode="thermal"><svg class="ico"><use href="#i-temp"/></svg><span>Тепло</span><kbd>3</kbd></button>
+          </div>
+          <button class="btn btn-hint" type="button" id="btn-hint"><svg class="ico"><use href="#i-hint"/></svg><span>Подсказка</span><small id="hint-left"></small></button>
+          <button class="btn btn-primary btn-finish" type="button" id="btn-finish" hidden><svg class="ico"><use href="#i-check"/></svg><span>Закрыть дело</span></button>
+          <button class="btn btn-journal" type="button" id="journal-toggle" aria-controls="journal" aria-expanded="false"><svg class="ico"><use href="#i-journal"/></svg><span>Журнал</span><small id="journal-count">0/6</small></button>
+          <dl class="legend">
+            <div><dt><i class="dot dot-pulse"></i></dt><dd>пульсирует — подозрительно</dd></div>
+            <div><dt><i class="dot dot-calm"></i></dt><dd>ровный свет — обычная работа</dd></div>
+            <div><dt><i class="dot dot-q">?</i></dt><dd>найдено, но ещё не исследовано</dd></div>
+            <div><dt><i class="dot dot-spark">✦</i></dt><dd>улика — ищи в режиме «Осмотр»</dd></div>
+          </dl>
+        </aside>
+
+        <!-- сцена -->
+        <section class="stage" aria-label="Локация">
+          <div class="stage-bar">
+            <nav class="rooms" id="rooms" aria-label="Комнаты"></nav>
+            <div class="timebar" id="timebar" role="radiogroup" aria-label="Время суток" hidden></div>
+          </div>
+          <div class="scene" id="scene" data-mode="look">
+            <div class="scene-hud" aria-hidden="true">
+              <span class="hud-label" id="hud-label">ЭС-01 · ОСМОТР</span>
+              <i class="hud-corner tl"></i><i class="hud-corner tr"></i><i class="hud-corner bl"></i><i class="hud-corner br"></i>
+              <i class="scan-line" id="scan-line"></i>
+            </div>
+            <!-- подпись осмотра и искра живут внутри сцены, чтобы «сверху/снизу» считалось от краёв картинки -->
+            <p class="inspect" id="inspect" role="status" hidden></p>
+            <aside class="iskra" id="iskra" aria-live="polite" hidden>
+              <div class="iskra-face" id="iskra-face"></div>
+              <div class="iskra-body">
+                <p class="iskra-name">Искра</p>
+                <p class="iskra-text" id="iskra-text"></p>
+                <div class="iskra-actions" id="iskra-actions">
+                  <button class="btn btn-sm btn-primary" type="button" id="iskra-next">Дальше</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- журнал справа -->
+        <aside class="journal panel" id="journal" aria-label="Журнал расследования">
+          <div class="journal-head">
+            <h2 class="panel-title">Журнал дела</h2>
+            <button class="icon-btn journal-close" type="button" id="journal-close" aria-label="Закрыть журнал"><svg class="ico"><use href="#i-close"/></svg></button>
+          </div>
+          <p class="goal" id="goal"></p>
+          <div class="progress" aria-live="polite">
+            <p>Обнаружено <b id="p-found">0/6</b></p>
+            <p>Устранено <b id="p-solved">0/6</b></p>
+            <div class="bar" aria-hidden="true"><i id="p-bar"></i></div>
+          </div>
+          <h3 class="journal-sub">Улики и подозрения</h3>
+          <ul class="evidence" id="evidence"></ul>
+          <h3 class="journal-sub">Энергосчётчик</h3>
+          <div class="meter">
+            <p class="meter-row meter-e"><svg class="ico"><use href="#i-bolt"/></svg><span>Электроэнергия</span><b id="m-electric">0</b><small>кВт·ч/год</small></p>
+            <p class="meter-row meter-h"><svg class="ico"><use href="#i-flame"/></svg><span>Тепло</span><b id="m-heat">0</b><small>кВт·ч/сезон</small></p>
+            <p class="meter-note">Оценки для типичных условий — расчёт в карточках архива.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- результаты -->
+    <section class="screen screen-results" id="screen-results" aria-labelledby="res-title">
+      <article class="results panel">
+        <p class="kicker" id="res-kicker">Дело закрыто</p>
+        <h2 id="res-title">Тайна раскрыта!</h2>
+        <div class="stars" id="res-stars" aria-label="Оценка"></div>
+        <dl class="res-grid" id="res-grid"></dl>
+        <p class="res-eq" id="res-eq"></p>
+        <section class="res-block">
+          <h3>Где экономия больше всего</h3>
+          <ul class="savebars" id="res-bars"></ul>
+        </section>
+        <section class="res-block">
+          <h3>Новые открытия</h3>
+          <ul class="chips" id="res-cards"></ul>
+        </section>
+        <section class="res-block" id="res-ach-block">
+          <h3>Достижения</h3>
+          <ul class="chips" id="res-ach"></ul>
+        </section>
+        <nav class="res-actions" aria-label="Что дальше">
+          <button class="btn btn-primary btn-lg" type="button" id="res-next">Следующее дело</button>
+          <button class="btn" type="button" id="res-report"><svg class="ico"><use href="#i-doc"/></svg>Акт расследования</button>
+          <button class="btn btn-gold" type="button" id="res-cert" hidden><svg class="ico"><use href="#i-trophy"/></svg>Удостоверение энергодетектива</button>
+          <button class="btn" type="button" id="res-quiz" hidden><svg class="ico"><use href="#i-test"/></svg>Тест после игры</button>
+          <button class="btn" type="button" data-go="archive"><svg class="ico"><use href="#i-archive"/></svg>Архив</button>
+          <button class="btn" type="button" data-open="dlg-checklist"><svg class="ico"><use href="#i-home"/></svg>Проверь дома</button>
+          <button class="btn btn-ghost" type="button" data-go="map"><svg class="ico"><use href="#i-map"/></svg>Карта</button>
+        </nav>
+      </article>
+    </section>
+
+    <!-- архив -->
+    <section class="screen screen-archive" id="screen-archive" aria-labelledby="arch-title">
+      <header class="screen-head">
+        <button class="icon-btn" type="button" id="archive-back" aria-label="Назад"><svg class="ico"><use href="#i-back"/></svg></button>
+        <div>
+          <h2 id="arch-title">Архив открытий</h2>
+          <p id="arch-progress">Открыто 0 из 0</p>
+        </div>
+        <button class="btn btn-sm btn-gold" type="button" id="arch-cert" hidden><svg class="ico"><use href="#i-trophy"/></svg>Удостоверение</button>
+        <button class="btn btn-sm" type="button" data-open="dlg-checklist"><svg class="ico"><use href="#i-home"/></svg>Энергодетектив дома</button>
+      </header>
+      <div class="archive" id="archive"></div>
+      <section class="achievements">
+        <h3>Достижения</h3>
+        <ul class="ach-list" id="ach-list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- модалка: брифинг -->
+  <dialog class="dlg dlg-brief" id="dlg-briefing" aria-labelledby="brief-title">
+    <article class="folder">
+      <header class="folder-head">
+        <p class="folder-num" id="brief-num">ДЕЛО №001</p>
+        <h2 id="brief-title">Странная квартира</h2>
+        <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+      </header>
+      <p class="folder-from" id="brief-from"></p>
+      <blockquote class="folder-msg" id="brief-msg"></blockquote>
+      <ul class="folder-goals" id="brief-goals"></ul>
+      <figure class="folder-quote">
+        <div class="folder-iskra" id="brief-iskra"></div>
+        <figcaption id="brief-quote"></figcaption>
+      </figure>
+      <footer class="folder-actions">
+        <button class="btn btn-primary btn-lg" type="button" id="brief-accept">Принять дело</button>
+        <button class="btn" type="button" id="brief-restart" hidden>Начать заново</button>
+        <button class="btn btn-ghost" type="button" data-close>Назад</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <!-- модалка: исследование предмета -->
+  <dialog class="dlg dlg-inv" id="dlg-investigate" aria-labelledby="inv-title">
+    <header class="dlg-head">
+      <p class="kicker" id="inv-kicker">Исследование</p>
+      <h2 id="inv-title">Предмет</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="inv-readings" id="inv-readings"></div>
+    <h3 class="inv-sub">Улики</h3>
+    <ul class="inv-evidence" id="inv-evidence"></ul>
+    <fieldset class="inv-verdict" id="inv-verdict">
+      <legend id="inv-question">Что здесь происходит?</legend>
+      <div class="inv-options" id="inv-options"></div>
+    </fieldset>
+    <p class="inv-feedback" id="inv-feedback" role="status" hidden></p>
+    <footer class="dlg-actions">
+      <button class="btn btn-primary" type="button" id="inv-fix" hidden><svg class="ico"><use href="#i-bolt"/></svg>Устранить проблему</button>
+      <button class="btn btn-ghost" type="button" data-close>Закрыть</button>
+    </footer>
+  </dialog>
+
+  <!-- модалка: головоломка -->
+  <dialog class="dlg dlg-puzzle" id="dlg-puzzle" aria-labelledby="pz-title">
+    <header class="dlg-head">
+      <p class="kicker" id="pz-kicker">Головоломка</p>
+      <h2 id="pz-title">Головоломка</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <p class="pz-intro" id="pz-intro"></p>
+    <div class="pz-body" id="pz-body"></div>
+    <p class="pz-feedback" id="pz-feedback" role="status" hidden></p>
+    <footer class="dlg-actions">
+      <button class="btn btn-ghost" type="button" id="pz-hint"><svg class="ico"><use href="#i-hint"/></svg>Подсказка</button>
+      <button class="btn" type="button" id="pz-reset"><svg class="ico"><use href="#i-reset"/></svg>Сбросить</button>
+      <button class="btn btn-primary" type="button" id="pz-check"><svg class="ico"><use href="#i-check"/></svg>Проверить</button>
+    </footer>
+    <div class="pz-success" id="pz-success" hidden><svg class="ico"><use href="#i-check"/></svg><p>Проблема устранена!</p></div>
+  </dialog>
+
+  <!-- модалка: карточка знаний -->
+  <dialog class="dlg dlg-card" id="dlg-card" aria-labelledby="card-title">
+    <article class="kcard" id="kcard">
+      <p class="kcard-cat" id="card-cat">Освещение</p>
+      <h2 id="card-title">Карточка</h2>
+      <p class="kcard-text" id="card-text"></p>
+      <p class="kcard-tip" id="card-tip"></p>
+      <p class="kcard-save" id="card-save"></p>
+      <footer class="dlg-actions">
+        <button class="btn btn-primary" type="button" data-close id="card-ok">В архив</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <!-- модалка: улика -->
+  <dialog class="dlg dlg-clue" id="dlg-clue" aria-labelledby="clue-title">
+    <article class="clue-paper">
+      <p class="kicker">Улика</p>
+      <h2 id="clue-title">Записка</h2>
+      <p class="clue-text" id="clue-text"></p>
+      <footer class="dlg-actions">
+        <button class="btn btn-primary" type="button" data-close>В журнал</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <!-- модалка: как играть -->
+  <dialog class="dlg" id="dlg-help" aria-labelledby="help-title">
+    <header class="dlg-head">
+      <h2 id="help-title">Как играть</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <ol class="steps">
+      <li><svg class="ico"><use href="#i-bolt"/></svg><div><b>Обнаружь.</b> Включи режим сканера: «Электро» показывает потребление электричества, «Тепло» — куда уходит тепло.</div></li>
+      <li><svg class="ico"><use href="#i-clue"/></svg><div><b>Исследуй.</b> Нажми на подсвеченный предмет, изучи улики и вынеси вердикт: это нарушение или нормальная работа?</div></li>
+      <li><svg class="ico"><use href="#i-gear"/></svg><div><b>Устрани.</b> Реши мини-головоломку: перетащи, настрой, выбери правильный порядок.</div></li>
+      <li><svg class="ico"><use href="#i-archive"/></svg><div><b>Узнай.</b> Получи карточку знаний — она сохранится в архиве.</div></li>
+    </ol>
+    <p class="help-note">Не всё, что светится на сканере, — проблема. Холодильник, роутер или сервер тратят энергию по делу. Улики в записках и расписаниях ищи в обычном режиме «Осмотр».</p>
+    <h3 class="help-sub">Управление</h3>
+    <ul class="keys">
+      <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> — режимы сканера</li>
+      <li><kbd>H</kbd> — подсказка Искры</li>
+      <li><kbd>Tab</kbd> и <kbd>Enter</kbd> — выбор предметов с клавиатуры</li>
+      <li>Мышь или палец: нажимай и перетаскивай</li>
+    </ul>
+    <h3 class="help-sub">Звёзды за дело</h3>
+    <ul class="help-stars">
+      <li>★ — все проблемы устранены</li>
+      <li>★★ — не больше двух подсказок</li>
+      <li>★★★ — не больше одной ошибки</li>
+    </ul>
+  </dialog>
+
+  <!-- модалка: настройки -->
+  <dialog class="dlg" id="dlg-settings" aria-labelledby="set-title">
+    <header class="dlg-head">
+      <h2 id="set-title">Настройки</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <form class="settings" id="settings" method="dialog">
+      <fieldset>
+        <legend>Сложность</legend>
+        <label class="radio-card"><input type="radio" name="difficulty" value="trainee"><span><b>Стажёр</b> Сканер подсвечивает сам предмет, подсказки без ограничений. Для 12–14 лет.</span></label>
+        <label class="radio-card"><input type="radio" name="difficulty" value="expert"><span><b>Эксперт</b> Сканер показывает только зону — предмет ищи сам. Всего 3 подсказки за дело. Для 15–18 лет.</span></label>
+      </fieldset>
+      <label class="switch"><input type="checkbox" name="sound"><span>Звук</span></label>
+      <label class="switch"><input type="checkbox" name="voice"><span>Озвучка Искры (голос компьютера)</span></label>
+      <label class="switch"><input type="checkbox" name="reduceMotion"><span>Меньше анимаций</span></label>
+      <label class="switch"><input type="checkbox" name="demo"><span>Демо-режим: открыть все дела (для защиты проекта)</span></label>
+      <button class="btn btn-danger" type="button" id="btn-reset">Сбросить весь прогресс</button>
+    </form>
+  </dialog>
+
+  <!-- модалка: энергодетектив дома -->
+  <dialog class="dlg dlg-check" id="dlg-checklist" aria-labelledby="chk-title">
+    <header class="dlg-head">
+      <p class="kicker">Домашнее расследование</p>
+      <h2 id="chk-title">Энергодетектив дома</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="tabs" role="tablist" aria-label="Разделы">
+      <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-chk" data-tab="chk"><svg class="ico"><use href="#i-check"/></svg>Чек-лист</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-calc" data-tab="calc"><svg class="ico"><use href="#i-calc"/></svg>Посчитай свой дом</button>
+    </div>
+    <section class="tab-panel" id="tab-chk" role="tabpanel">
+      <p class="chk-intro">Проверь свою квартиру как в игре. Отметь, что уже сделано, — отметки сохранятся на этом устройстве.</p>
+      <ul class="checklist" id="checklist"></ul>
+    </section>
+    <section class="tab-panel" id="tab-calc" role="tabpanel" hidden>
+      <p class="chk-intro">Введи данные своей квартиры — калькулятор оценит, сколько энергии можно сберечь за год.</p>
+      <form class="calc" id="calc">
+        <label class="calc-row"><span>Лампы накаливания дома</span><input type="number" name="lamps" min="0" max="30" step="1"><small>шт.</small></label>
+        <label class="calc-row"><span>Сколько часов в день они горят</span><input type="number" name="hours" min="0" max="24" step="1"><small>ч</small></label>
+        <label class="calc-row"><span>Приборы в режиме ожидания (ТВ, приставка, колонки)</span><input type="number" name="standby" min="0" max="20" step="1"><small>шт.</small></label>
+        <label class="calc-row"><span>Сколько раз в день кипятите чайник</span><input type="number" name="boils" min="0" max="15" step="1"><small>раз</small></label>
+        <label class="calc-row"><span>Сколько лишней воды наливаете</span><input type="number" name="extra" min="0" max="1.5" step="0.25"><small>л</small></label>
+        <label class="calc-row calc-check"><input type="checkbox" name="pc"><span>Компьютер часто остаётся включённым на ночь</span></label>
+        <label class="calc-row calc-check"><input type="checkbox" name="fridge"><span>Холодильник стоит у батареи или плиты</span></label>
+      </form>
+      <output class="calc-out" id="calc-out" aria-live="polite"></output>
+    </section>
+    <footer class="dlg-actions">
+      <p class="chk-score" id="chk-score"></p>
+      <button class="btn" type="button" id="chk-print"><svg class="ico"><use href="#i-print"/></svg>Распечатать</button>
+    </footer>
+  </dialog>
+
+  <!-- модалка: акт расследования -->
+  <dialog class="dlg dlg-report" id="dlg-report" aria-labelledby="rep-title">
+    <header class="dlg-head">
+      <p class="kicker">Дело раскрыто</p>
+      <h2 id="rep-title">Акт расследования</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="rep-name"><span>Детектив:</span><input type="text" id="rep-name" maxlength="40" placeholder="Впиши своё имя" autocomplete="name"></label>
+    <article class="report" id="report"></article>
+    <footer class="dlg-actions">
+      <button class="btn btn-primary" type="button" id="rep-print"><svg class="ico"><use href="#i-print"/></svg>Распечатать или сохранить PDF</button>
+    </footer>
+  </dialog>
+
+  <!-- модалка: удостоверение энергодетектива -->
+  <dialog class="dlg dlg-cert" id="dlg-cert" aria-labelledby="cert-title">
+    <header class="dlg-head">
+      <p class="kicker">Все дела Энергограда раскрыты</p>
+      <h2 id="cert-title">Удостоверение энергодетектива</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <label class="rep-name"><span>Имя:</span><input type="text" id="cert-name" maxlength="40" placeholder="Впиши своё имя" autocomplete="name"></label>
+    <article class="cert" id="cert"></article>
+    <footer class="dlg-actions">
+      <button class="btn btn-primary" type="button" id="cert-print"><svg class="ico"><use href="#i-print"/></svg>Распечатать или сохранить PDF</button>
+    </footer>
+  </dialog>
+
+  <!-- модалка: тест знаний -->
+  <dialog class="dlg dlg-quiz" id="dlg-quiz" aria-labelledby="qz-title">
+    <header class="dlg-head">
+      <p class="kicker" id="qz-kicker">Тест</p>
+      <h2 id="qz-title">Вопрос</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="qz-bar" aria-hidden="true"><i id="qz-bar"></i></div>
+    <div class="qz-body" id="qz-body"></div>
+    <footer class="dlg-actions" id="qz-actions"></footer>
+  </dialog>
+
+  <!-- модалка: городская акция -->
+  <dialog class="dlg dlg-event" id="dlg-event" aria-labelledby="ev-title">
+    <header class="dlg-head">
+      <p class="kicker" id="ev-kicker">Городская акция</p>
+      <h2 id="ev-title">Акция</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <ol class="ev-steps" id="ev-steps" aria-label="Задания акции"></ol>
+    <div class="ev-body" id="ev-body"></div>
+    <div class="pz-feedback" id="ev-feedback" role="status" hidden></div>
+    <footer class="dlg-actions" id="ev-actions"></footer>
+  </dialog>
+
+  <!-- модалка: детективы этого компьютера -->
+  <dialog class="dlg dlg-profiles" id="dlg-profiles" aria-labelledby="pf-title">
+    <header class="dlg-head">
+      <p class="kicker">Детективы этого компьютера</p>
+      <h2 id="pf-title">Кто играет?</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <p class="pf-note">У каждого свой прогресс, звёзды, тест и удостоверение. Всё хранится только на этом устройстве — удобно для компьютерного класса.</p>
+    <ul class="pf-list" id="pf-list"></ul>
+    <form class="pf-new" id="pf-new">
+      <label class="rep-name"><span>Новый:</span><input type="text" id="pf-name" maxlength="40" placeholder="Имя детектива" autocomplete="off" required></label>
+      <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-plus"/></svg>Добавить</button>
+    </form>
+    <footer class="dlg-actions"></footer>
+  </dialog>
+
+  <!-- модалка: подтверждение -->
+  <dialog class="dlg dlg-confirm" id="dlg-confirm" aria-labelledby="cf-title">
+    <h2 id="cf-title">Точно?</h2>
+    <p id="cf-text"></p>
+    <footer class="dlg-actions">
+      <button class="btn btn-ghost" type="button" data-close>Отмена</button>
+      <button class="btn btn-danger" type="button" id="cf-ok">Да</button>
+    </footer>
+  </dialog>
+
+  <!-- уведомления -->
+  <div class="toasts" id="toasts" aria-live="polite" popover="manual"></div>
+
+  <!-- лист для печати -->
+  <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+
+  <!-- скрипты (без модулей, чтобы работало и с флешки) -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/sound.js"></script>
+  <script src="js/data/facts.js"></script>
+  <script src="js/data/cases.js"></script>
+  <script src="js/data/quiz.js"></script>
+  <script src="js/data/events.js"></script>
+  <script src="js/art/kit.js"></script>
+  <script src="js/art/characters.js"></script>
+  <script src="js/art/apartment.js"></script>
+  <script src="js/art/college.js"></script>
+  <script src="js/art/city.js"></script>
+  <script src="js/art/map.js"></script>
+  <script src="js/art/events.js"></script>
+  <script src="js/puzzles/shell.js"></script>
+  <script src="js/puzzles/apartment.js"></script>
+  <script src="js/puzzles/college.js"></script>
+  <script src="js/puzzles/city.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
