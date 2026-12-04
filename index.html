@@ -60,7 +60,7 @@
     <nav class="topbar-nav" aria-label="Быстрые действия">
       <button class="icon-btn" type="button" data-go="map" aria-label="Карта города"><svg class="ico"><use href="#i-map"/></svg></button>
       <button class="icon-btn" type="button" data-go="archive" aria-label="Архив открытий"><svg class="ico"><use href="#i-archive"/></svg></button>
-      <button class="icon-btn" type="button" id="btn-sound" aria-label="Звук" aria-pressed="true"><svg class="ico"><use href="#i-sound"/></svg></button>
+      <button class="icon-btn" type="button" id="btn-sound" aria-label="Включить голос Искры" aria-pressed="false" title="Голос Искры"><svg class="ico"><use href="#i-mute"/></svg></button>
       <button class="icon-btn" type="button" data-open="dlg-help" aria-label="Как играть"><svg class="ico"><use href="#i-help"/></svg></button>
       <button class="icon-btn" type="button" data-open="dlg-settings" aria-label="Настройки"><svg class="ico"><use href="#i-gear"/></svg></button>
     </nav>
@@ -99,7 +99,7 @@
       </header>
       <p class="map-quiz" id="map-quiz" hidden>
         <svg class="ico"><use href="#i-test"/></svg>
-        <span>Сначала проверь себя: 7 вопросов за минуту. После игры пройдёшь второй тест и увидишь, на сколько вырос.</span>
+        <span>Сначала проверь себя: 7 вопросов за минуту. После игры пройдёшь второй тест и увидишь, насколько вырос.</span>
         <button class="btn btn-sm btn-primary" type="button" id="map-quiz-btn">Тест до игры</button>
       </p>
       <div class="map-wrap" id="map"></div>
@@ -346,6 +346,7 @@
       <li><kbd>H</kbd> — подсказка Искры</li>
       <li><kbd>Tab</kbd> и <kbd>Enter</kbd> — выбор предметов с клавиатуры</li>
       <li>Мышь или палец: нажимай и перетаскивай</li>
+      <li>Кнопка с динамиком в шапке — включить или выключить голос Искры</li>
     </ul>
     <h3 class="help-sub">Звёзды за дело</h3>
     <ul class="help-stars">
@@ -367,8 +368,8 @@
         <label class="radio-card"><input type="radio" name="difficulty" value="trainee"><span><b>Стажёр</b> Сканер подсвечивает сам предмет, подсказки без ограничений. Для 12–14 лет.</span></label>
         <label class="radio-card"><input type="radio" name="difficulty" value="expert"><span><b>Эксперт</b> Сканер показывает только зону — предмет ищи сам. Всего 3 подсказки за дело. Для 15–18 лет.</span></label>
       </fieldset>
-      <label class="switch"><input type="checkbox" name="sound"><span>Звук</span></label>
-      <label class="switch"><input type="checkbox" name="voice"><span>Озвучка Искры (голос компьютера)</span></label>
+      <label class="switch"><input type="checkbox" name="sound"><span>Звуковые эффекты (щелчки, сканер)</span></label>
+      <label class="switch"><input type="checkbox" name="voice"><span>Голос Искры (озвучка реплик; переключатель — динамик в шапке)</span></label>
       <label class="switch"><input type="checkbox" name="reduceMotion"><span>Меньше анимаций</span></label>
       <label class="switch"><input type="checkbox" name="demo"><span>Демо-режим: открыть все дела (для защиты проекта)</span></label>
       <button class="btn btn-danger" type="button" id="btn-reset">Сбросить весь прогресс</button>
@@ -513,6 +514,8 @@
   <script src="js/puzzles/apartment.js"></script>
   <script src="js/puzzles/college.js"></script>
   <script src="js/puzzles/city.js"></script>
+  <script src="js/tts/manifest.js"></script>
+  <script src="js/tts/iskra.js"></script>
   <script src="js/ui.js"></script>
   <script src="js/quiz.js"></script>
   <script src="js/events.js"></script>

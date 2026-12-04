@@ -75,10 +75,13 @@
     $('#brief-accept').onclick = () => { UI().close('dlg-briefing'); G.start(id, { fresh: false }); };
     $('#brief-restart').onclick = () => { UI().close('dlg-briefing'); G.start(id, { fresh: true }); };
     UI().open('dlg-briefing');
+    /* совет Искры в папке дела — тоже вслух */
+    if (c.quote) UI().speak(c.quote);
   };
 
   /* ---------- старт дела ---------- */
   G.start = (id, { fresh = false } = {}) => {
+    if (cardTimer) { clearTimeout(cardTimer); cardTimer = null; }
     def = ED.cases[id];
     scene = ED.scenes[def.scene];
     const saved = store().run;
@@ -87,8 +90,10 @@
     persist();
 
     UI().show('game');
+    const caseLine = `Дело №${def.num} · ${def.title}`;
     $('#topbar-case').innerHTML = `Дело №${def.num} · <b></b>`;
     $('#topbar-case b').textContent = def.title;
+    $('#topbar-case').title = caseLine;
 
     /* вкладки комнат */
     $('#rooms').innerHTML = def.rooms.map((r) => `<button type="button" class="room-tab" data-room="${r.id}" aria-pressed="false">${r.name}</button>`).join('');
@@ -195,6 +200,7 @@
      2) если там стена или пусто — ближайший предмет в радиусе reach (мелкие вещи и палец) */
   let lastPointer = 'mouse';
   let lastDown = null; /* где палец или мышь коснулись сцены */
+  let cardTimer = null; /* отложенный показ карточки после ложного сигнала */
   /* метки курсор не ловят; призраки и таблички в слоях сканера — ловят только в своём режиме */
   const SKIP = '.hit, .cone, .nobox, .beam, .layer-marks';
   function paintedAt(x, y) {
@@ -208,18 +214,32 @@
     }
     return null;
   }
+  /* при равенстве голосов — проблема/декой важнее «просто мебели» (тумба под ТВ и т.п.) */
+  const pickBest = (found) => [...found.entries()].sort((p, q) => {
+    if (q[1] !== p[1]) return q[1] - p[1];
+    const rank = (g) => {
+      const o = resolve(g.dataset.obj);
+      if (!o) return 0;
+      if (o.kind === 'problem' || o.kind === 'decoy') return 2;
+      if (o.kind === 'clue' || o.kind === 'ghost') return 1;
+      return 0;
+    };
+    return rank(q[0]) - rank(p[0]);
+  })[0][0];
   G.objAt = (x, y, reach = 12) => {
     if (!svg) return null;
     const direct = paintedAt(x, y);
     if (direct) return direct;
-    for (const r of [reach / 2, reach]) {
+    /* кольца поиска: для пальца (reach 24) — 6, 12 и 24 px, чтобы тонкий столб фонаря не проскочил между кольцами */
+    const rings = reach > 12 ? [reach / 4, reach / 2, reach] : [reach / 2, reach];
+    for (const r of rings) {
       const found = new Map();
       for (let k = 0; k < 8; k++) {
         const a = (k * Math.PI) / 4;
         const g = paintedAt(x + r * Math.cos(a), y + r * Math.sin(a));
         if (g) found.set(g, (found.get(g) || 0) + 1);
       }
-      if (found.size) return [...found.entries()].sort((p, q) => q[1] - p[1])[0][0];
+      if (found.size) return pickBest(found);
     }
     return null;
   };
@@ -486,7 +506,10 @@
     const touch = lastPointer === 'touch' && lastDown;
     const x = touch ? lastDown.x : e.clientX;
     const y = touch ? lastDown.y : e.clientY;
-    const g = real ? G.objAt(x, y, touch ? 24 : 12) : e.target.closest('[data-obj]');
+    let g = real ? G.objAt(x, y, touch ? 24 : 12) : e.target.closest('[data-obj]');
+    /* палец лёг рядом с тонким предметом и по точке ничего не нашлось — берём то, что выбрал сам браузер
+       (кроме света, меток и зон клика: они не предметы) */
+    if (!g && touch && e.target.closest && !e.target.closest(SKIP)) g = e.target.closest('[data-obj]');
     if (!g || !svg.contains(g)) return;
     G.inspect(g.dataset.obj, g);
   }
@@ -494,6 +517,8 @@
   G.inspect = (target, g) => {
     const o = resolve(target);
     if (!o) return;
+    /* не дать отложенной карточке декоя перебить следующий осмотр (InvalidStateError у showModal) */
+    if (cardTimer) { clearTimeout(cardTimer); cardTimer = null; }
     if (g) { g.classList.remove('flash'); void g.getBBox(); g.classList.add('flash'); }
     const look = typeof o.look === 'function' ? o.look(run) : o.look;
 
@@ -640,7 +665,9 @@
       run.cleared[o.id] = true;
       ED.sound.play('good');
       const isNew = unlockCard(o.fact);
-      setTimeout(() => {
+      if (cardTimer) clearTimeout(cardTimer);
+      cardTimer = setTimeout(() => {
+        cardTimer = null;
         UI().close('dlg-investigate');
         UI().showCard(o.fact, { isNew }).then(checkFinish);
       }, 1300);

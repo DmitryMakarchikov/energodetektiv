@@ -21,8 +21,18 @@
     }
   };
 
-  UI.open = (id) => { const d = $(`#${id}`); if (!d.open) d.showModal(); };
-  UI.close = (id) => { const d = $(`#${id}`); if (d.open) d.close(); };
+  /* один модальный диалог за раз — иначе showModal() бросает InvalidStateError */
+  UI.open = (id) => {
+    const d = $(`#${id}`);
+    if (!d) return;
+    $$('dialog[open]').forEach((o) => {
+      if (o !== d) { try { o.close(); } catch (e) { /* ignore */ } }
+    });
+    if (!d.open) {
+      try { d.showModal(); } catch (e) { /* уже открыт / старый браузер */ }
+    }
+  };
+  UI.close = (id) => { const d = $(`#${id}`); if (d && d.open) d.close(); };
   UI.anyDialog = () => $$('dialog').some((d) => d.open);
 
   /* уведомления */
@@ -41,6 +51,24 @@
     $('#toasts').append(t);
     setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 400); }, ms);
   };
+
+  /* окно открылось сразу после уведомления («Новая улика» → записка, экономия → карточка):
+     окно ложится в верхний слой последним и закрывает уведомление — поднимаем уведомления над ним */
+  UI.raiseToasts = () => {
+    const box = $('#toasts');
+    if (!box.showPopover || !box.children.length) return;
+    try {
+      if (box.matches(':popover-open')) box.hidePopover();
+      box.showPopover();
+    } catch (e) { /* старый браузер — уведомления останутся как есть */ }
+  };
+  if (window.HTMLDialogElement) {
+    const showModal = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function (...args) {
+      showModal.apply(this, args);
+      UI.raiseToasts();
+    };
+  }
 
   /* осмотр предмета — короткая подпись над сценой */
   let inspectTimer = null;
@@ -61,23 +89,69 @@
   /* защита от html в том, что вводит игрок */
   UI.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* озвучка искры — встроенный голос браузера, работает и без интернета */
-  UI.canSpeak = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  UI.speak = (text) => {
-    if (!text || !store().settings.voice || !UI.canSpeak()) return;
+  /* озвучка Искры: предгенерированные neural MP3 (edge-tts), Web Speech — запасной путь. */
+  UI.hasWebSpeech = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  UI.canSpeak = () => (ED.iskraTts?.hasNeural?.() || UI.hasWebSpeech());
+  UI.voiceList = [];
+  UI.refreshVoices = () => {
+    if (!UI.hasWebSpeech()) return;
+    try { UI.voiceList = window.speechSynthesis.getVoices(); } catch (e) { UI.voiceList = []; }
+  };
+  UI.pickIskraVoice = () => {
+    const ru = UI.voiceList.filter((v) => /^ru/i.test(v.lang));
+    if (!ru.length) return null;
+    const rank = (v) => {
+      const n = (v.name || '').toLowerCase();
+      let s = 0;
+      if (/neural|natural|online/.test(n)) s += 8;
+      if (/google|microsoft/.test(n)) s += 4;
+      if (/dmitri|pavel|svetlana/.test(n)) s += 3;
+      if (v.localService) s += 1;
+      if (/espeak|robot|synthetic/.test(n)) s -= 6;
+      return s;
+    };
+    return ru.slice().sort((a, b) => rank(b) - rank(a))[0];
+  };
+  UI.speakWeb = (plain) => {
+    if (!UI.hasWebSpeech() || !plain) return;
     try {
       window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(plain);
       u.lang = 'ru-RU';
-      const voices = window.speechSynthesis.getVoices();
-      const v = voices.find((x) => /^ru/i.test(x.lang) && x.localService) || voices.find((x) => /^ru/i.test(x.lang));
+      const v = UI.pickIskraVoice();
       if (v) u.voice = v;
-      u.rate = 1.05;
-      u.pitch = 1.3;
+      u.rate = 0.96;
+      u.pitch = 1;
+      u.volume = 1;
       window.speechSynthesis.speak(u);
     } catch (e) { /* без голоса */ }
   };
-  UI.hush = () => { try { if (UI.canSpeak()) window.speechSynthesis.cancel(); } catch (e) { /* ничего */ } };
+  UI.speak = (text) => {
+    if (!text || !store().settings.voice || !UI.canSpeak()) return;
+    const plain = ED.iskraTts?.normalize ? ED.iskraTts.normalize(text) : String(text).replace(/[«»"„"]/g, '').trim();
+    if (!plain) return;
+    if (ED.iskraTts?.play?.(text)) return;
+    UI.speakWeb(plain);
+  };
+  UI.hush = () => {
+    try { ED.iskraTts?.stop?.(); } catch (e) { /* ничего */ }
+    try { if (UI.hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) { /* ничего */ }
+  };
+  UI.toggleVoice = ({ sample = false } = {}) => {
+    if (!UI.canSpeak()) return false;
+    const s = store().settings;
+    const wasOff = !s.voice;
+    s.voice = !s.voice;
+    ED.store.save();
+    UI.applySettings();
+    if (!s.voice) UI.hush();
+    else if (sample) {
+      UI.speak(wasOff
+        ? 'Голос включён. Я Искра, помощник энергосканера эс-ноль один.'
+        : 'Привет! Я Искра. Теперь я буду говорить вслух.');
+    }
+    return s.voice;
+  };
 
   /* искра говорит */
   UI.iskra = {
@@ -163,7 +237,7 @@
     const dlg = $('#dlg-card');
     dlg.addEventListener('close', () => res(), { once: true });
     ED.sound.play('card');
-    dlg.showModal();
+    UI.open('dlg-card');
   });
 
   /* улика */
@@ -172,7 +246,7 @@
     $('#clue-text').textContent = text;
     const dlg = $('#dlg-clue');
     dlg.addEventListener('close', () => res(), { once: true });
-    dlg.showModal();
+    UI.open('dlg-clue');
   });
 
   /* подтверждение */
@@ -183,7 +257,7 @@
     let ok = false;
     $('#cf-ok').onclick = () => { ok = true; dlg.close(); };
     dlg.addEventListener('close', () => res(ok), { once: true });
-    dlg.showModal();
+    UI.open('dlg-confirm');
   });
 
   /* меню */
@@ -645,8 +719,13 @@
     const s = store().settings;
     document.documentElement.classList.toggle('reduce-motion', !!s.reduceMotion);
     const b = $('#btn-sound');
-    b.setAttribute('aria-pressed', s.sound);
-    b.querySelector('use').setAttribute('href', s.sound ? '#i-sound' : '#i-mute');
+    const voiceOn = !!s.voice && UI.canSpeak();
+    b.disabled = !UI.canSpeak();
+    b.classList.toggle('voice-off', !voiceOn);
+    b.setAttribute('aria-pressed', String(voiceOn));
+    b.setAttribute('aria-label', voiceOn ? 'Выключить голос Искры' : 'Включить голос Искры');
+    b.title = voiceOn ? 'Искра говорит вслух (щелчки и музыка — в настройках)' : 'Искра без голоса';
+    b.querySelector('use').setAttribute('href', voiceOn ? '#i-sound' : '#i-mute');
   };
 
   /* общие обработчики */
@@ -768,7 +847,7 @@
     $('#settings').addEventListener('change', (e) => {
       const s = store().settings;
       const f = e.currentTarget;
-      const voiceOn = !s.voice && f.voice.checked;
+      const voiceJustOn = !s.voice && f.voice.checked;
       s.difficulty = f.difficulty.value;
       s.sound = f.sound.checked;
       s.voice = f.voice.checked;
@@ -776,7 +855,7 @@
       s.demo = f.demo.checked;
       ED.store.save();
       UI.applySettings();
-      if (voiceOn) UI.speak('Привет! Я Искра. Теперь я буду говорить вслух.');
+      if (voiceJustOn) UI.speak('Привет! Я Искра. Теперь я буду говорить вслух.');
       if (!s.voice) UI.hush();
       if (UI.current === 'map') UI.renderMap();
       if (UI.current === 'game') ED.game.refresh();
@@ -789,12 +868,15 @@
     });
 
     $('#btn-sound').addEventListener('click', () => {
-      const s = store().settings;
-      s.sound = !s.sound;
-      ED.store.save();
-      UI.applySettings();
-      ED.sound.play('click');
+      if (!UI.canSpeak()) return;
+      UI.toggleVoice({ sample: true });
+      if (store().settings.sound) ED.sound.play('click');
     });
+
+    if (UI.canSpeak()) {
+      UI.refreshVoices();
+      window.speechSynthesis.addEventListener('voiceschanged', UI.refreshVoices);
+    }
   };
 
   ED.ui = UI;

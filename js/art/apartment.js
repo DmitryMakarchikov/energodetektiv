@@ -172,6 +172,9 @@
       <circle class="st-tv-on led-red" cx="942" cy="666" r="2.6" fill="#ff3b3b"/>
       <rect x="828" y="676" width="48" height="14" rx="2" fill="#1f2430"/>
       <circle class="st-tv-on" cx="870" cy="683" r="2.2" fill="#4dff88"/>
+    </g>
+    <!-- удлинитель отдельно: иначе bbox ТВ тянется к полу и центр клика попадает в тумбу -->
+    <g data-obj="tv" class="obj">
       <rect x="936" y="772" width="58" height="12" rx="4" fill="#e9eef3"/>
       <rect class="strip-switch st-tv-on" x="940" y="774" width="10" height="8" rx="2" fill="#ff4d4d"/>
       <rect class="st-tv-off" x="940" y="774" width="10" height="8" rx="2" fill="#7b8794" style="display:none"/>

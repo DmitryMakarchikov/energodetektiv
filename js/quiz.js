@@ -33,7 +33,7 @@
     $('#qz-body').innerHTML = `
       <p class="qz-note">${st.v === 'A'
         ? 'Отвечай так, как думаешь сейчас. Ошибаться не страшно: на игру тест не влияет, а после игры сравним результаты.'
-        : 'Темы те же, вопросы другие. Посмотрим, на сколько ты вырос после расследований.'}</p>
+        : 'Темы те же, вопросы другие. Посмотрим, насколько ты вырос после расследований.'}</p>
       <label class="rep-name qz-name"><span>Имя:</span><input type="text" id="qz-name" maxlength="40" placeholder="Для таблицы учителя" autocomplete="name"></label>`;
     const input = $('#qz-name');
     input.value = store().settings.name || '';
@@ -109,7 +109,7 @@
       : `<div class="qz-row ${cls} empty"><span>${label}</span><span class="qz-track"></span><b>—</b></div>`);
     let title = 'Твои результаты';
     let note = '';
-    if (justDone === 'A') { title = `До игры: ${r.pre.score} из ${r.pre.max}`; note = 'Теперь раскрой дела Энергограда, а потом пройди тест после игры — увидишь, на сколько вырос.'; }
+    if (justDone === 'A') { title = `До игры: ${r.pre.score} из ${r.pre.max}`; note = 'Теперь раскрой дела Энергограда, а потом пройди тест после игры — увидишь, насколько вырос.'; }
     if (justDone === 'B' || (!justDone && r.pre && r.post)) {
       const delta = r.pre ? r.post.score - r.pre.score : 0;
       title = `После игры: ${r.post.score} из ${r.post.max}`;

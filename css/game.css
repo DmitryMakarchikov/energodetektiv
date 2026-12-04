@@ -247,9 +247,11 @@
 .inspect {
   position: absolute;
   z-index: 4;
-  left: 50%;
+  /* по центру без transform: анимация появления меняет transform и сдвигала подпись вправо за край */
+  left: 0;
+  right: 0;
+  margin-inline: auto;
   top: 48px;
-  transform: translateX(-50%);
   width: min(560px, calc(100% - 32px));
   padding: 12px 16px 12px 44px;
   border-radius: 14px;

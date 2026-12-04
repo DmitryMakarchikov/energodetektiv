@@ -1,0 +1,9 @@
+# локальная модель Piper (для перегенерации голоса; в репо не нужна)
+audio/models/*.onnx
+audio/iskra/_*.wav
+audio/iskra/_*.mp3
+audio/iskra/*.tmp.wav
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
