@@ -1,7 +1,8 @@
-/* нейро-озвучка Искры: предген. WAV (Piper Dmitri, мужской «мини-робот»), Web Speech — запасной */
+/* нейро-озвучка Искры: голос куратора (2 записи: 1–12 и с 13), Web Speech — только если нет файла */
 (function (ED) {
   const BASE = 'audio/iskra/';
   const manifest = window.ISKRA_TTS_MANIFEST || { files: {} };
+  const cacheVer = manifest.version || '1';
 
   const normalize = (text) => String(text).replace(/[«»"„"]/g, '').trim();
 
@@ -19,7 +20,7 @@
       const tid = this._plainToId[plain];
       if (!tid) return null;
       const file = manifest.files[tid];
-      return file ? BASE + file : null;
+      return file ? `${BASE}${file}?v=${cacheVer}` : null;
     },
 
     stop() {
