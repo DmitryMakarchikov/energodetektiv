@@ -1,7 +1,7 @@
 {
   "engine": "curator",
   "voice": "professional-ru",
-  "style": "x1.5-part1-whisper-part2-chrono",
+  "style": "x1.5-padded-edges",
   "ext": "wav",
   "count": 446,
   "files": {
