@@ -130,6 +130,8 @@
     if (!text || !store().settings.voice || !UI.canSpeak()) return;
     const plain = ED.iskraTts?.normalize ? ED.iskraTts.normalize(text) : String(text).replace(/[«»"„"]/g, '').trim();
     if (!plain) return;
+    /* сначала глушим прошлую дорожку — иначе при рестарте/подсказке старый WAV продолжает играть */
+    UI.hush();
     if (ED.iskraTts?.play?.(text)) return;
     UI.speakWeb(plain);
   };

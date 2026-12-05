@@ -37,7 +37,13 @@
         const a = new Audio(url);
         a.volume = 1;
         this._audio = a;
-        a.play().catch(() => { /* автовоспроизведение */ });
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.catch(() => {
+            /* автоплей запрещён / файл битый — снимем флаг, чтобы UI ушёл в Web Speech */
+            if (this._audio === a) this._audio = null;
+          });
+        }
         return true;
       } catch (e) {
         return false;

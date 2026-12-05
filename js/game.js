@@ -72,8 +72,8 @@
     const saved = store().run && store().run.caseId === id;
     $('#brief-accept').textContent = saved ? 'Продолжить расследование' : 'Принять дело';
     $('#brief-restart').hidden = !saved;
-    $('#brief-accept').onclick = () => { UI().close('dlg-briefing'); G.start(id, { fresh: false }); };
-    $('#brief-restart').onclick = () => { UI().close('dlg-briefing'); G.start(id, { fresh: true }); };
+    $('#brief-accept').onclick = () => { UI().hush(); UI().close('dlg-briefing'); G.start(id, { fresh: false }); };
+    $('#brief-restart').onclick = () => { UI().hush(); UI().close('dlg-briefing'); G.start(id, { fresh: true }); };
     UI().open('dlg-briefing');
     /* совет Искры в папке дела — тоже вслух */
     if (c.quote) UI().speak(c.quote);
@@ -82,10 +82,19 @@
   /* ---------- старт дела ---------- */
   G.start = (id, { fresh = false } = {}) => {
     if (cardTimer) { clearTimeout(cardTimer); cardTimer = null; }
+    /* «Начать сначала» / смена дела: остановить голос, закрыть Искру и осмотр */
+    UI().hush();
+    UI().iskra.hide();
+    UI().hideInspect();
     def = ED.cases[id];
     scene = ED.scenes[def.scene];
     const saved = store().run;
     run = !fresh && saved && saved.caseId === id ? saved : newRun(id);
+    if (fresh) {
+      run.mode = 'look';
+      /* чтобы снова проиграть интро Искры */
+      store().tutorial[id] = false;
+    }
     tickFrom = Date.now();
     persist();
 
@@ -109,12 +118,14 @@
     const room = run.room && def.rooms.some((r) => r.id === run.room) ? run.room : (sceneIsTall() ? def.rooms[1].id : 'all');
     setCamera(room, false);
     if (def.times) syncTime();
+    /* всегда сбрасываем подсветку «нажми Электро» */
+    $$('.mode').forEach((b) => b.classList.remove('is-coach'));
     G.setMode(run.mode || 'look', { silent: true });
     updateHints();
     updateFinishBtn();
     $('#journal').classList.remove('is-open');
 
-    /* обучение при первом входе */
+    /* обучение при первом входе (и после «Начать сначала») */
     if (!store().tutorial[id]) {
       store().tutorial[id] = true;
       ED.store.save();
@@ -802,8 +813,9 @@
     G.useHint();
     ED.sound.play('click');
     const h = nextHint();
-    if (h.obj) pointTo(h.obj, { mode: h.mode });
+    /* сначала реплика — pointTo мог переключить режим и перебить внимание */
     UI().iskra.say([h.text]);
+    if (h.obj) pointTo(h.obj, { mode: h.mode });
   };
 
   /* ---------- финал ---------- */
