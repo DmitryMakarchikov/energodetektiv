@@ -363,7 +363,7 @@
           ${rows || '<p class="v2-note">Пока пусто: начни дело, и опыт появится в строке.</p>'}
         </div>
       </div>`, {
-      foot: [el('button', { type: 'button', class: 'btn btn-primary', text: 'В лабораторию', onclick: () => ED.v2.closeShell() })],
+      foot: [el('button', { type: 'button', class: 'btn btn-primary', text: 'К арсеналу', onclick: () => ED.v2.closeShell() })],
     });
   }
 
@@ -389,10 +389,14 @@
   }
 
   function ensureEntry() {
-    /* одна игра: без кнопок «Лаборатория 2.0» — арсенал только на карте */
+    /* одна игра: без входа в «Лабораторию 2.0».
+       Кнопки «Назад» на уликах и симбиозе не трогаем — showLab ведёт их на арсенал карты. */
     document.getElementById('btn-lab')?.remove();
     document.getElementById('btn-lab-map')?.remove();
-    document.querySelectorAll('[data-go="lab"]').forEach((n) => n.remove());
+    document.querySelectorAll('[data-go="lab"]').forEach((n) => {
+      if (n.closest('#screen-verdict, #screen-symbiosis')) return;
+      n.remove();
+    });
   }
 
   publish('carbon', openCarbon);

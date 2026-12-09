@@ -186,7 +186,7 @@
     if (!bench.done && bench.step === 2) foot.push(el('button', { type: 'button', class: 'btn btn-primary', text: 'Сдать калибровку', onclick: submit }));
     if (bench.done) {
       foot.push(el('button', { type: 'button', class: 'btn btn-ghost', text: 'Ещё раз', onclick: () => { bench = fresh(); paint(); } }));
-      foot.push(el('button', { type: 'button', class: 'btn btn-primary', text: 'В штаб', onclick: () => { if (ED.v2 && ED.v2.closeShell) ED.v2.closeShell(); } }));
+      foot.push(el('button', { type: 'button', class: 'btn btn-primary', text: 'К арсеналу', onclick: () => { if (ED.v2 && ED.v2.closeShell) ED.v2.closeShell(); } }));
     }
     shell('Верстак · калибровка ЭС-01', `
       <div class="v2-layout cal-bench">

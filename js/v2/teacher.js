@@ -125,7 +125,7 @@
           <li><i class="lg-real"></i> Настоящие потери найдены</li>
           <li><i class="lg-bad"></i> Ошибки</li>
         </ul>`;
-      if (note) note.textContent = 'Вердиктов на этом компьютере ещё нет. Откройте проверку улик из штаба — кольцо заполнится само.';
+      if (note) note.textContent = 'Вердиктов на этом компьютере ещё нет. Откройте проверку улик из арсенала на карте — кольцо заполнится само.';
       return;
     }
     const acc = Math.round(((parts.okFalse + parts.okReal) / total) * 100);
