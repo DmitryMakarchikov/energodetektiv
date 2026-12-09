@@ -1,5 +1,5 @@
 /* Полевые протоколы лаборатории: светофор сети, шторм, микросеть, рейтинг.
-   Голос куратора не трогаем — реплики Искры здесь только текстом. */
+   Вслух — только фразы из каталога куратора. Подсказка на экране остаётся текстом, если файла нет. */
 (function (ED) {
   const { el } = ED.u;
 
@@ -11,6 +11,16 @@
 
   function kicker(tag) {
     if (ED.v2) ED.v2._kicker = `ЭС-02 · ${tag} · ПРОТОТИП`;
+  }
+
+  const heard = {};
+  function cueOnce(key, text) {
+    if (heard[key]) return;
+    heard[key] = true;
+    try { ED.ui.speak(text); } catch (e) { /* без голоса */ }
+  }
+  function cue(text) {
+    try { ED.ui.speak(text); } catch (e) { /* без голоса */ }
   }
 
   function grant(id, xp, note, extra) {
@@ -102,11 +112,15 @@
       foot: [el('button', { type: 'button', class: 'btn btn-primary', text: 'Записать час', onclick: () => {
         const now = carbonScore(carbonBag().carbonPlan);
         const xp = Math.max(40, Math.round((560 - now) / 3));
-        grant('carbon', now <= 220 ? xp : Math.round(xp * 0.4), 'Светофор сети', { grams: now });
+        const gain = grant('carbon', now <= 220 ? xp : Math.round(xp * 0.4), 'Светофор сети', { grams: now });
         if (now > 220) ED.ui.toast('Ещё грязно: сдвинь старт ближе к 11–15', { ico: 'bolt' });
-        else ED.v2.closeShell();
+        else {
+          ED.v2.closeShell();
+          if (gain) cue('Сэкономленный ватт в зелёный час чище, чем тот же ватт в пик на мазуте.');
+        }
       } })],
     });
+    cueOnce('carbon', 'Сэкономленный ватт в зелёный час чище, чем тот же ватт в пик на мазуте.');
     document.querySelectorAll('#v2-mod-body [data-job]').forEach((b) => {
       b.addEventListener('click', () => {
         const plan = carbonBag().carbonPlan;
@@ -212,11 +226,13 @@
         const bag = stormBag();
         const n = SCENES.filter((x) => stormOk(x, bag.stormOn[x.id]).pass).length;
         if (!n) { ED.ui.toast('Ни один сценарий ещё не держит бюджет', { ico: 'lock' }); return; }
-        grant('storm', n * 40, 'Штормовой протокол', { scenes: n });
+        const gain = grant('storm', n * 40, 'Штормовой протокол', { scenes: n });
         if (n < 3) ED.ui.toast(`Сдано ${n} из 3. Дожми остальные.`, { ico: 'bolt' });
         else ED.v2.closeShell();
+        if (gain) cue('Да! Экономия не должна мешать безопасности.');
       } })],
     });
+    cueOnce('storm', 'И помни: на улице нельзя экономить на безопасности. Светофоры и переходы должны светить всегда.');
     document.querySelectorAll('#v2-mod-body [data-scene]').forEach((b) => {
       b.addEventListener('click', () => { stormId = b.dataset.scene; openStorm(); });
     });

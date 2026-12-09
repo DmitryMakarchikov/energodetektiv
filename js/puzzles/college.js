@@ -133,8 +133,8 @@
             <svg viewBox="0 0 300 150" aria-hidden="true">
               <polygon class="pj-beam" points="70,70 300,10 300,140" fill="#fffbe0" opacity=".25"/>
               <rect x="40" y="50" width="120" height="60" rx="12" fill="#dfe6ed"/>
-              <circle cx="70" cy="80" r="18" fill="#1e2a3c"/><circle class="pj-lens" cx="70" cy="80" r="9" fill="#8fd3ff"/>
-              <g class="pj-fan"><circle cx="128" cy="80" r="16" fill="#9aa6b2"/><path d="M128 80 l0 -14 M128 80 l12 7 M128 80 l-12 7" stroke="#2c3440" stroke-width="4"/></g>
+              <circle cx="70" cy="80" r="18" fill="#1a3326"/><circle class="pj-lens" cx="70" cy="80" r="9" fill="#8fd3ff"/>
+              <g class="pj-fan"><circle cx="128" cy="80" r="16" fill="#9aa6b2"/><path d="M128 80 l0 -14 M128 80 l12 7 M128 80 l-12 7" stroke="#243a2e" stroke-width="4"/></g>
               <circle class="pj-led" cx="150" cy="60" r="4" fill="#4dff88"/>
               <text class="pj-temp" x="100" y="138" text-anchor="middle">лампа +60 °C</text>
             </svg>
@@ -211,9 +211,9 @@
               <rect width="320" height="140" rx="10" fill="#1d2a3c"/>
               ${[50, 160, 270].map((x) => `<g class="c-main"><polygon points="${x - 22},12 ${x + 22},12 ${x + 46},130 ${x - 46},130" fill="#fff3d6" opacity=".25"/><rect x="${x - 22}" y="8" width="44" height="6" rx="2" fill="#fffbea"/></g>`).join('')}
               <g class="c-duty"><circle cx="110" cy="40" r="22" fill="#ffd27a" opacity=".25"/><rect x="104" y="34" width="12" height="10" rx="2" fill="#ffe2a6"/></g>
-              <g class="c-sensor"><circle cx="210" cy="30" r="8" fill="#3fe0c5"/><path d="M196 30 a14 14 0 0 1 28 0" stroke="#3fe0c5" stroke-width="2" fill="none"/></g>
+              <g class="c-sensor"><circle cx="210" cy="30" r="8" fill="#7CFF9A"/><path d="M196 30 a14 14 0 0 1 28 0" stroke="#7CFF9A" stroke-width="2" fill="none"/></g>
               <rect x="230" y="60" width="64" height="22" rx="3" fill="#1fae5b"/><text x="238" y="76" font-size="12" font-weight="800" fill="#fff">ВЫХОД</text>
-              <circle cx="150" cy="100" r="9" fill="#e8b894"/><rect x="141" y="108" width="18" height="24" rx="6" fill="#2b3a5a"/>
+              <circle cx="150" cy="100" r="9" fill="#e8b894"/><rect x="141" y="108" width="18" height="24" rx="6" fill="#2b4034"/>
             </svg>
           </figure>
           <div class="corr-groups">
@@ -362,14 +362,14 @@
           </div>
           <figure class="air-chart">
             <svg viewBox="0 0 520 230" aria-label="График за учебный день">
-              <rect x="40" y="10" width="440" height="180" rx="6" fill="#0b1626"/>
+              <rect x="40" y="10" width="440" height="180" rx="6" fill="#0A1812"/>
               <line x1="40" y1="${190 - ((1000 - 400) / 2100) * 180}" x2="480" y2="${190 - ((1000 - 400) / 2100) * 180}" stroke="#4ade80" stroke-dasharray="6 6" opacity=".6"/>
               <text x="484" y="${194 - ((1000 - 400) / 2100) * 180}" class="ax">1000</text>
               <text x="44" y="26" class="ax">CO₂, ppm</text>
               <text x="430" y="26" class="ax t">°C</text>
               ${[0, 2, 4, 6, 8].map((h) => `<text x="${40 + h * 55}" y="210" class="ax" text-anchor="middle">${9 + h}:00</text>`).join('')}
-              <polyline class="air-co2" fill="none" stroke="#3fe0c5" stroke-width="4" stroke-linejoin="round"/>
-              <polyline class="air-temp" fill="none" stroke="#ffad4a" stroke-width="4" stroke-linejoin="round"/>
+              <polyline class="air-co2" fill="none" stroke="#7CFF9A" stroke-width="4" stroke-linejoin="round"/>
+              <polyline class="air-temp" fill="none" stroke="#FF9F43" stroke-width="4" stroke-linejoin="round"/>
               <text x="260" y="110" text-anchor="middle" class="air-empty">Выбери способ проветривания</text>
             </svg>
           </figure>

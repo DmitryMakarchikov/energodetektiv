@@ -12,7 +12,6 @@
     { id: 'hvac', name: 'Вечерний климат', hint: '1,1 кВт · 4 ч · не переносим', kw: 1.1, dur: 4, flex: false, start: 17 },
   ];
   const MOD = 'peak';
-  let greeted = false;
 
   function n1(n) {
     return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -304,10 +303,7 @@
   }
 
   function open() {
-    if (!greeted) {
-      greeted = true;
-      try { ED.ui.speak('Вечерний пик перегружает сеть. Перенеси тяжёлую нагрузку на ночь.'); } catch (e) { /* без голоса */ }
-    }
+    try { ED.ui.speak('Вечерний пик перегружает сеть. Перенеси тяжёлую нагрузку на ночь.'); } catch (e) { /* без голоса */ }
     mount();
     paint();
   }

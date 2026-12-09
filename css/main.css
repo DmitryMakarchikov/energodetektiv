@@ -441,6 +441,7 @@ main { position: relative; }
 .map-stat small { color: var(--muted); font-size: .75rem; line-height: 1.2; }
 .map-stat i,
 .map-stat-bar {
+  position: relative;
   display: block;
   height: 6px;
   border-radius: 99px;
@@ -449,19 +450,27 @@ main { position: relative; }
 }
 .map-eco { border: 1px solid rgba(124, 255, 154, .25); }
 .map-eco b { color: var(--accent); }
-.map-eco i::after {
-  content: ""; display: block; height: 100%; width: var(--p, 0%);
-  background: linear-gradient(90deg, var(--accent), #3dd968);
-  box-shadow: 0 0 12px rgba(124, 255, 154, .45);
-  transition: width .45s ease;
-}
 .map-xp { border: 1px solid rgba(255, 159, 67, .28); }
 .map-xp b { color: var(--heat); }
+.map-eco i::after,
 .map-xp .map-stat-bar::after {
-  content: ""; display: block; height: 100%; width: var(--p, 0%);
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--p, 0%);
+  max-width: 100%;
+  border-radius: inherit;
+  transition: width .45s ease;
+}
+.map-eco i::after {
+  background: linear-gradient(90deg, var(--accent), #3dd968);
+  box-shadow: 0 0 12px rgba(124, 255, 154, .45);
+}
+.map-xp .map-stat-bar::after {
   background: linear-gradient(90deg, var(--heat), #ff6b3d);
   box-shadow: 0 0 12px rgba(255, 159, 67, .4);
-  transition: width .45s ease;
 }
 
 .map-ops {
@@ -525,15 +534,9 @@ main { position: relative; }
     radial-gradient(420px 220px at 28% 62%, rgba(255, 159, 67, .28), transparent 70%),
     radial-gradient(360px 200px at 78% 42%, rgba(255, 107, 61, .2), transparent 72%);
 }
-.map-wrap.is-eco::after {
-  opacity: 1;
-  animation: none;
-  top: 0;
-  height: 100%;
-  background:
-    radial-gradient(480px 240px at 36% 68%, rgba(124, 255, 154, .16), transparent 70%),
-    radial-gradient(280px 160px at 86% 18%, rgba(124, 255, 154, .12), transparent 70%);
-}
+.map-wrap.is-eco::after { opacity: 0; animation: none; }
+.map-eco-glow { opacity: 0; transition: opacity .35s ease; }
+.map-wrap.is-eco .map-eco-glow { opacity: 1; }
 @keyframes map-sweep { to { top: 108%; } }
 .map-wrap.svg-ready,
 .map-wrap svg { width: 100%; height: auto; display: block; }
@@ -760,7 +763,7 @@ main { position: relative; }
 
 /* слои карты */
 .map-wrap.is-heat .heat-win { opacity: 1 !important; filter: drop-shadow(0 0 4px #FF9F43); }
-.map-wrap.is-heat .lit-win { opacity: .15; }
+.map-wrap.is-heat .lit-win { animation: none; opacity: .15 !important; }
 .map-wrap.is-heat .scan-route { stroke: #FF9F43; opacity: .7; }
 .map-wrap.is-heat .map-pin:not(.is-locked) .pin-ring { filter: drop-shadow(0 0 8px rgba(255, 159, 67, .55)); }
 .map-wrap.is-eco .eco-roof { fill: #7CFF9A !important; }

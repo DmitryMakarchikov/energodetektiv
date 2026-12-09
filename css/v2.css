@@ -1463,8 +1463,9 @@ html.reduce-motion .sb-map .v-scanline { animation: none; }
 #eco-q4.is-on .b { fill: #163528; stroke: #7CFF9A; }
 #eco-q4 .w { fill: #FF9F43; opacity: .85; }
 #eco-q4.is-on .w { fill: #7CFF9A; }
+/* fill только атрибутом url(#ecoBuf) внутри SVG.
+   fill: url(#…) из этого файла браузер ищет в css/v2.css и красит круг чёрным. */
 .ecp-zone .ecp-fill {
-  fill: url(#ecoBuf);
   opacity: 0;
   pointer-events: none;
   transition: opacity .35s ease;

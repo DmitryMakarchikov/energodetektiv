@@ -316,6 +316,7 @@
   function open() {
     if (!bench || bench.done) bench = fresh();
     paint();
+    try { ED.ui.speak('Калибруй сканер ЭС-01. Чем точнее настройки, тем меньше ложных тревог.'); } catch (e) { /* без голоса */ }
   }
 
   function publish(id, api) {

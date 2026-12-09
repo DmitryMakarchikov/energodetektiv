@@ -6,7 +6,7 @@
   /* маленькие иконки приборов */
   const ICON = {
     tv: '<svg viewBox="0 0 48 40"><rect x="3" y="3" width="42" height="28" rx="3" fill="#0c0f14" stroke="#9fb2cc" stroke-width="2"/><rect x="18" y="31" width="12" height="4" fill="#9fb2cc"/><circle cx="40" cy="27" r="1.8" fill="#ff3b3b"/></svg>',
-    box: '<svg viewBox="0 0 48 40"><rect x="4" y="14" width="40" height="14" rx="3" fill="#1f2430" stroke="#9fb2cc" stroke-width="2"/><circle cx="37" cy="21" r="2" fill="#4dff88"/><rect x="9" y="19" width="16" height="4" rx="2" fill="#3a4352"/></svg>',
+    box: '<svg viewBox="0 0 48 40"><rect x="4" y="14" width="40" height="14" rx="3" fill="#1a241c" stroke="#9fb2cc" stroke-width="2"/><circle cx="37" cy="21" r="2" fill="#4dff88"/><rect x="9" y="19" width="16" height="4" rx="2" fill="#3a4a3e"/></svg>',
     router: '<svg viewBox="0 0 48 40"><line x1="12" y1="22" x2="8" y2="4" stroke="#e9eef3" stroke-width="3" stroke-linecap="round"/><line x1="36" y1="22" x2="40" y2="4" stroke="#e9eef3" stroke-width="3" stroke-linecap="round"/><rect x="4" y="20" width="40" height="14" rx="4" fill="#e9eef3"/><circle cx="14" cy="27" r="2" fill="#4dff88"/><circle cx="22" cy="27" r="2" fill="#4dff88"/><circle cx="30" cy="27" r="2" fill="#ffd34d"/></svg>',
   };
 
@@ -169,12 +169,12 @@
               <path d="M50 240 L62 60 Q120 40 178 60 L190 240 Z" fill="none" stroke="#9aa6b2" stroke-width="4"/>
               <line x1="150" y1="${yOf(1.7)}" x2="186" y2="${yOf(1.7)}" stroke="#ff6074" stroke-width="3"/>
               <text x="152" y="${yOf(1.7) - 6}" class="k-mark">MAX</text>
-              <line x1="150" y1="${yOf(0.5)}" x2="190" y2="${yOf(0.5)}" stroke="#ffad4a" stroke-width="3"/>
+              <line x1="150" y1="${yOf(0.5)}" x2="190" y2="${yOf(0.5)}" stroke="#FF9F43" stroke-width="3"/>
               <text x="152" y="${yOf(0.5) - 6}" class="k-mark">MIN</text>
-              <path d="M188 80 q44 10 26 120" stroke="#2c3440" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <path d="M188 80 q44 10 26 120" stroke="#243a2e" stroke-width="14" fill="none" stroke-linecap="round"/>
               <path d="M62 82 l-34 -26 l6 34 z" fill="#dfe6ee" stroke="#9aa6b2" stroke-width="3"/>
-              <rect x="96" y="38" width="48" height="14" rx="6" fill="#2c3440"/>
-              <rect x="40" y="240" width="160" height="16" rx="6" fill="#2c3440"/>
+              <rect x="96" y="38" width="48" height="14" rx="6" fill="#243a2e"/>
+              <rect x="40" y="240" width="160" height="16" rx="6" fill="#243a2e"/>
               <rect class="k-drag" x="40" y="40" width="170" height="210" fill="transparent"/>
             </svg>
           </figure>
@@ -248,12 +248,12 @@
         <div class="pz-fridge">
           <div class="plan">
             <svg viewBox="0 0 400 260" class="plan-svg" aria-hidden="true">
-              <rect x="10" y="10" width="380" height="240" rx="6" fill="#d9c09a" stroke="#566178" stroke-width="10"/>
+              <rect x="10" y="10" width="380" height="240" rx="6" fill="#d9c09a" stroke="#566e5c" stroke-width="10"/>
               <rect x="210" y="4" width="90" height="12" fill="#bfe3ff"/>
               <rect x="212" y="18" width="86" height="16" rx="4" fill="#ff8a5c"/>
               <path d="M230 40 l-30 60 M260 40 l-10 70 M290 40 l20 60" stroke="#ffd34d" stroke-width="3" stroke-dasharray="6 6" opacity=".7"/>
               <text x="255" y="122" text-anchor="middle" class="plan-t">солнце из окна</text>
-              <rect x="110" y="20" width="80" height="50" rx="4" fill="#2c3440"/>
+              <rect x="110" y="20" width="80" height="50" rx="4" fill="#243a2e"/>
               <circle cx="132" cy="38" r="9" fill="none" stroke="#ff6b3d" stroke-width="3"/><circle cx="166" cy="50" r="9" fill="none" stroke="#ff6b3d" stroke-width="3"/>
               <text x="150" y="66" text-anchor="middle" class="plan-t light">плита</text>
               <rect x="20" y="20" width="70" height="60" rx="4" fill="#8a6a4a" stroke-dasharray="5 4" stroke="#fff" stroke-opacity=".5"/>
@@ -446,7 +446,7 @@
         <div class="pz-sofa">
           <div class="plan">
             <svg viewBox="0 0 400 260" class="plan-svg" aria-hidden="true">
-              <rect x="10" y="10" width="380" height="240" rx="6" fill="#a497c2" stroke="#566178" stroke-width="10"/>
+              <rect x="10" y="10" width="380" height="240" rx="6" fill="#a497c2" stroke="#566e5c" stroke-width="10"/>
               <rect x="200" y="4" width="110" height="12" fill="#bfe3ff"/>
               <rect x="205" y="18" width="100" height="16" rx="4" fill="#ff8a5c"/>
               <rect x="330" y="20" width="50" height="90" rx="4" fill="#6b4a36"/>

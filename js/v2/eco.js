@@ -14,7 +14,6 @@
   ];
 
   const MOD = 'eco-radar';
-  let greeted = false;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -122,8 +121,9 @@
           <path d="M28 0 H0 V28" fill="none" stroke="rgba(124,255,154,.07)"/>
         </pattern>
         <radialGradient id="ecoBuf" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#7CFF9A" stop-opacity=".42"/>
-          <stop offset="55%" stop-color="#3dd968" stop-opacity=".18"/>
+          <stop offset="0%" stop-color="#7CFF9A" stop-opacity=".34"/>
+          <stop offset="42%" stop-color="#7CFF9A" stop-opacity=".14"/>
+          <stop offset="78%" stop-color="#3dd968" stop-opacity=".05"/>
           <stop offset="100%" stop-color="#7CFF9A" stop-opacity="0"/>
         </radialGradient>
       </defs>
@@ -216,7 +216,7 @@
             <li><i class="off"></i>выключен — клик по кольцу</li>
             <li><i class="heat"></i>остров тепла на крышах</li>
           </ul>
-          <div class="v2-iskra">${ED.art.iskraFace()}<p id="eco-say"></p></div>
+          <div class="v2-iskra">${ED.art && ED.art.iskraFace ? ED.art.iskraFace() : ''}<p id="eco-say"></p></div>
         </div>
         <div class="v2-panel">
           <h3>Купол чистого воздуха</h3>
@@ -332,10 +332,7 @@
   }
 
   function open() {
-    if (!greeted) {
-      greeted = true;
-      try { ED.ui.speak('Эко-радар района. Размещай зелёные буферы там, где воздух грязнее.'); } catch (e) { /* без голоса */ }
-    }
+    try { ED.ui.speak('Эко-радар района. Размещай зелёные буферы там, где воздух грязнее.'); } catch (e) { /* без голоса */ }
     mount();
     paint();
   }

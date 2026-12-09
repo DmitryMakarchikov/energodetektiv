@@ -437,21 +437,15 @@
       }
       V2.refreshMapTools();
       V2.refreshChips();
+      try { ED.ui.hush(); } catch (e) { /* без голоса */ }
+      if (ED.ui && ED.ui.voiceCue) {
+        ED.ui.voiceCue('lab', 'Добро пожаловать в лабораторию Энергодетектива два ноль. Выбери модуль на панели.');
+      }
       const strip = $('#map-tools');
       if (strip) {
         strip.classList.add('is-focus');
-        try { strip.scrollIntoView({ block: 'nearest' }); } catch (e) { /* */ }
+        try { strip.scrollIntoView({ block: 'center' }); } catch (e) { /* */ }
       }
-      const live = CARDS.filter((c) => !c.stub);
-      const list = live.map((c) => `<button type="button" class="v2-opt" data-pick="${esc(c.id)}"><b>${esc(c.title)}</b><small>${esc(c.desc)}</small></button>`).join('');
-      V2._kicker = 'ЭС-01 · район';
-      V2.openShell('Инструменты детектива', `<div class="v2-opts">${list}</div>`, {
-        foot: [el('button', { type: 'button', class: 'btn', text: 'Закрыть', onclick: () => V2.closeShell() })],
-      });
-      const body = $('#dlg-v2-body');
-      body?.querySelectorAll('[data-pick]').forEach((b) => {
-        b.addEventListener('click', () => { V2.closeShell(); V2.open(b.getAttribute('data-pick')); });
-      });
     } finally {
       V2._openingTools = false;
     }

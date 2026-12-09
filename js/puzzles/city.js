@@ -152,13 +152,13 @@
           <figure class="door-fig">
             <svg viewBox="0 0 260 220" aria-hidden="true">
               <rect width="260" height="220" rx="12" fill="#1b2433"/>
-              <rect x="70" y="40" width="120" height="170" fill="#3a4458"/>
+              <rect x="70" y="40" width="120" height="170" fill="#3a5244"/>
               <rect class="dc-curtain" x="64" y="28" width="132" height="14" rx="4" fill="#cfd8e1"/>
               <rect class="dc-hot" x="64" y="38" width="132" height="6" rx="3" fill="#ff6b3d"/>
               <rect class="dc-closed" x="76" y="46" width="108" height="164" fill="#9fc6e0" opacity=".6" stroke="#c9d3dc" stroke-width="3"/>
               <polygon class="dc-open" points="76,46 120,58 120,198 76,210" fill="#9fc6e0" opacity=".6" stroke="#c9d3dc" stroke-width="3"/>
               <path class="dc-open" d="M112 210 l18 -12 h12 v12 z" fill="#c4683f"/>
-              <rect class="dc-closer" x="140" y="48" width="36" height="8" rx="3" fill="#2b3446"/>
+              <rect class="dc-closer" x="140" y="48" width="36" height="8" rx="3" fill="#243d30"/>
               <g class="dc-heat">${[0, 1, 2].map((i) => `<path class="warm-flow d${i + 1}" d="M${200 + i * 16} 180 q-14 -24 0 -48 q14 -24 0 -48" stroke="#ff8a3d" stroke-width="6" fill="none" stroke-linecap="round"/>`).join('')}</g>
               <text x="210" y="30" class="dc-t">−8 °C</text>
             </svg>

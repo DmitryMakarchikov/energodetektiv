@@ -101,6 +101,7 @@
   }
 
   function go() {
+    ED.ui.hush();
     st.i++;
     if (st.i >= st.ev.tasks.length) { finish(); return; }
     const t = st.ev.tasks[st.i];
@@ -294,7 +295,7 @@
           b.classList.add('right');
           $$('.opt', list).forEach((x) => { x.disabled = true; });
           /* человечек идёт по маршруту */
-          svg.querySelector('.ev-walker').innerHTML = `<circle r="9" fill="#fff" stroke="#3fe0c5" stroke-width="4"><animateMotion dur="2.6s" fill="freeze" path="${art().routes[o.id]}"/></circle>`;
+          svg.querySelector('.ev-walker').innerHTML = `<circle r="9" fill="#fff" stroke="#7CFF9A" stroke-width="4"><animateMotion dur="2.6s" fill="freeze" path="${art().routes[o.id]}"/></circle>`;
           say(o.why, 'good');
           solved();
         } else {

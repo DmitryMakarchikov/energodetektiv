@@ -82,7 +82,11 @@
     $('#qz-body').append(fb);
     const last = st.i === ED.quizData[st.v].length - 1;
     const next = el('button', { type: 'button', class: 'btn btn-primary', text: last ? 'Результат' : 'Дальше' });
-    next.addEventListener('click', () => { if (last) finish(); else { st.i++; renderQuestion(); } });
+    next.addEventListener('click', () => {
+      ED.ui.hush();
+      if (last) finish();
+      else { st.i++; renderQuestion(); }
+    });
     $('#qz-actions').innerHTML = '';
     $('#qz-actions').append(next);
     next.focus();

@@ -4,15 +4,31 @@
   const UI = { current: 'menu', prev: 'menu' };
   const store = () => ED.store.data;
 
+  /* один раз на заход: только фраза, которая есть в plainToId */
+  UI.voiceCue = (slot, text) => {
+    if (!text || !store().settings.voice || !UI.canSpeak()) return;
+    UI._voiceOnce = UI._voiceOnce || {};
+    if (slot && UI._voiceOnce[slot]) return;
+    if (slot) UI._voiceOnce[slot] = true;
+    UI.speak(text);
+  };
+
   /* экраны */
   UI.show = (name) => {
-    if (UI.current !== name) UI.prev = UI.current;
+    const changed = UI.current !== name;
+    if (changed) {
+      UI.prev = UI.current;
+      try { UI.hush(); } catch (e) { /* дорожки ещё нет */ }
+    }
     UI.current = name;
     $$('.screen').forEach((s) => s.classList.toggle('is-active', s.id === `screen-${name}`));
     document.body.dataset.screen = name;
     $('#topbar-case').hidden = name !== 'game';
     if (name !== 'game') UI.iskra.hide();
-    if (name === 'menu') UI.updateMenu();
+    if (name === 'menu') {
+      UI.updateMenu();
+      UI.voiceCue('menu', 'Привет! Я Искра. Теперь я буду говорить вслух.');
+    }
     window.scrollTo(0, 0);
     const h = $(`#screen-${name} h1, #screen-${name} h2`);
     if (h && name !== 'game') {
@@ -154,6 +170,8 @@
       UI.speak(wasOff
         ? 'Голос включён. Я Искра, помощник энергосканера эс-ноль один.'
         : 'Привет! Я Искра. Теперь я буду говорить вслух.');
+      UI._voiceOnce = UI._voiceOnce || {};
+      UI._voiceOnce.menu = true;
     }
     return s.voice;
   };
@@ -316,6 +334,22 @@
   /* все три дела раскрыты? */
   UI.allDone = () => ED.caseOrder.every((id) => store().cases[id] && store().cases[id].done);
 
+  const MAP_LAYERS = ['scan', 'heat', 'eco'];
+  UI.setMapLayer = (layer) => {
+    const name = MAP_LAYERS.includes(layer) ? layer : 'scan';
+    const mapEl = $('#map');
+    if (mapEl) {
+      mapEl.dataset.layer = name;
+      mapEl.classList.remove('is-scan', 'is-heat', 'is-eco');
+      mapEl.classList.add(`is-${name}`);
+    }
+    document.querySelectorAll('.map-layers [data-layer]').forEach((b) => {
+      const on = b.dataset.layer === name;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+
   UI.renderMap = () => {
     const list = ED.caseOrder.map((id) => {
       const c = ED.cases[id];
@@ -328,22 +362,13 @@
     const ecoBar = $('#map-eco-bar');
     const ecoNote = $('#map-eco-note');
     if (ecoEl) ecoEl.textContent = `${eco}%`;
-    if (ecoBar) ecoBar.style.setProperty('--p', `${eco}%`);
+    if (ecoBar) ecoBar.style.setProperty('--p', `${Math.max(0, Math.min(100, eco))}%`);
     if (ecoNote) ecoNote.textContent = `закрыто ${doneN}/${list.length}`;
 
     const map = $('#map');
     const layer = map?.dataset.layer || 'scan';
-    if (map) {
-      map.innerHTML = ED.art.map(list, { compact: window.innerWidth < 640 });
-      map.classList.remove('is-scan', 'is-heat', 'is-eco');
-      map.classList.add(`is-${layer}`);
-      map.dataset.layer = layer;
-    }
-    document.querySelectorAll('.map-layers [data-layer]').forEach((b) => {
-      const on = b.dataset.layer === layer;
-      b.classList.toggle('is-on', on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
+    if (map) map.innerHTML = ED.art.map(list, { compact: window.innerWidth < 640 });
+    UI.setMapLayer(layer);
 
     const activeId = (list.find((c) => !c.locked && !c.done) || {}).id;
     $('#case-list').innerHTML = list.map((c) => {
@@ -780,6 +805,7 @@
         if (name === 'archive') UI.renderArchive();
         if (name === 'menu') UI.updateMenu();
         UI.show(name);
+        if (name === 'map') UI.voiceCue('map', 'Начнём? Включи электросканер!');
         return;
       }
       const op = e.target.closest('[data-open]');
@@ -829,18 +855,14 @@
       layers.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-layer]');
         if (!btn) return;
-        const layer = btn.dataset.layer;
-        const mapEl = $('#map');
-        if (!mapEl) return;
-        layers.querySelectorAll('[data-layer]').forEach((b) => {
-          const on = b === btn;
-          b.classList.toggle('is-on', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        mapEl.dataset.layer = layer;
-        mapEl.classList.remove('is-scan', 'is-heat', 'is-eco');
-        mapEl.classList.add(`is-${layer}`);
+        UI.setMapLayer(btn.dataset.layer);
         try { ED.sound.play('click'); } catch (err) { /* */ }
+        const layerLine = {
+          scan: 'Не верь всему, что показывает сканер. Иногда энергия расходуется вполне оправданно. Сначала найди причину!',
+          heat: 'Слева — энергосканер ЭС-01. Электро показывает, что потребляет электричество, Тепло — куда уходит тепло.',
+          eco: 'Буфер — это живая инфраструктура: воздух, тень, CO₂-сток.',
+        }[btn.dataset.layer];
+        if (layerLine) UI.speak(layerLine);
       });
     }
 
@@ -849,6 +871,7 @@
       if (btn.closest('#screen-brief, #screen-play')) return;
       btn.addEventListener('click', (e) => {
         e.preventDefault();
+        e.stopPropagation();
         try { ED.sound.play('click'); } catch (err) { /* */ }
         if (ED.v2 && ED.v2.showLab) ED.v2.showLab();
         else { UI.renderMap(); UI.show('map'); }
@@ -926,7 +949,11 @@
       s.demo = f.demo.checked;
       ED.store.save();
       UI.applySettings();
-      if (voiceJustOn) UI.speak('Привет! Я Искра. Теперь я буду говорить вслух.');
+      if (voiceJustOn) {
+        UI.speak('Привет! Я Искра. Теперь я буду говорить вслух.');
+        UI._voiceOnce = UI._voiceOnce || {};
+        UI._voiceOnce.menu = true;
+      }
       if (!s.voice) UI.hush();
       if (UI.current === 'map') UI.renderMap();
       if (UI.current === 'game') ED.game.refresh();

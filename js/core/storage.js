@@ -16,6 +16,8 @@
     lights: {},         /* загадки про свет (для достижения) */
     tutorial: {},       /* какие обучения уже показаны */
     run: null,          /* незаконченное дело */
+    /* лаборатория 2.0: опыт, прогресс модулей, апгрейды сканера */
+    v2: { xp: 0, modules: {}, upgrades: {}, devices: {} },
   });
 
   /* ключ сохранения профиля: первый профиль живёт по старому ключу — прежний прогресс не теряется */
@@ -35,7 +37,19 @@
       if (!raw) return defaults();
       const saved = JSON.parse(raw);
       const base = defaults();
-      return { ...base, ...saved, settings: { ...base.settings, ...(saved.settings || {}) } };
+      const v2s = (saved.v2 && typeof saved.v2 === 'object' && !Array.isArray(saved.v2)) ? saved.v2 : {};
+      return {
+        ...base,
+        ...saved,
+        settings: { ...base.settings, ...(saved.settings || {}) },
+        v2: {
+          ...v2s,
+          xp: Number.isFinite(Number(v2s.xp)) ? Number(v2s.xp) : 0,
+          modules: { ...(v2s.modules && typeof v2s.modules === 'object' ? v2s.modules : {}) },
+          upgrades: { ...(v2s.upgrades && typeof v2s.upgrades === 'object' ? v2s.upgrades : {}) },
+          devices: { ...(v2s.devices && typeof v2s.devices === 'object' ? v2s.devices : {}) },
+        },
+      };
     } catch (e) {
       /* битое сохранение или запрет на хранилище — начинаем с нуля */
       return defaults();
@@ -60,9 +74,58 @@
     if (me && me.name !== data.settings.name) { me.name = data.settings.name; saveProfiles(); }
   }
 
+  /* объект v2 всегда на месте: xp, modules, upgrades (+ devices и прочие поля модулей) */
+  function v2bag(obj, key) {
+    if (!obj[key] || typeof obj[key] !== 'object' || Array.isArray(obj[key])) obj[key] = {};
+  }
+
+  function ensureV2() {
+    if (!data.v2 || typeof data.v2 !== 'object' || Array.isArray(data.v2)) {
+      data.v2 = { xp: 0, modules: {}, upgrades: {}, devices: {} };
+    }
+    const v = data.v2;
+    const n = Number(v.xp);
+    v.xp = Number.isFinite(n) ? n : 0;
+    v2bag(v, 'modules');
+    v2bag(v, 'upgrades');
+    v2bag(v, 'devices');
+    return v;
+  }
+
   ED.store = {
     get data() { return data; },
     save,
+    /* помощники лаборатории 2.0 — тот же объект, что ED.store.data.v2 */
+    v2: {
+      ensure: ensureV2,
+      xp() { return ensureV2().xp; },
+      addXp(n) {
+        const v = ensureV2();
+        v.xp = Math.max(0, (Number(v.xp) || 0) + (Number(n) || 0));
+        save();
+        return v.xp;
+      },
+      module(id) {
+        const cur = ensureV2().modules[id];
+        return (cur && typeof cur === 'object' && !Array.isArray(cur)) ? cur : {};
+      },
+      patchModule(id, patch) {
+        const v = ensureV2();
+        const cur = (v.modules[id] && typeof v.modules[id] === 'object' && !Array.isArray(v.modules[id])) ? v.modules[id] : {};
+        v.modules[id] = { ...cur, ...(patch || {}) };
+        save();
+        return v.modules[id];
+      },
+      upgrade(id) {
+        const val = ensureV2().upgrades[id];
+        return val == null ? 0 : val;
+      },
+      setUpgrade(id, value) {
+        ensureV2().upgrades[id] = value;
+        save();
+        return value;
+      },
+    },
     reset() {
       const keepSettings = data.settings;
       data = defaults();

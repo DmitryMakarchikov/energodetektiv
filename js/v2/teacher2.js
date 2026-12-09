@@ -84,6 +84,7 @@
         el('button', { type: 'button', class: 'btn', text: 'Закрыть', onclick: () => ED.v2.closeShell() }),
       ],
     });
+    try { ED.ui.speak('Панель педагога. Следи за прогрессом класса и пакетами дел.'); } catch (e) { /* без голоса */ }
   }
 
   if (ED.v2 && ED.v2.register) ED.v2.register('teacher2', { open });

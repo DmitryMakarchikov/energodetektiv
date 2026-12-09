@@ -361,7 +361,8 @@
       <defs>
         <pattern id="mp-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0 H0 V40" fill="none" stroke="#7CFF9A" stroke-opacity=".05"/></pattern>
         <linearGradient id="mp-river" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16382c"/><stop offset="1" stop-color="#0e281f"/></linearGradient>
-        <radialGradient id="mp-glow" cx="55%" cy="35%" r="65%"><stop offset="0" stop-color="#7CFF9A" stop-opacity=".09"/><stop offset="1" stop-color="#0C1A14" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mp-glow" cx="55%" cy="35%" r="65%"><stop offset="0" stop-color="#7CFF9A" stop-opacity=".09"/><stop offset="1" stop-color="#7CFF9A" stop-opacity="0"/></radialGradient>
+        <radialGradient id="mp-eco" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7CFF9A" stop-opacity=".26"/><stop offset=".5" stop-color="#7CFF9A" stop-opacity=".08"/><stop offset="1" stop-color="#7CFF9A" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="1200" height="640" fill="#0C1A14"/>
       <rect width="1200" height="640" fill="url(#mp-glow)"/>
@@ -370,6 +371,12 @@
       <path d="M0 430 H1200 M600 0 V640 M0 150 C 300 190, 500 120, 1200 200" stroke="#1a3326" stroke-width="22" fill="none"/>
       <path class="scan-route" d="M0 430 H1200 M600 0 V640 M0 150 C 300 190, 500 120, 1200 200" stroke="#7CFF9A" stroke-width="2" stroke-dasharray="14 12" fill="none" opacity=".4"/>
       <rect x="520" y="404" width="160" height="52" fill="#1a3326"/>
+      <g class="map-eco-glow" aria-hidden="true">
+        <ellipse cx="300" cy="430" rx="190" ry="110" fill="url(#mp-eco)"/>
+        <ellipse cx="700" cy="330" rx="170" ry="100" fill="url(#mp-eco)"/>
+        <ellipse cx="1040" cy="490" rx="200" ry="120" fill="url(#mp-eco)"/>
+        <ellipse cx="150" cy="320" rx="110" ry="70" fill="url(#mp-eco)"/>
+      </g>
       ${district}
       ${turbine(1100, 90)}${turbine(1150, 120)}${turbine(60, 60)}
       ${drone}

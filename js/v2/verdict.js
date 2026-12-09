@@ -357,6 +357,7 @@
         const dlg = document.getElementById('dlg-v2');
         if (dlg && dlg.open) { try { dlg.close(); } catch (e) { /* уже закрыт */ } }
         ED.ui.show('verdict');
+        try { ED.ui.speak('Вынеси вердикт: настоящая потеря или ложная тревога?'); } catch (e) { /* без голоса */ }
       },
     });
   }

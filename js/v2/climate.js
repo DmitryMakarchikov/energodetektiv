@@ -18,7 +18,6 @@
   const OUT = -7;
   const MONTH = 1100;
   const MOD = 'climate';
-  let greeted = false;
 
   function n1(n) {
     return Number(n).toLocaleString('ru-RU', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -324,10 +323,7 @@
   }
 
   function open() {
-    if (!greeted) {
-      greeted = true;
-      try { ED.ui.speak('Климат по комнатам. Не греем пустые зоны.'); } catch (e) { /* без голоса */ }
-    }
+    try { ED.ui.speak('Климат по комнатам. Не греем пустые зоны.'); } catch (e) { /* без голоса */ }
     mount();
     paint({ sliders: true });
   }

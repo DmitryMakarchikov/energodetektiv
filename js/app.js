@@ -10,6 +10,7 @@
 
     ED.ui.bind();
     ED.game.bind();
+    if (ED.v2 && ED.v2.bind) ED.v2.bind();
     ED.ui.applySettings();
     ED.ui.updateMenu();
     ED.ui.show('menu');
@@ -19,6 +20,7 @@
       ED.sound.play('click');
       ED.ui.renderMap();
       ED.ui.show('map');
+      if (ED.ui.voiceCue) ED.ui.voiceCue('map', 'Начнём? Включи электросканер!');
     });
 
     /* продолжить незаконченное дело */
