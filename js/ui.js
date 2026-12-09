@@ -806,6 +806,12 @@
         if (name === 'menu') UI.updateMenu();
         UI.show(name);
         if (name === 'map') UI.voiceCue('map', 'Начнём? Включи электросканер!');
+        if (name === 'verdict') {
+          try { UI.speak('Вынеси вердикт: настоящая потеря или ложная тревога?'); } catch (e) { /* без голоса */ }
+        }
+        if (name === 'symbiosis') {
+          try { UI.speak('Симбиоз тепла: бросовое тепло пекарни и дата-центра — на район.'); } catch (e) { /* без голоса */ }
+        }
         return;
       }
       const op = e.target.closest('[data-open]');

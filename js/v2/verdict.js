@@ -300,6 +300,7 @@
     cursor = (cursor + dir + n) % n;
     try { ED.ui.hush(); } catch (e) { /* нет озвучки */ }
     render();
+    cueCase();
   }
 
   async function retry() {
@@ -315,6 +316,11 @@
     ED.v2.save();
     try { ED.ui.hush(); } catch (e) { /* нет */ }
     render();
+    cueCase();
+  }
+
+  function cueCase() {
+    try { ED.ui.speak('Не торопись. Сверь сканер с контекстом.'); } catch (e) { /* без голоса */ }
   }
 
   function bind() {
@@ -329,6 +335,7 @@
         cursor = Number(railBtn.dataset.vcase);
         try { ED.ui.hush(); } catch (err) { /* нет */ }
         render();
+        cueCase();
         return;
       }
       const choice = e.target.closest('[data-choice]');
