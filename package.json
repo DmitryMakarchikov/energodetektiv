@@ -1,0 +1,18 @@
+{
+  "name": "energodetektiv",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Энергодетектив — статика + API классов/рейтинга",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}

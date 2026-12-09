@@ -1,3 +1,5 @@
+# Статика energodetektiv уже живёт как static site — runtime на Render не меняется.
+# Игра с API классов — отдельный Node-сервис (тот же репозиторий, npm start).
 services:
   - type: web
     name: energodetektiv
@@ -6,3 +8,15 @@ services:
     buildCommand: ""
     staticPublishPath: .
     autoDeployTrigger: commit
+  - type: web
+    name: energodetektiv-app
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

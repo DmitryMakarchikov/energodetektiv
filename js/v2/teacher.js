@@ -1,4 +1,4 @@
-/* панель педагога 2.0: код класса, пакеты, ученики и кольцо вердиктов. Только этот компьютер. */
+/* панель педагога 2.0: код класса, пакеты, ученики и кольцо вердиктов. Офлайн + класс через API. */
 (function () {
   const ED = window.ED || {};
   const $ = (s) => document.querySelector(s);
@@ -8,7 +8,14 @@
   const CASES = ['apartment', 'college', 'city'];
   const EVENTS = ['water', 'earth', 'car'];
 
-  const esc = (s) => (ED.v2 && ED.v2.esc ? ED.v2.esc(s) : String(s ?? ''));
+  const esc = (s) => {
+    if (ED.v2 && ED.v2.esc) return ED.v2.esc(s);
+    return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+  };
+
+  const nameKey = (s) => String((s && s.name) || '').trim().toLowerCase().replace(/\s+/g, ' ');
 
   function makeCode() {
     const letters = 'АБВГДЕ';
@@ -150,20 +157,100 @@
     if (note) {
       note.textContent = demo
         ? 'Кольцо и таблица — учебный пример. Как только на компьютере появится детектив с именем или прогрессом, цифры станут его.'
-        : `Собрано ${total} ${total === 1 ? 'вердикт' : 'вердиктов'} с профилей этого компьютера. В сеть ничего не уходит.`;
+        : `Собрано ${total} ${total === 1 ? 'вердикт' : 'вердиктов'} с профилей этого компьютера. Кольцо считает только локальные вердикты.`;
     }
   }
 
-  function renderTable(students, demo) {
+  function remoteRow(s) {
+    return {
+      name: (s.name || 'Без имени').trim(),
+      caseDone: Number(s.caseDone) || 0,
+      stars: Number(s.stars) || 0,
+      events: Number(s.events) || 0,
+      verdictN: Number(s.verdictN) || 0,
+      correct: 0,
+      links: Number(s.links) || 0,
+      xp: Number(s.xp) || 0,
+      answers: {},
+      real: true,
+      demo: false,
+      remote: true,
+    };
+  }
+
+  function mergeClass(local, remote) {
+    const map = new Map();
+    const put = (s, fromRemote) => {
+      const k = nameKey(s) || `${fromRemote ? 'R' : 'L'}:${s.clientId || s.name || map.size}`;
+      const prev = map.get(k);
+      if (!prev) {
+        map.set(k, Object.assign({}, s, { local: !fromRemote, remote: !!fromRemote }));
+        return;
+      }
+      map.set(k, {
+        name: prev.name || s.name,
+        caseDone: Math.max(prev.caseDone || 0, s.caseDone || 0),
+        stars: Math.max(prev.stars || 0, s.stars || 0),
+        events: Math.max(prev.events || 0, s.events || 0),
+        verdictN: Math.max(prev.verdictN || 0, s.verdictN || 0),
+        correct: Math.max(prev.correct || 0, s.correct || 0),
+        links: Math.max(prev.links || 0, s.links || 0),
+        xp: Math.max(prev.xp || 0, s.xp || 0),
+        answers: (prev.answers && Object.keys(prev.answers).length) ? prev.answers : (s.answers || {}),
+        real: true,
+        demo: false,
+        local: !!(prev.local || !fromRemote),
+        remote: !!(prev.remote || fromRemote),
+      });
+    };
+    (local || []).forEach((s) => put(s, false));
+    (remote || []).forEach((s) => put(remoteRow(s), true));
+    return [...map.values()];
+  }
+
+  function setChannelUi(online, n) {
+    const kicker = document.querySelector('#t2 .t2-kicker');
+    const lead = document.querySelector('#t2 .t2-lead');
+    if (kicker) kicker.textContent = online ? 'Панель педагога · класс онлайн' : 'Панель педагога · офлайн';
+    if (lead) {
+      lead.textContent = online
+        ? `Код класса синхронизирован с сервером. В рейтинге класса: ${n}. Кольцо вердиктов — только с профилей этого компьютера.`
+        : 'Код класса, пакеты сценариев и вердикты учеников с этого компьютера. Без сети данные не уходят на сервер.';
+    }
+  }
+
+  async function fetchClassBoard(code) {
+    if (!ED.api) return [];
+    const c = String(code || '').trim();
+    if (!c) return [];
+    try {
+      await ED.api.health();
+      if (!ED.api.online) return [];
+      if (ED.api.setClassCode) ED.api.setClassCode(c);
+      await ED.api.ensureClass(c);
+      const data = await ED.api.loadClass(c);
+      const list = (data && data.students) || [];
+      return list.filter((s) => {
+        const name = String(s.name || '').trim();
+        return (name && name !== 'Без имени')
+          || Number(s.xp) || Number(s.stars) || Number(s.caseDone)
+          || Number(s.events) || Number(s.verdictN) || Number(s.links);
+      });
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function renderTable(students, demo, { online = false, remoteN = 0 } = {}) {
     const body = document.querySelector('#t2-table tbody');
     const note = $('#t2-students-note');
     if (!body) return;
     const rows = demo ? DEMO : students.slice().sort((a, b) => b.xp - a.xp || a.name.localeCompare(b.name, 'ru'));
     body.innerHTML = rows.map((s) => {
-      const acc = s.verdictN ? `${Math.round((s.correct / s.verdictN) * 100)}%` : '—';
-      const accCls = !s.verdictN ? '' : (s.correct / s.verdictN >= 0.7 ? 'is-good' : 'is-mid');
+      const acc = s.verdictN && s.correct ? `${Math.round((s.correct / s.verdictN) * 100)}%` : '—';
+      const accCls = !s.verdictN || !s.correct ? '' : (s.correct / s.verdictN >= 0.7 ? 'is-good' : 'is-mid');
       return `<tr class="${s.demo ? 'is-demo' : ''}">
-        <td>${esc(s.name)}${s.demo ? '<i class="tag">пример</i>' : ''}</td>
+        <td>${esc(s.name)}${s.demo ? '<i class="tag">пример</i>' : ''}${s.remote && !s.local ? '<i class="tag">сервер</i>' : ''}</td>
         <td>${s.caseDone}/3</td>
         <td>${s.stars}</td>
         <td>${s.events}/3</td>
@@ -174,9 +261,12 @@
       </tr>`;
     }).join('');
     if (note) {
-      note.textContent = demo
-        ? 'На этом компьютере пока нет детективов с именем или прогрессом. Ниже — как таблица будет выглядеть.'
-        : `Профили этого компьютера: ${students.length}. Пустой детектив без имени в сводку не попадает.`;
+      if (demo) note.textContent = 'На этом компьютере пока нет детективов с именем или прогрессом. Ниже — как таблица будет выглядеть.';
+      else if (online && remoteN) {
+        const localN = students.filter((s) => s.local).length;
+        note.textContent = `Класс на сервере: ${remoteN} · локально на ПК: ${localN}. Одинаковые имена сведены в одну строку.`;
+      } else if (online) note.textContent = 'Класс на сервере пока пуст. Как только детективы зайдут с этим кодом — они появятся здесь.';
+      else note.textContent = `Профили этого компьютера: ${students.length}. Пустой детектив без имени в сводку не попадает.`;
     }
   }
 
@@ -216,7 +306,8 @@
       const next = input.value.trim().slice(0, 16) || makeCode();
       input.value = next;
       try { localStorage.setItem(CODE, next); } catch (e) { /* без хранилища */ }
-      say('Код сохранён на этом компьютере.');
+      try { if (ED.api && ED.api.setClassCode) ED.api.setClassCode(next); } catch (e) { /* офлайн */ }
+      render().then(() => say(ED.api && ED.api.online ? 'Код привязан к классу на сервере.' : 'Код сохранён на этом компьютере.'));
     });
     const copy = $('#t2-copy');
     const fresh = $('#t2-newcode');
@@ -230,21 +321,31 @@
         const next = makeCode();
         input.value = next;
         try { localStorage.setItem(CODE, next); } catch (e) { /* экран */ }
-        say('Новый код только для этого компьютера. Учеников он не удаляет.');
+        try { if (ED.api && ED.api.setClassCode) ED.api.setClassCode(next); } catch (e) { /* офлайн */ }
+        render().then(() => say('Новый код класса. Старые ученики на сервере останутся по старому коду.'));
       });
     }
   }
 
-  function render() {
+  async function render() {
     if (!$('#t2')) return;
-    const students = readStudents();
-    const demo = students.length === 0;
+    const local = readStudents();
+    const code = ($('#t2-code') && $('#t2-code').value.trim()) || '';
+    const remote = await fetchClassBoard(code);
+    const online = !!(ED.api && ED.api.online);
+    const students = mergeClass(local, remote);
+    const demo = !online && !students.length;
     const flag = $('#t2-mode');
-    if (flag) flag.textContent = demo ? 'пример класса' : 'данные компьютера';
+    if (flag) {
+      flag.textContent = online
+        ? (students.length ? 'класс онлайн' : 'класс онлайн · пока пусто')
+        : (demo ? 'пример класса' : 'данные компьютера');
+    }
+    setChannelUi(online, remote.length);
     renderPacks(students, demo);
     if (demo) donut({ okFalse: 8, okReal: 7, bad: 3 }, true);
-    else donut(classBreakdown(students), false);
-    renderTable(students, demo);
+    else donut(classBreakdown(local), false);
+    renderTable(students, demo, { online, remoteN: remote.length });
   }
 
   bindCode();

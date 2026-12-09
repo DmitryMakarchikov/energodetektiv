@@ -42,7 +42,7 @@
     { id: 'carbon', reg: 'carbon', tag: 'Светофор', title: 'Углеродный светофор', desc: 'Когда ватт зелёный, а когда сеть сидит на грязном пике.', stub: true, glyph: 'light', also: ['carbon-light'] },
     { id: 'storm', reg: 'storm', tag: 'Ивент', title: 'Шторм в сети', desc: 'Мороз, жара или обрыв: удержать тепло и свет в районе.', stub: true, heat: true, glyph: 'storm' },
     { id: 'microgrid', reg: 'microgrid', tag: 'Контур', title: 'Микросеть', desc: 'Солнце, ветер и накопитель на одном дворе. Песочница контура.', stub: true, glyph: 'grid' },
-    { id: 'leaderboard', reg: 'league', tag: 'Район', title: 'Рейтинг района', desc: 'Детективы этого компьютера и легенды квартала — кто копит опыт.', stub: true, glyph: 'cup' },
+    { id: 'leaderboard', reg: 'league', tag: 'Район', title: 'Рейтинг района', desc: 'Детективы класса и этого компьютера — кто копит опыт.', glyph: 'cup' },
   ];
 
   const GLYPH = {
@@ -134,11 +134,18 @@
       total = s.xp;
     }
     V2.refreshChips();
+    if (typeof V2.refreshMapTools === 'function') V2.refreshMapTools();
     if (note && add) {
       const sign = add > 0 ? `+${add}` : String(add);
       try { ED.ui.toast(`${note} · ${sign} XP`, { ico: 'star', type: 'gold' }); } catch (e) { /* нет тоста */ }
       try { ED.sound.play(add > 0 ? 'star' : 'click'); } catch (e) { /* тихо */ }
     }
+    try {
+      if (ED.api && typeof ED.api.pushProgress === 'function') {
+        clearTimeout(V2._syncT);
+        V2._syncT = setTimeout(() => { ED.api.pushProgress().catch(() => {}); }, 600);
+      }
+    } catch (e) { /* офлайн */ }
     return total;
   };
 
