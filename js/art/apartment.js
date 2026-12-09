@@ -6,27 +6,27 @@
 
   /* дом: перекрытия, соседи, наружные стены */
   const building = () => `
-    <rect width="1600" height="900" fill="#0a1220"/>
-    <rect x="0" y="0" width="1600" height="78" fill="#121b2c"/>
+    <rect width="1600" height="900" fill="#0A1812"/>
+    <rect x="0" y="0" width="1600" height="78" fill="#152820"/>
     <rect x="140" y="18" width="160" height="60" fill="#2a2416" opacity=".55"/>
-    <rect x="880" y="10" width="220" height="68" fill="#1d2a3a" opacity=".7"/>
+    <rect x="880" y="10" width="220" height="68" fill="#1a3326" opacity=".7"/>
     <rect x="1320" y="22" width="140" height="56" fill="#2a2416" opacity=".45"/>
-    <rect x="0" y="78" width="1600" height="44" fill="#3a4458"/>
-    <rect x="0" y="78" width="1600" height="6" fill="#4c5870"/>
-    <rect x="0" y="800" width="1600" height="46" fill="#3a4458"/>
-    <rect x="0" y="800" width="1600" height="5" fill="#56627c"/>
+    <rect x="0" y="78" width="1600" height="44" fill="#3a5244"/>
+    <rect x="0" y="78" width="1600" height="6" fill="#4c6454"/>
+    <rect x="0" y="800" width="1600" height="46" fill="#3a5244"/>
+    <rect x="0" y="800" width="1600" height="5" fill="#566e5c"/>
     <rect x="0" y="846" width="1600" height="54" fill="#0e1624"/>
     <rect x="260" y="860" width="180" height="40" fill="#2a2416" opacity=".4"/>
-    <rect x="1100" y="858" width="200" height="42" fill="#1d2a3a" opacity=".6"/>
-    <rect x="0" y="122" width="24" height="678" fill="#4a5468"/>
-    <rect x="1576" y="122" width="24" height="678" fill="#4a5468"/>`;
+    <rect x="1100" y="858" width="200" height="42" fill="#1a3326" opacity=".6"/>
+    <rect x="0" y="122" width="24" height="678" fill="#4a5e50"/>
+    <rect x="1576" y="122" width="24" height="678" fill="#4a5e50"/>`;
 
   /* межкомнатные стены — рисуются поверх комнат */
   const walls = () => `
-    <rect x="500" y="122" width="20" height="678" fill="#566178"/>
-    <rect x="500" y="122" width="4" height="678" fill="#6b7792"/>
-    <rect x="1010" y="122" width="20" height="678" fill="#566178"/>
-    <rect x="1010" y="122" width="4" height="678" fill="#6b7792"/>`;
+    <rect x="500" y="122" width="20" height="678" fill="#566e5c"/>
+    <rect x="500" y="122" width="4" height="678" fill="#6b8470"/>
+    <rect x="1010" y="122" width="20" height="678" fill="#566e5c"/>
+    <rect x="1010" y="122" width="4" height="678" fill="#6b8470"/>`;
 
   /* пол-паркет */
   const parquet = (x1, x2, color) => {
@@ -52,7 +52,7 @@
     <ellipse cx="200" cy="330" rx="220" ry="200" fill="url(#ap-warm)" opacity=".28" pointer-events="none"/>
     <g data-obj="kitchenLamp" class="obj">
       <line x1="200" y1="122" x2="200" y2="166" stroke="#2a2f38" stroke-width="2"/>
-      <path d="M178 166 h44 l10 22 h-64z" fill="#2f3b4c"/>
+      <path d="M178 166 h44 l10 22 h-64z" fill="#2a4034"/>
       <ellipse cx="200" cy="190" rx="20" ry="5" fill="#fff4d6"/>
     </g>
     <g data-obj="cabinets" class="obj">
@@ -68,9 +68,9 @@
     <rect x="132" y="616" width="70" height="160" rx="3" fill="#6b8f78"/>
     <rect x="190" y="640" width="5" height="30" rx="2" fill="#d9d9d9"/>
     <g data-obj="oven" class="obj">
-      <rect x="208" y="586" width="66" height="10" rx="2" fill="#2c3440"/>
+      <rect x="208" y="586" width="66" height="10" rx="2" fill="#243a2e"/>
       <circle cx="220" cy="591" r="3" fill="#9aa5b1"/><circle cx="234" cy="591" r="3" fill="#9aa5b1"/><circle cx="248" cy="591" r="3" fill="#9aa5b1"/><circle cx="262" cy="591" r="3" fill="#9aa5b1"/>
-      <rect x="208" y="600" width="66" height="112" rx="4" fill="#2c3440"/>
+      <rect x="208" y="600" width="66" height="112" rx="4" fill="#243a2e"/>
       <rect x="216" y="618" width="50" height="62" rx="4" fill="#141a22"/>
       <rect x="220" y="606" width="42" height="5" rx="2" fill="#9aa5b1"/>
     </g>
@@ -93,13 +93,13 @@
         <path class="steam-p" d="M236 494 q-9 -14 0 -26 q9 -12 0 -24" stroke="#fff" stroke-width="4" fill="none" opacity=".55" stroke-linecap="round"/>
         <path class="steam-p s2" d="M246 496 q-8 -12 0 -22 q8 -10 0 -20" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>
       </g>
-      <rect x="212" y="550" width="52" height="8" rx="3" fill="#2c3440"/>
+      <rect x="212" y="550" width="52" height="8" rx="3" fill="#243a2e"/>
       <path d="M220 550 L224 508 Q238 500 252 508 L256 550 Z" fill="#dfe6ee"/>
       <rect x="232" y="512" width="11" height="34" rx="3" fill="#2c3f55"/>
       <rect class="kettle-water" x="232" y="512" width="11" height="34" rx="3" fill="#5fb4ff"/>
-      <path d="M256 514 q15 4 9 30" stroke="#2c3440" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <path d="M256 514 q15 4 9 30" stroke="#243a2e" stroke-width="6" fill="none" stroke-linecap="round"/>
       <path d="M224 518 l-12 -8 l2 10 z" fill="#dfe6ee"/>
-      <rect x="228" y="502" width="20" height="6" rx="3" fill="#2c3440"/>
+      <rect x="228" y="502" width="20" height="6" rx="3" fill="#243a2e"/>
     </g>
     <g data-obj="kWindow" class="obj">${K.window({ x: 296, y: 200, w: 92, h: 236, p: P, seed: 3 })}</g>
     <g data-obj="kRadiator" class="obj">${K.radiator(296, 604, 92, 104)}</g>
@@ -113,7 +113,7 @@
       <rect x="402" y="380" width="92" height="405" rx="12" fill="url(#ap-metal)"/>
       <line x1="402" y1="520" x2="494" y2="520" stroke="#a9b4bf" stroke-width="3"/>
       <rect x="410" y="450" width="6" height="56" rx="3" fill="#8f9ba8"/><rect x="410" y="532" width="6" height="90" rx="3" fill="#8f9ba8"/>
-      <rect x="410" y="778" width="12" height="9" fill="#2c3440"/><rect x="476" y="778" width="12" height="9" fill="#2c3440"/>
+      <rect x="410" y="778" width="12" height="9" fill="#243a2e"/><rect x="476" y="778" width="12" height="9" fill="#243a2e"/>
       <circle cx="470" cy="560" r="6" fill="#ff6b6b"/><circle cx="452" cy="600" r="5" fill="#ffd34d"/><circle cx="478" cy="618" r="5" fill="#4fa3ff"/>
     </g>
     <!-- записка — отдельный объект поверх холодильника (а не кнопка внутри кнопки) -->
@@ -170,7 +170,7 @@
       <path d="M836 594 h40 l-30 70 h-10 z" fill="#fff" opacity=".05"/>
       <rect x="878" y="672" width="20" height="8" fill="#2a2f38"/>
       <circle class="st-tv-on led-red" cx="942" cy="666" r="2.6" fill="#ff3b3b"/>
-      <rect x="828" y="676" width="48" height="14" rx="2" fill="#1f2430"/>
+      <rect x="828" y="676" width="48" height="14" rx="2" fill="#1a241c"/>
       <circle class="st-tv-on" cx="870" cy="683" r="2.2" fill="#4dff88"/>
     </g>
     <!-- удлинитель отдельно: иначе bbox ТВ тянется к полу и центр клика попадает в тумбу -->
@@ -215,9 +215,9 @@
     <ellipse cx="1300" cy="780" rx="190" ry="15" fill="#5a6fa8" opacity=".75"/>
     <g data-obj="poster" class="obj">
       <rect x="1060" y="230" width="110" height="140" rx="4" fill="#16223d"/>
-      <circle cx="1115" cy="280" r="26" fill="none" stroke="#3fe0c5" stroke-width="5"/>
-      <path d="M1118 262 l-10 20 h10 l-4 16 l12 -22 h-10 z" fill="#ffad4a"/>
-      <rect x="1074" y="324" width="82" height="8" rx="4" fill="#3fe0c5"/><rect x="1084" y="340" width="62" height="6" rx="3" fill="#9fb2cc"/>
+      <circle cx="1115" cy="280" r="26" fill="none" stroke="#7CFF9A" stroke-width="5"/>
+      <path d="M1118 262 l-10 20 h10 l-4 16 l12 -22 h-10 z" fill="#FF9F43"/>
+      <rect x="1074" y="324" width="82" height="8" rx="4" fill="#7CFF9A"/><rect x="1084" y="340" width="62" height="6" rx="3" fill="#9fb2cc"/>
     </g>
     <g data-obj="shelf" class="obj">
       <rect x="1060" y="420" width="170" height="10" rx="3" fill="#8a6a4a"/>
@@ -241,7 +241,7 @@
     <g data-obj="window" class="obj">
       ${K.window({ x: 1340, y: 200, w: 116, h: 236, p: P, seed: 11 })}
       <rect x="1372" y="192" width="52" height="5" rx="2" fill="#8f9ba8"/>
-      <rect class="st-win-fixed" x="1338" y="198" width="120" height="240" fill="none" stroke="#3a4352" stroke-width="3" style="display:none"/>
+      <rect class="st-win-fixed" x="1338" y="198" width="120" height="240" fill="none" stroke="#3a4a3e" stroke-width="3" style="display:none"/>
     </g>
     <g data-obj="wardrobe" class="obj">
       <rect x="1500" y="290" width="72" height="496" rx="4" fill="#6b4a36"/>

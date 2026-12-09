@@ -23,7 +23,7 @@
       const t = i / 12;
       const x = 150 + 340 * t;
       const y = 112 + 4 * 34 * t * (1 - t);
-      bulbs.push(`<circle class="ev-deco ev-bulb" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4.5" fill="${['#ffd34d', '#ff6b6b', '#3fe0c5', '#63b8ff'][i % 4]}"/>`);
+      bulbs.push(`<circle class="ev-deco ev-bulb" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="4.5" fill="${['#ffd34d', '#ff6b6b', '#7CFF9A', '#63b8ff'][i % 4]}"/>`);
     }
     return `<svg class="ev-art ev-city" viewBox="0 0 640 290" role="img" aria-label="Площадь Энергограда вечером: ратуша, дома, магазин, светофор и переход">
       <defs>
@@ -49,7 +49,7 @@
       <!-- подсветка фасада: два луча снизу вверх -->
       <g class="ev-deco"><path d="M262 246 L232 104 L300 104 Z" fill="url(#ev-cone)"/><path d="M378 246 L340 104 L408 104 Z" fill="url(#ev-cone)"/></g>
       <!-- гирлянда -->
-      <path d="M150 112 Q320 180 490 112" fill="none" stroke="#3a4a66" stroke-width="1.5"/>
+      <path d="M150 112 Q320 180 490 112" fill="none" stroke="#3a5244" stroke-width="1.5"/>
       ${bulbs.join('')}
       <!-- магазин с рекламой -->
       <rect x="140" y="186" width="96" height="60" fill="#182a49"/>
@@ -61,7 +61,7 @@
       <!-- фонарь у перехода — работает всегда -->
       <g class="ev-keep"><rect x="414" y="168" width="4" height="78" fill="#7d8aa3"/><rect x="404" y="164" width="24" height="7" rx="3" fill="#7d8aa3"/><ellipse cx="416" cy="214" rx="38" ry="44" fill="url(#ev-glow)"/></g>
       <!-- светофор — работает всегда -->
-      <g class="ev-keep"><rect x="486" y="176" width="4" height="70" fill="#7d8aa3"/><rect x="478" y="150" width="20" height="44" rx="5" fill="#0b1424" stroke="#7d8aa3"/><circle cx="488" cy="161" r="5" fill="#ff6b6b"/><circle cx="488" cy="176" r="5" fill="#3a2a10"/><circle cx="488" cy="186" r="4" fill="#123a22"/></g>
+      <g class="ev-keep"><rect x="486" y="176" width="4" height="70" fill="#7d8aa3"/><rect x="478" y="150" width="20" height="44" rx="5" fill="#0C1A14" stroke="#7d8aa3"/><circle cx="488" cy="161" r="5" fill="#ff6b6b"/><circle cx="488" cy="176" r="5" fill="#3a2a10"/><circle cx="488" cy="186" r="4" fill="#123a22"/></g>
       <!-- подписи во время акции -->
       <g class="ev-tags" font-size="12" font-weight="700">
         <g transform="translate(372 132)"><rect width="108" height="22" rx="6" fill="rgba(11,20,36,.9)" stroke="#4ade80"/><text x="54" y="15" text-anchor="middle" fill="#bdf5cf">переход освещён</text></g>
@@ -80,11 +80,11 @@
   A.carRoute = () => `<svg class="ev-art ev-route" viewBox="0 0 640 300" role="img" aria-label="Схема района: дом, дорога с пешеходным переходом, стройка и колледж">
       <rect width="640" height="300" fill="#11233c"/>
       <!-- стройка -->
-      <rect x="140" y="26" width="220" height="80" rx="6" fill="#2b2a24" stroke="#ffad4a" stroke-width="3" stroke-dasharray="10 7"/>
-      <path d="M300 96 V40 H346 M300 40 L270 58" stroke="#ffad4a" stroke-width="4" fill="none"/>
+      <rect x="140" y="26" width="220" height="80" rx="6" fill="#2b2a24" stroke="#FF9F43" stroke-width="3" stroke-dasharray="10 7"/>
+      <path d="M300 96 V40 H346 M300 40 L270 58" stroke="#FF9F43" stroke-width="4" fill="none"/>
       <text x="196" y="72" font-size="16" font-weight="800" fill="#ffd9a6">СТРОЙКА</text>
       <!-- тротуары и дорога -->
-      <rect y="112" width="640" height="18" fill="#3a4a63"/><rect y="190" width="640" height="18" fill="#3a4a63"/>
+      <rect y="112" width="640" height="18" fill="#3a5244"/><rect y="190" width="640" height="18" fill="#3a5244"/>
       <rect y="130" width="640" height="60" fill="#262f40"/>
       <path d="M0 160 H640" stroke="#e9f1ff" stroke-width="2" stroke-dasharray="18 14" opacity=".5"/>
       <g fill="#e9f1ff">${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="404" y="${133 + i * 9.4}" width="32" height="5"/>`).join('')}</g>
@@ -115,7 +115,7 @@
       <rect x="92" y="150" width="150" height="10" rx="4" fill="#33415c"/>
       <!-- автобус -->
       <g transform="translate(340 92)">
-        <rect width="260" height="86" rx="14" fill="#3fe0c5"/>
+        <rect width="260" height="86" rx="14" fill="#7CFF9A"/>
         <rect x="14" y="12" width="232" height="34" rx="6" fill="#0e3a4a"/>
         <rect x="14" y="56" width="40" height="30" fill="#0e3a4a"/>
         <rect x="200" y="2" width="46" height="18" rx="3" fill="#060a12"/><text x="223" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#ffb347">12</text>
@@ -126,7 +126,7 @@
 
   /* кухня: кран, чайник, шкафчик под раковиной */
   A.waterKitchen = (spots) => `<svg class="ev-art ev-kitchen" viewBox="0 0 640 300" role="img" aria-label="Кухня: раковина с краном, чайник и шкафчик под раковиной">
-      <rect width="640" height="300" fill="#1a2c4a"/>
+      <rect width="640" height="300" fill="#1a3326"/>
       <g stroke="#22385d" stroke-width="2">${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `<path d="M${i * 80} 0 V150"/>`).join('')}<path d="M0 50 H640 M0 100 H640"/></g>
       <rect y="150" width="640" height="16" fill="#c9d6ea"/>
       <rect y="166" width="640" height="134" fill="#2d4470"/>
@@ -140,7 +140,7 @@
           <path d="M300 174 V214 Q300 228 316 228 H360" stroke="#9aa7bd" stroke-width="10" fill="none"/>
           <circle cx="330" cy="228" r="7" fill="#ff6b3d"/>
           <g class="ev-drops" fill="#63b8ff"><path d="M330 238 q-5 8 0 12 q5 -4 0 -12z"/><path class="d2" d="M330 238 q-5 8 0 12 q5 -4 0 -12z"/></g>
-          <g transform="translate(232 240)"><rect width="66" height="22" rx="6" fill="rgba(30,10,4,.9)" stroke="#ffad4a"/><text x="33" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#ffd9a6">+48 °C</text></g>
+          <g transform="translate(232 240)"><rect width="66" height="22" rx="6" fill="rgba(30,10,4,.9)" stroke="#FF9F43"/><text x="33" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="#ffd9a6">+48 °C</text></g>
         </g>
         <g class="ev-doors"><rect x="206" y="174" width="92" height="110" rx="4" fill="#3d5a94"/><rect x="302" y="174" width="92" height="110" rx="4" fill="#3d5a94"/><rect x="282" y="220" width="8" height="20" rx="3" fill="#c9d6ea"/><rect x="310" y="220" width="8" height="20" rx="3" fill="#c9d6ea"/></g>
       </g>
@@ -167,7 +167,7 @@
       <!-- фонтанчик -->
       <rect x="300" y="110" width="40" height="90" rx="6" fill="#9aa7bd"/>
       <ellipse cx="320" cy="110" rx="46" ry="12" fill="#c9d6ea"/>
-      <rect x="326" y="128" width="20" height="10" rx="4" fill="#3fe0c5"/>
+      <rect x="326" y="128" width="20" height="10" rx="4" fill="#7CFF9A"/>
       <path class="ev-stream" d="M322 104 Q336 70 352 106" stroke="#8fd3ff" stroke-width="5" fill="none" stroke-dasharray="8 6"/>
       <ellipse class="ev-pool" cx="330" cy="204" rx="64" ry="7" fill="#63b8ff" opacity=".5"/>
       <g class="ev-tag-bad" transform="translate(380 70)"><rect width="150" height="24" rx="6" fill="rgba(11,20,36,.9)" stroke="#ff6074"/><text x="75" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#ffc2cb">течёт без остановки</text></g>

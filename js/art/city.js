@@ -39,7 +39,7 @@
     [240, 320, 400].forEach((y) => {
       for (let x = 390; x < 880; x += 70) {
         const lit = rnd() > 0.45;
-        if (!lights) out += `<rect x="${x}" y="${y}" width="40" height="52" rx="2" fill="#2b3550"/>`;
+        if (!lights) out += `<rect x="${x}" y="${y}" width="40" height="52" rx="2" fill="#2b4034"/>`;
         else if (lit) out += `<rect class="apt-win" x="${x + 3}" y="${y + 3}" width="34" height="46" fill="#ffd27a"/>`;
       }
     });
@@ -49,9 +49,9 @@
   /* уличный фонарь (в сторону дороги) */
   const streetLamp = (x, dir = 1) => `<g class="hit-part">
       <polygon class="cone sl-cone" points="${x + dir * 40},${442} ${x + dir * 80},${442} ${x + dir * 150},860 ${x - dir * 30},860" fill="url(#ci-cone)"/>
-      <rect x="${x - 5}" y="420" width="10" height="340" rx="3" fill="#3a4458"/>
-      <path d="M${x} 430 H${x + dir * 72}" stroke="#3a4458" stroke-width="8" stroke-linecap="round"/>
-      <rect x="${Math.min(x + dir * 38, x + dir * 84)}" y="428" width="46" height="14" rx="6" fill="#2b3446"/>
+      <rect x="${x - 5}" y="420" width="10" height="340" rx="3" fill="#3a5244"/>
+      <path d="M${x} 430 H${x + dir * 72}" stroke="#3a5244" stroke-width="8" stroke-linecap="round"/>
+      <rect x="${Math.min(x + dir * 38, x + dir * 84)}" y="428" width="46" height="14" rx="6" fill="#243d30"/>
       <rect class="sl-on" x="${Math.min(x + dir * 42, x + dir * 80)}" y="440" width="38" height="6" rx="3" fill="#fff6d6"/>
     </g>`;
 
@@ -59,10 +59,10 @@
   const parkLamp = (x) => `<g class="hit-part">
       <ellipse class="cone pk-glow-old" cx="${x}" cy="610" rx="120" ry="110" fill="url(#ci-orange)"/>
       <ellipse class="cone pk-glow-led" cx="${x}" cy="620" rx="95" ry="90" fill="url(#ci-white)"/>
-      <rect x="${x - 3}" y="560" width="6" height="140" fill="#2b3446"/>
+      <rect x="${x - 3}" y="560" width="6" height="140" fill="#243d30"/>
       <circle class="pk-old" cx="${x}" cy="552" r="13" fill="#ffb347"/>
       <path class="pk-led" d="M${x - 16} 546 h32 l-6 10 h-20 z" fill="#f4fbff"/>
-      <rect x="${x - 6}" y="562" width="12" height="5" fill="#2b3446"/>
+      <rect x="${x - 6}" y="562" width="12" height="5" fill="#243d30"/>
     </g>`;
 
   const world = () => `
@@ -78,19 +78,19 @@
     <rect x="0" y="700" width="1600" height="62" fill="#9aa3ad"/>
     ${Array.from({ length: 33 }, (_, i) => `<line x1="${i * 50}" y1="700" x2="${i * 50 - 10}" y2="762" stroke="#86909b" stroke-width="2"/>`).join('')}
     <rect x="0" y="758" width="1600" height="8" fill="#c9d0d7"/>
-    <rect x="0" y="766" width="1600" height="96" fill="#2b313b"/>
+    <rect x="0" y="766" width="1600" height="96" fill="#243028"/>
     ${Array.from({ length: 16 }, (_, i) => `<rect x="${i * 110 + 20}" y="811" width="60" height="6" rx="2" fill="#e9eef3" opacity=".7"/>`).join('')}
     <g>${[935, 965, 995, 1025].map((x) => `<polygon points="${x},770 ${x + 18},770 ${x + 26},858 ${x + 8},858" fill="#f4f6f8"/>`).join('')}</g>
     <rect x="0" y="862" width="1600" height="38" fill="#26402e"/>
 
     <!-- остановка -->
     <g data-obj="busStop" class="obj">
-      <rect x="36" y="538" width="222" height="14" rx="4" fill="#2b3446"/>
+      <rect x="36" y="538" width="222" height="14" rx="4" fill="#243d30"/>
       <rect x="44" y="552" width="200" height="148" fill="#bfe3ff" opacity=".22" stroke="#9fb8d0" stroke-width="2"/>
-      <rect x="44" y="552" width="6" height="148" fill="#3a4458"/><rect x="238" y="552" width="6" height="148" fill="#3a4458"/>
+      <rect x="44" y="552" width="6" height="148" fill="#3a5244"/><rect x="238" y="552" width="6" height="148" fill="#3a5244"/>
       <rect x="70" y="664" width="110" height="9" rx="3" fill="#7a5a3e"/>
-      <rect x="78" y="673" width="6" height="27" fill="#3a4458"/><rect x="166" y="673" width="6" height="27" fill="#3a4458"/>
-      <rect x="254" y="500" width="5" height="200" fill="#3a4458"/>
+      <rect x="78" y="673" width="6" height="27" fill="#3a5244"/><rect x="166" y="673" width="6" height="27" fill="#3a5244"/>
+      <rect x="254" y="500" width="5" height="200" fill="#3a5244"/>
       <circle cx="256" cy="500" r="16" fill="#e9eef3" stroke="#2b6fd6" stroke-width="4"/>
       <text x="256" y="507" text-anchor="middle" font-size="18" font-weight="800" fill="#2b6fd6">А</text>
     </g>
@@ -99,7 +99,7 @@
     <g data-obj="passport" class="obj">
       <rect x="272" y="618" width="50" height="82" rx="4" fill="#7b8794"/>
       <rect x="277" y="624" width="40" height="70" rx="2" fill="#8f9ba8"/>
-      <rect x="306" y="652" width="6" height="12" rx="2" fill="#3a4458"/>
+      <rect x="306" y="652" width="6" height="12" rx="2" fill="#3a5244"/>
       <path d="M287 636 l-5 10 h6 l-3 8 l9 -12 h-6 z" fill="#ffd34d"/>
       <rect class="st-passport-hint" x="281" y="676" width="26" height="12" rx="1" fill="#fffbe8" transform="rotate(-8 294 682)"/>
     </g>
@@ -108,15 +108,15 @@
     <rect x="360" y="206" width="540" height="494" fill="#c9b79c"/>
     <rect x="360" y="206" width="540" height="12" fill="#a8977c"/>
     ${aptWindows(false)}
-    <rect x="370" y="520" width="520" height="180" fill="#3a4458"/>
+    <rect x="370" y="520" width="520" height="180" fill="#3a5244"/>
     <rect x="384" y="546" width="320" height="146" fill="#1b2433"/>
-    <rect x="716" y="556" width="90" height="144" fill="#2b3446"/>
+    <rect x="716" y="556" width="90" height="144" fill="#243d30"/>
     <g data-obj="shopDoor" class="obj">
       <rect x="722" y="562" width="78" height="138" fill="#141a22"/>
       <g class="door-closed"><rect x="724" y="564" width="74" height="136" rx="2" fill="#9fc6e0" opacity=".55" stroke="#c9d3dc" stroke-width="3"/><rect x="786" y="620" width="5" height="26" rx="2" fill="#c9d3dc"/></g>
       <g class="door-open"><polygon points="724,564 760,574 760,690 724,700" fill="#9fc6e0" opacity=".6" stroke="#c9d3dc" stroke-width="3"/><path d="M752 700 l16 -10 h10 v10 z" fill="#c4683f"/></g>
       <rect x="716" y="544" width="90" height="13" rx="3" fill="#cfd8e1"/>
-      <g class="st-door-closer"><rect x="770" y="566" width="24" height="6" rx="2" fill="#2b3446"/></g>
+      <g class="st-door-closer"><rect x="770" y="566" width="24" height="6" rx="2" fill="#243d30"/></g>
     </g>
     <g data-obj="shopHours" class="obj">
       <rect x="738" y="596" width="46" height="30" rx="2" fill="#fbfaf5"/>
@@ -132,13 +132,13 @@
     <rect x="1096" y="640" width="504" height="60" fill="#3f7a4d"/>
     <path d="M1096 690 Q1300 668 1600 690 L1600 700 L1096 700 Z" fill="#c9b48c"/>
     ${[[1150, 560, 62], [1305, 515, 78], [1470, 560, 66]].map(([x, y, r]) => `<rect x="${x - 7}" y="${y + r - 20}" width="14" height="${700 - y - r + 20}" fill="#5a3f2e"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2f6b45"/><circle cx="${x - r * 0.3}" cy="${y - r * 0.25}" r="${r * 0.55}" fill="#3a8255"/>`).join('')}
-    <g data-obj="parkBench" class="obj"><rect x="1240" y="664" width="90" height="8" rx="3" fill="#7a5a3e"/><rect x="1240" y="650" width="90" height="6" rx="3" fill="#7a5a3e"/><rect x="1246" y="672" width="5" height="22" fill="#3a4458"/><rect x="1318" y="672" width="5" height="22" fill="#3a4458"/></g>
-    <path d="M1096 700 V676 M1096 676 H1110" stroke="#2b3446" stroke-width="4"/>
+    <g data-obj="parkBench" class="obj"><rect x="1240" y="664" width="90" height="8" rx="3" fill="#7a5a3e"/><rect x="1240" y="650" width="90" height="6" rx="3" fill="#7a5a3e"/><rect x="1246" y="672" width="5" height="22" fill="#3a5244"/><rect x="1318" y="672" width="5" height="22" fill="#3a5244"/></g>
+    <path d="M1096 700 V676 M1096 676 H1110" stroke="#243d30" stroke-width="4"/>
 
     <!-- люди и машины -->
     <g class="ppl-day">${K.front(110, 586, '#c75b5b', '#2b1d14', 0.9)}${K.front(180, 590, '#4f7cac', '#6b3a1e', 0.85)}${K.front(990, 610, '#5bb377', '#1a1a1a', 0.85)}</g>
     <g class="ppl-dusk">${K.front(840, 592, '#7a5cc0', '#3a2618', 0.9)}</g>
-    <g class="ppl-night">${K.front(1390, 584, '#2b3a5a', '#2a2a2a', 0.85)}<path d="M1418 690 q10 -18 30 -10 l8 -8 l4 8 q8 4 4 14 h-6 v-6 h-26 v6 h-6 z" fill="#8a5a2e"/></g>
+    <g class="ppl-night">${K.front(1390, 584, '#2b4034', '#2a2a2a', 0.85)}<path d="M1418 690 q10 -18 30 -10 l8 -8 l4 8 q8 4 4 14 h-6 v-6 h-26 v6 h-6 z" fill="#8a5a2e"/></g>
     <g class="car-day">
       <path d="M1150 836 v-26 q4 -14 20 -16 l26 -26 q8 -6 20 -6 h70 q14 0 22 10 l18 22 q22 2 26 16 v26 z" fill="#c75b39"/>
       <path d="M1204 790 l18 -22 h34 v22 z M1262 768 h24 q8 0 12 6 l12 16 h-48 z" fill="#bfe3ff"/>
@@ -153,8 +153,8 @@
     <g data-obj="facade" class="obj">
       ${[400, 630, 860].map((x) => `<g class="hit-part">
         <polygon class="cone fc-beam" points="${x - 8},470 ${x + 8},470 ${x + 60},214 ${x - 60},214" fill="url(#ci-gold)"/>
-        <rect x="${x - 4}" y="470" width="8" height="12" fill="#2b3446"/>
-        <path d="M${x - 14} 470 h28 l-6 -14 h-16 z" fill="#4a5468"/>
+        <rect x="${x - 4}" y="470" width="8" height="12" fill="#243d30"/>
+        <path d="M${x - 14} 470 h28 l-6 -14 h-16 z" fill="#4a5e50"/>
         <ellipse class="fc-on" cx="${x}" cy="458" rx="9" ry="4" fill="#fff1b8"/>
       </g>`).join('')}
     </g>
@@ -178,10 +178,10 @@
     <rect class="door-glow" x="724" y="564" width="74" height="136" fill="#ffd27a" opacity=".35" pointer-events="none"/>
     <rect class="curtain-hot" x="716" y="554" width="90" height="8" rx="3" fill="#ff6b3d" pointer-events="none"/>
     <g data-obj="busLightbox" class="obj">
-      <rect x="198" y="566" width="44" height="124" rx="3" fill="#2b3446"/>
+      <rect x="198" y="566" width="44" height="124" rx="3" fill="#243d30"/>
       <rect class="lb-on" x="202" y="570" width="36" height="116" fill="#7fe0d0"/>
       <path class="lb-on" d="M206 640 q14 -30 28 0 z" fill="#2b6fd6"/>
-      <text class="lb-on" x="220" y="600" text-anchor="middle" font-size="11" font-weight="800" fill="#0b1424">ЭКО</text>
+      <text class="lb-on" x="220" y="600" text-anchor="middle" font-size="11" font-weight="800" fill="#0C1A14">ЭКО</text>
     </g>
     <g data-obj="streetLights" class="obj">
       ${streetLamp(345, 1)}${streetLamp(905, 1)}${streetLamp(1592, -1)}
@@ -193,15 +193,15 @@
     </g>
     <g data-obj="crossingLight" class="obj">
       <polygon class="cone cr-cone" points="985,482 1015,482 1060,860 940,860" fill="url(#ci-cone)"/>
-      <rect x="925" y="466" width="7" height="296" fill="#3a4458"/>
-      <path d="M928 472 H1000" stroke="#3a4458" stroke-width="7" stroke-linecap="round"/>
-      <rect x="982" y="468" width="36" height="12" rx="5" fill="#2b3446"/>
+      <rect x="925" y="466" width="7" height="296" fill="#3a5244"/>
+      <path d="M928 472 H1000" stroke="#3a5244" stroke-width="7" stroke-linecap="round"/>
+      <rect x="982" y="468" width="36" height="12" rx="5" fill="#243d30"/>
       <rect class="cr-on" x="986" y="478" width="28" height="5" rx="2" fill="#ffffff"/>
       <rect x="912" y="520" width="34" height="34" rx="3" fill="#2b6fd6"/>
       <path d="M929 526 l-6 18 h12 z" fill="#fff"/>
     </g>
     <g data-obj="trafficLight" class="obj">
-      <rect x="1052" y="560" width="8" height="200" fill="#3a4458"/>
+      <rect x="1052" y="560" width="8" height="200" fill="#3a5244"/>
       <rect x="1038" y="556" width="36" height="88" rx="8" fill="#1b212b"/>
       <circle class="tl tl-r" cx="1056" cy="572" r="9" fill="#ff4d4d"/>
       <circle class="tl tl-y" cx="1056" cy="600" r="9" fill="#ffd34d"/>

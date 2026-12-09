@@ -133,6 +133,9 @@
     /* сначала глушим прошлую дорожку — иначе при рестарте/подсказке старый WAV продолжает играть */
     UI.hush();
     if (ED.iskraTts?.play?.(text)) return;
+    /* при озвучке куратора Web Speech (=«старый» голос) не включаем */
+    const eng = window.ISKRA_TTS_MANIFEST?.engine;
+    if (eng === 'curator') return;
     UI.speakWeb(plain);
   };
   UI.hush = () => {
@@ -198,6 +201,8 @@
       }, 22);
     },
     click() {
+      /* «Дальше» всегда глушит текущую дорожку — иначе WAV доигрывает поверх текста */
+      UI.hush();
       if (this.typing) { clearInterval(this.typing); this.typing = null; $('#iskra-text').textContent = this.full; return; }
       this.next();
     },
@@ -317,18 +322,50 @@
       const res = store().cases[id] || {};
       return { id, num: c.num, title: c.title, locked: UI.isLocked(id), done: !!res.done, stars: res.stars || 0 };
     });
-    $('#map').innerHTML = ED.art.map(list, { compact: window.innerWidth < 640 });
-    $('#case-list').innerHTML = list.map((c) => `<li>
-        <button type="button" class="case-card" data-case="${c.id}" ${c.locked ? 'aria-disabled="true"' : ''}>
-          <span class="num">ДЕЛО №${c.num} ${c.locked ? icon('lock') : ''}</span>
+    const doneN = list.filter((c) => c.done).length;
+    const eco = Math.round((doneN / Math.max(1, list.length)) * 100);
+    const ecoEl = $('#map-eco');
+    const ecoBar = $('#map-eco-bar');
+    const ecoNote = $('#map-eco-note');
+    if (ecoEl) ecoEl.textContent = `${eco}%`;
+    if (ecoBar) ecoBar.style.setProperty('--p', `${eco}%`);
+    if (ecoNote) ecoNote.textContent = `закрыто ${doneN}/${list.length}`;
+
+    const map = $('#map');
+    const layer = map?.dataset.layer || 'scan';
+    if (map) {
+      map.innerHTML = ED.art.map(list, { compact: window.innerWidth < 640 });
+      map.classList.remove('is-scan', 'is-heat', 'is-eco');
+      map.classList.add(`is-${layer}`);
+      map.dataset.layer = layer;
+    }
+    document.querySelectorAll('.map-layers [data-layer]').forEach((b) => {
+      const on = b.dataset.layer === layer;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+
+    const activeId = (list.find((c) => !c.locked && !c.done) || {}).id;
+    $('#case-list').innerHTML = list.map((c) => {
+      const status = c.locked ? 'закрыто' : c.done ? 'раскрыто' : 'в работе';
+      const hint = c.locked ? 'после предыдущего' : c.done ? 'в архиве' : 'можно начать';
+      const cls = `case-card${c.locked ? ' is-locked' : ''}${c.done ? ' is-done' : ''}${c.id === activeId ? ' is-active' : ''}`;
+      return `<li>
+        <button type="button" class="${cls}" data-case="${c.id}" ${c.locked ? 'aria-disabled="true"' : ''}>
+          <span class="num">ДЕЛО №${c.num} ${c.locked ? icon('lock') : ''}<span class="status">${status}</span></span>
           <h3>${c.title}</h3>
           <p>${c.locked ? `Откроется после дела №${UI.prevNum(c.id)}` : ED.cases[c.id].place}</p>
-          <span class="case-stars">${[0, 1, 2].map((i) => `<svg class="ico${i < c.stars ? ' on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>
+          <span class="case-foot">
+            <span class="case-stars">${[0, 1, 2].map((i) => `<svg class="ico${i < c.stars ? ' on' : ''}"><use href="#i-star"/></svg>`).join('')}</span>
+            <span class="case-meta">${hint}</span>
+          </span>
         </button>
         ${c.done ? `<button type="button" class="btn btn-sm btn-ghost case-report" data-report="${c.id}">${icon('doc')}Акт расследования</button>` : ''}
-      </li>`).join('');
+      </li>`;
+    }).join('');
     UI.updateQuizButtons();
     if (ED.cityEvents) ED.cityEvents.renderList();
+    if (ED.v2 && ED.v2.refreshMapTools) ED.v2.refreshMapTools();
   };
 
   /* итоги дела */
@@ -420,8 +457,8 @@
 
   /* эмблема агентства: лупа с молнией */
   const EMBLEM = `<svg viewBox="0 0 48 48" aria-hidden="true">
-    <circle cx="20" cy="20" r="14" fill="#e3faf5" stroke="#0e9c86" stroke-width="4"/>
-    <path d="M30.5 30.5 L42 42" stroke="#0e9c86" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="20" cy="20" r="14" fill="#e3faf5" stroke="#1a9c5a" stroke-width="4"/>
+    <path d="M30.5 30.5 L42 42" stroke="#1a9c5a" stroke-width="6" stroke-linecap="round"/>
     <path d="M22.5 9 l-8 13 h6 l-2.5 10 l9.5 -14 h-6.5 z" fill="#ff9d2e"/>
   </svg>`;
 
@@ -583,8 +620,8 @@
     const g = `medal-gold-${++medalN}`;
     return `<svg class="cert-medal" viewBox="0 0 200 132" aria-hidden="true">
       <defs><radialGradient id="${g}" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff4c8"/><stop offset=".55" stop-color="#f2c94c"/><stop offset="1" stop-color="#c08a24"/></radialGradient></defs>
-      <path d="M86 92 L74 128 L87 121 L94 131 L101 96 Z" fill="#0e9c86"/>
-      <path d="M114 92 L126 128 L113 121 L106 131 L99 96 Z" fill="#0b7766"/>
+      <path d="M86 92 L74 128 L87 121 L94 131 L101 96 Z" fill="#1a9c5a"/>
+      <path d="M114 92 L126 128 L113 121 L106 131 L99 96 Z" fill="#156b45"/>
       <g color="#b98a2a">${LAUREL}</g>
       <circle cx="100" cy="64" r="36" fill="url(#${g})" stroke="#a8781f" stroke-width="2"/>
       <circle cx="100" cy="64" r="29" fill="none" stroke="#fff6d8" stroke-width="1.4" stroke-dasharray="3 3"/>
@@ -785,6 +822,38 @@
     $('#map').addEventListener('click', pick);
     $('#case-list').addEventListener('click', pick);
     $('#map').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
+
+    /* слои карты: сканирование / тепловизор / экология */
+    const layers = document.querySelector('.map-layers');
+    if (layers) {
+      layers.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-layer]');
+        if (!btn) return;
+        const layer = btn.dataset.layer;
+        const mapEl = $('#map');
+        if (!mapEl) return;
+        layers.querySelectorAll('[data-layer]').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        mapEl.dataset.layer = layer;
+        mapEl.classList.remove('is-scan', 'is-heat', 'is-eco');
+        mapEl.classList.add(`is-${layer}`);
+        try { ED.sound.play('click'); } catch (err) { /* */ }
+      });
+    }
+
+    /* штаб 2.0 снят: кнопки ведут в арсенал на карте */
+    document.querySelectorAll('#btn-lab-map, #btn-lab, [data-go="lab"]').forEach((btn) => {
+      if (btn.closest('#screen-brief, #screen-play')) return;
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        try { ED.sound.play('click'); } catch (err) { /* */ }
+        if (ED.v2 && ED.v2.showLab) ED.v2.showLab();
+        else { UI.renderMap(); UI.show('map'); }
+      });
+    });
 
     /* поворот экрана: карту перерисовать под новую ширину */
     let mt = null;

@@ -26,14 +26,14 @@
   </g>`;
 
   const building = () => `
-    <rect width="1600" height="900" fill="#0a1220"/>
-    <rect x="0" y="0" width="1600" height="78" fill="#121b2c"/>
-    <rect x="0" y="78" width="1600" height="44" fill="#3a4458"/><rect x="0" y="78" width="1600" height="6" fill="#4c5870"/>
-    <rect x="0" y="800" width="1600" height="46" fill="#3a4458"/><rect x="0" y="800" width="1600" height="5" fill="#56627c"/>
+    <rect width="1600" height="900" fill="#0A1812"/>
+    <rect x="0" y="0" width="1600" height="78" fill="#152820"/>
+    <rect x="0" y="78" width="1600" height="44" fill="#3a5244"/><rect x="0" y="78" width="1600" height="6" fill="#4c6454"/>
+    <rect x="0" y="800" width="1600" height="46" fill="#3a5244"/><rect x="0" y="800" width="1600" height="5" fill="#566e5c"/>
     <rect x="0" y="846" width="1600" height="54" fill="#0e1624"/>
-    <rect x="0" y="122" width="24" height="678" fill="#4a5468"/><rect x="1576" y="122" width="24" height="678" fill="#4a5468"/>`;
+    <rect x="0" y="122" width="24" height="678" fill="#4a5e50"/><rect x="1576" y="122" width="24" height="678" fill="#4a5e50"/>`;
 
-  const walls = () => [480, 780, 920, 1330].map((x) => `<rect x="${x}" y="122" width="20" height="678" fill="#566178"/><rect x="${x}" y="122" width="4" height="678" fill="#6b7792"/>`).join('');
+  const walls = () => [480, 780, 920, 1330].map((x) => `<rect x="${x}" y="122" width="20" height="678" fill="#566e5c"/><rect x="${x}" y="122" width="4" height="678" fill="#6b8470"/>`).join('');
 
   /* статичный мир: стены, мебель, окна */
   const world = () => `
@@ -45,7 +45,7 @@
 
     <!-- аудитория 101 -->
     <g data-obj="screen101" class="obj">
-      <rect x="54" y="180" width="222" height="156" rx="4" fill="#2b3446"/>
+      <rect x="54" y="180" width="222" height="156" rx="4" fill="#243d30"/>
       <rect x="60" y="186" width="210" height="144" fill="#eef2f6"/>
     </g>
     ${K.clock(424, 172, 18, 'clk')}
@@ -95,7 +95,7 @@
       <rect x="650" y="700" width="116" height="12" rx="3" fill="#a77c55"/>
       <rect x="658" y="712" width="8" height="40" fill="#5a4a3a"/><rect x="750" y="712" width="8" height="40" fill="#5a4a3a"/>
     </g>
-    <g class="ppl ppl-corr">${K.front(574, 610, '#2b3a5a', '#2a2a2a', 1)}<rect x="560" y="640" width="28" height="7" rx="2" fill="#ffd34d" opacity=".9"/></g>
+    <g class="ppl ppl-corr">${K.front(574, 610, '#2b4034', '#2a2a2a', 1)}<rect x="560" y="640" width="28" height="7" rx="2" fill="#ffd34d" opacity=".9"/></g>
 
     <!-- серверная -->
     <rect x="812" y="196" width="96" height="24" rx="3" fill="#ffd34d"/>
@@ -159,7 +159,7 @@
       <g class="slide-lesson">
         <rect x="62" y="188" width="206" height="140" fill="#1f4f8f"/>
         <text x="74" y="214" font-size="16" font-weight="800" fill="#fff">Энергия ветра</text>
-        <rect x="76" y="290" width="22" height="26" fill="#3fe0c5"/><rect x="106" y="270" width="22" height="46" fill="#3fe0c5"/><rect x="136" y="250" width="22" height="66" fill="#ffd34d"/>
+        <rect x="76" y="290" width="22" height="26" fill="#7CFF9A"/><rect x="106" y="270" width="22" height="46" fill="#7CFF9A"/><rect x="136" y="250" width="22" height="66" fill="#ffd34d"/>
         <line x1="214" y1="316" x2="214" y2="252" stroke="#fff" stroke-width="3"/>
         <path d="M214 252 l-14 -10 M214 252 l16 -4 M214 252 l-2 16" stroke="#fff" stroke-width="3"/>
       </g>
@@ -169,7 +169,7 @@
       </g>
       <rect x="172" y="122" width="6" height="18" fill="#2a2f38"/>
       <rect x="146" y="138" width="60" height="22" rx="6" fill="#dfe6ed"/>
-      <circle cx="152" cy="149" r="7" fill="#1e2a3c"/><circle cx="152" cy="149" r="3" fill="#8fd3ff" class="proj-lens"/>
+      <circle cx="152" cy="149" r="7" fill="#1a3326"/><circle cx="152" cy="149" r="3" fill="#8fd3ff" class="proj-lens"/>
       <circle class="proj-led" cx="198" cy="145" r="2.5" fill="#4dff88"/>
     </g>
     <g data-obj="server" class="obj">
@@ -188,7 +188,7 @@
       <rect x="1370" y="604" width="54" height="10" rx="3" fill="#cfd8e1"/>
       <rect class="lcd" x="1372" y="620" width="34" height="14" rx="2" fill="#8dff9c"/>
       <text class="lcd-text" x="1375" y="631" font-size="10" font-weight="700" fill="#0d3b18">Готов</text>
-      <circle cx="1416" cy="627" r="4" fill="#3fe0c5"/>
+      <circle cx="1416" cy="627" r="4" fill="#7CFF9A"/>
       <rect x="1376" y="640" width="42" height="6" rx="2" fill="#fff"/>
     </g>`;
 
@@ -249,7 +249,7 @@
         ${K.defs(P)}
         <linearGradient id="co-wall-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c6d6"/><stop offset="1" stop-color="#97a7bc"/></linearGradient>
         <linearGradient id="co-wall-c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c6b6"/><stop offset="1" stop-color="#86a796"/></linearGradient>
-        <linearGradient id="co-wall-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5566"/><stop offset="1" stop-color="#3a4252"/></linearGradient>
+        <linearGradient id="co-wall-s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c5e50"/><stop offset="1" stop-color="#3a4a3e"/></linearGradient>
         <linearGradient id="co-wall-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7d0c4"/><stop offset="1" stop-color="#bbb2a3"/></linearGradient>
         <linearGradient id="co-wall-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c3d8"/><stop offset="1" stop-color="#a9a2bf"/></linearGradient>
       </defs>

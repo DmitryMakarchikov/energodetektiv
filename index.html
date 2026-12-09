@@ -4,13 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Энергодетектив: Тайна невидимой энергии — образовательная игра-детектив об энергосбережении. Энергомарафон 2026–2027.">
-  <meta name="theme-color" content="#0b1424">
+  <meta name="theme-color" content="#0C1A14">
   <title>Энергодетектив: Тайна невидимой энергии</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/game.css">
-  <link rel="stylesheet" href="css/puzzles.css">
-  <link rel="stylesheet" href="css/events.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Sora:wght@400;600;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css?v=map-layers1">
+  <link rel="stylesheet" href="css/game.css?v=forest-hud">
+  <link rel="stylesheet" href="css/puzzles.css?v=forest-c3b">
+  <link rel="stylesheet" href="css/events.css?v=map-ops">
+  <link rel="stylesheet" href="css/v2.css?v=eco-glow1">
 </head>
 <body>
   <!-- иконки -->
@@ -67,34 +71,56 @@
   </header>
 
   <main id="app">
-    <!-- главное меню -->
+    <!-- главное меню — full-bleed briefing -->
     <section class="screen screen-menu is-active" id="screen-menu" aria-labelledby="menu-title">
-      <div class="menu-art" id="menu-art" aria-hidden="true"></div>
-      <div class="menu-panel">
-        <h1 class="menu-title" id="menu-title"><span>Энерго</span>детектив</h1>
-        <p class="menu-sub">Тайна невидимой энергии</p>
-        <button class="profile-chip" type="button" id="btn-profile" aria-haspopup="dialog">
-          <svg class="ico"><use href="#i-user"/></svg><span>Детектив: <b id="profile-name">без имени</b></span><small>сменить</small>
-        </button>
-        <p class="menu-text">Стань сотрудником агентства энергодетективов. Найди с помощью сканера ЭС-01 скрытые потери энергии и разберись, где они настоящие, а где — ложная тревога.</p>
-        <nav class="menu-actions" aria-label="Главное меню">
-          <button class="btn btn-primary btn-lg" type="button" id="btn-play"><svg class="ico"><use href="#i-play"/></svg>Играть</button>
-          <button class="btn btn-lg" type="button" id="btn-continue" hidden>Продолжить дело</button>
-          <button class="btn" type="button" data-go="archive"><svg class="ico"><use href="#i-archive"/></svg>Архив открытий</button>
-          <button class="btn" type="button" id="btn-quiz"><svg class="ico"><use href="#i-test"/></svg>Тест знаний</button>
-          <button class="btn" type="button" data-open="dlg-help"><svg class="ico"><use href="#i-help"/></svg>Как играть</button>
-          <a class="btn btn-ghost" href="teacher.html"><svg class="ico"><use href="#i-journal"/></svg>Для педагога</a>
-        </nav>
+      <div class="menu-stage">
+        <div class="menu-art" id="menu-art" aria-hidden="true"></div>
+        <div class="menu-veil" aria-hidden="true"></div>
+        <div class="menu-scan" aria-hidden="true"></div>
+        <div class="menu-brief">
+          <p class="menu-kicker">Агентство энергодетективов · ЭС-01</p>
+          <h1 class="menu-title" id="menu-title"><span>Энерго</span><span class="menu-title-rest">детектив</span></h1>
+          <p class="menu-sub">Тайна невидимой энергии</p>
+          <p class="menu-text">Сканируй город, находи скрытые потери и отделяй настоящие утечки от ложных тревог.</p>
+          <button class="profile-chip" type="button" id="btn-profile" aria-haspopup="dialog">
+            <svg class="ico"><use href="#i-user"/></svg><span>Детектив: <b id="profile-name">без имени</b></span><small>сменить</small>
+          </button>
+          <nav class="menu-actions" aria-label="Главные действия">
+            <button class="btn btn-primary btn-lg menu-play" type="button" id="btn-play"><svg class="ico"><use href="#i-play"/></svg>Начать дело</button>
+            <button class="btn btn-lg menu-continue" type="button" id="btn-continue" hidden>Продолжить дело</button>
+          </nav>
+          <nav class="menu-more" aria-label="Ещё">
+            <button type="button" id="btn-quiz"><svg class="ico"><use href="#i-test"/></svg>Тест знаний</button>
+            <button type="button" data-go="archive"><svg class="ico"><use href="#i-archive"/></svg>Архив</button>
+            <button type="button" data-open="dlg-help"><svg class="ico"><use href="#i-help"/></svg>Как играть</button>
+            <a href="teacher.html"><svg class="ico"><use href="#i-journal"/></svg>Педагогу</a>
+          </nav>
+        </div>
       </div>
     </section>
 
-    <!-- карта города -->
+    <!-- карта города — district ops HUD -->
     <section class="screen screen-map" id="screen-map" aria-labelledby="map-title">
-      <header class="screen-head">
+      <header class="map-hud">
         <button class="icon-btn" type="button" data-go="menu" aria-label="Назад в меню"><svg class="ico"><use href="#i-back"/></svg></button>
-        <div>
+        <div class="map-hud-copy">
+          <p class="map-kicker">Район Северный · ЭС-01</p>
           <h2 id="map-title">Карта Энергограда</h2>
-          <p>Выбери дело. Новые расследования открываются по мере работы агентства.</p>
+          <p>Выбери дело на карте или в панели расследований.</p>
+        </div>
+        <div class="map-hud-stats">
+          <div class="map-stat map-eco" aria-live="polite">
+            <span>Экоиндекс района</span>
+            <b id="map-eco">0%</b>
+            <i id="map-eco-bar" style="--p:0%"></i>
+            <small id="map-eco-note">закрыто 0/3</small>
+          </div>
+          <div class="map-stat map-xp" aria-live="polite">
+            <span>Опыт агентства</span>
+            <b id="map-xp">0 XP</b>
+            <i id="map-xp-bar" class="map-stat-bar" style="--p:0%" aria-hidden="true"></i>
+            <small id="map-xp-note">стажёр</small>
+          </div>
         </div>
       </header>
       <p class="map-quiz" id="map-quiz" hidden>
@@ -102,10 +128,35 @@
         <span>Сначала проверь себя: 7 вопросов за минуту. После игры пройдёшь второй тест и увидишь, насколько вырос.</span>
         <button class="btn btn-sm btn-primary" type="button" id="map-quiz-btn">Тест до игры</button>
       </p>
-      <div class="map-wrap" id="map"></div>
-      <ul class="case-list" id="case-list" aria-label="Список дел"></ul>
+      <div class="map-ops">
+        <div class="map-board">
+          <div class="map-wrap is-scan" id="map" data-layer="scan"></div>
+          <div class="map-layers" role="toolbar" aria-label="Слои карты">
+            <button type="button" class="is-on" data-layer="scan" aria-pressed="true" title="Сканирование"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span>Скан</span></button>
+            <button type="button" data-layer="heat" aria-pressed="false" title="Тепловизор ЭС-01"><svg class="ico" aria-hidden="true"><use href="#i-temp"/></svg><span>Тепло</span></button>
+            <button type="button" data-layer="eco" aria-pressed="false" title="Экология и CO₂"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg><span>Эко</span></button>
+          </div>
+        </div>
+        <aside class="map-cases" aria-label="Расследования">
+          <header class="map-cases-head">
+            <h3>Активные расследования</h3>
+            <p>Кликни пин или карточку дела</p>
+          </header>
+          <ul class="case-list" id="case-list"></ul>
+        </aside>
+      </div>
 
-      <!-- городские акции -->
+      <section class="map-arsenal" aria-labelledby="arsenal-title">
+        <header class="map-arsenal-head">
+          <div>
+            <p class="map-arsenal-kicker">Район · ЭС-01</p>
+            <h3 id="arsenal-title">Инструменты детектива</h3>
+            <p>Живые модули района. Кнопка открывает инструмент и оставляет тебя на карте.</p>
+          </div>
+        </header>
+        <nav class="map-tools" id="map-tools" aria-label="Инструменты детектива"></nav>
+      </section>
+
       <section class="events" id="events" aria-labelledby="events-title">
         <header class="events-head">
           <h3 id="events-title"><svg class="ico"><use href="#i-calendar"/></svg>Городские акции</h3>
@@ -114,6 +165,156 @@
         <ul class="events-list" id="events-list"></ul>
       </section>
     </section>
+
+    <!-- инструменты: экран оставлен для совместимости, в навигации скрыт -->
+    <section class="screen screen-lab v2-root" id="screen-lab" aria-labelledby="lab-title">
+      <i class="v2-bracket tl" aria-hidden="true"></i>
+      <i class="v2-bracket tr" aria-hidden="true"></i>
+      <i class="v2-bracket bl" aria-hidden="true"></i>
+      <i class="v2-bracket br" aria-hidden="true"></i>
+      <header class="v2-top">
+        <div class="v2-brand">
+          <div class="v2-brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <div>
+            <p class="v2-kicker">ЭС-02 · кибер-роща</p>
+            <h1 id="lab-title">Лаборатория <span>2.0</span></h1>
+            <p>Каналы невидимой энергии. Опыт копится у детектива на этом компьютере.</p>
+          </div>
+        </div>
+        <div class="v2-chips">
+          <span class="v2-chip"><i class="dot-live"></i> В ЭФИРЕ <b id="v2-live">0/9</b></span>
+          <span class="v2-chip">XP <b id="v2-xp">0</b></span>
+          <span class="v2-chip heat">РАНГ <b id="v2-rank">Стажёр рощи</b></span>
+          <span class="v2-chip">ЭС-01 <b id="v2-ups">0</b></span>
+          <button class="btn btn-sm" type="button" id="v2-back">В меню</button>
+        </div>
+      </header>
+      <div class="v2-hero">
+        <div class="v2-radar" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="rgba(8,20,15,.65)" stroke="rgba(124,255,154,.35)"/>
+            <circle cx="60" cy="60" r="36" fill="none" stroke="rgba(124,255,154,.28)"/>
+            <circle cx="60" cy="60" r="18" fill="none" stroke="rgba(124,255,154,.4)"/>
+            <path d="M60 8 V112 M8 60 H112" stroke="rgba(124,255,154,.15)"/>
+            <g class="v2-sweep"><path d="M60 60 L60 8 A52 52 0 0 1 106 42 Z" fill="rgba(124,255,154,.28)"/></g>
+            <circle cx="78" cy="42" r="3" fill="#FF9F43"/>
+            <circle cx="44" cy="74" r="2.4" fill="#7CFF9A"/>
+            <circle cx="60" cy="60" r="3.2" fill="#7CFF9A"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Панель <em>энергорощи</em></h2>
+          <p>Каналы лаборатории: охота, климат, пик, улики и полевые протоколы. Опыт копится у детектива на этом компьютере.</p>
+          <div class="v2-xpbar" aria-hidden="true"><i id="v2-xpbar"></i></div>
+          <p class="v2-xpmeta" id="v2-xpmeta">Стажёр рощи</p>
+        </div>
+      </div>
+      <div class="v-storm v-storm-hub" id="v-storm" role="status">
+        <span class="v-storm-bolt" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></span>
+        <div>
+          <b>Штормовое предупреждение · Энергоград</b>
+          <p id="v-storm-line">Гроза над районом. Узлы микросети готовы уйти в остров.</p>
+        </div>
+        <div class="v-storm-side">
+          <span class="v-pill"><i></i> протокол резерва</span>
+          <button class="btn btn-sm" type="button" id="v-storm-open">Открыть сценарий</button>
+        </div>
+      </div>
+      <h2 class="v2-section">Рабочие каналы</h2>
+      <div class="v2-grid" id="v2-grid"></div>
+      <h2 class="v2-section heat" id="v2-stub-head">Полигон прототипов</h2>
+      <div class="v2-grid" id="v2-grid-stub"></div>
+    
+      <div class="v2-district">
+      <div class="v2">
+        <header class="v-hero">
+          <div>
+            <p class="kicker">ЭС-01 · район</p>
+            <h2 id="lab-bento-title">Инструменты детектива</h2>
+            <p>Сверь жар сканера с реальной жизнью, проложи тепло чужим домам и посмотри, как дышит район.</p>
+          </div>
+          <div class="v-hero-meters" id="v-hero-meters"></div>
+        </header>
+        <div class="v-bento">
+          <a class="v-tile v-tile-verdict" data-go="verdict" href="index.html?v2=verdict">
+            <p class="kicker">Модуль 01</p>
+            <h3>Проверка улик</h3>
+            <p>Горячий холодильник может быть нормой. Слева — крик сканера, справа — цикл компрессора.</p>
+            <div class="v-mini-split" aria-hidden="true">
+              <div class="v-mini v-mini-hot"><span>41°</span></div>
+              <div class="v-mini v-mini-real"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+            </div>
+            <span class="v-tile-foot"><b id="v-meta-verdict">6 улик ждут вердикта</b><span>Разобрать</span></span>
+          </a>
+          <a class="v-tile v-tile-sym" data-go="symbiosis" href="index.html?v2=symbiosis">
+            <p class="kicker">Модуль 02</p>
+            <h3>Энергосимбиоз</h3>
+            <p>Пекарня и дата-центр отдают жар бассейну, теплице и кварталу. Оранжевые и бирюзовые трубы считают рубли и CO₂.</p>
+            <svg class="v-mini-pipes" viewBox="0 0 320 86" aria-hidden="true">
+              <path d="M16 24 C 90 24, 120 18, 160 40 S 230 70, 304 28" stroke="#FF9F43"/>
+              <path d="M16 62 C 100 62, 140 70, 180 48 S 240 22, 304 58" stroke="#3ee0c3"/>
+              <circle cx="16" cy="24" r="6" fill="#FF9F43"/>
+              <circle cx="16" cy="62" r="6" fill="#3ee0c3"/>
+              <circle cx="304" cy="28" r="6" fill="#7CFF9A"/>
+              <circle cx="304" cy="58" r="6" fill="#7CFF9A"/>
+            </svg>
+            <span class="v-tile-foot"><b id="v-meta-sym">Собери первую теплотрассу</b><span>Схема</span></span>
+          </a>
+          <article class="v-tile v-carbon" id="v-carbon">
+            <header>
+              <p class="kicker">Светофор углерода</p>
+              <h3>Нагрузка района</h3>
+            </header>
+            <div class="v-carbon-body">
+              <div class="v-traffic" id="v-traffic" data-level="amber" aria-hidden="true">
+                <span class="v-lamp v-lamp-red"></span>
+                <span class="v-lamp v-lamp-amber"></span>
+                <span class="v-lamp v-lamp-green"></span>
+              </div>
+              <div>
+                <p class="v-carbon-name" id="v-carbon-name">Средняя</p>
+                <p class="v-carbon-num"><b id="v-carbon-g">340</b><small>г CO₂ / кВт·ч</small></p>
+                <p id="v-carbon-label">Крупную нагрузку лучше не добавлять без нужды.</p>
+                <button class="btn btn-sm" type="button" id="v-carbon-next">Другой час сети</button>
+                <button class="btn btn-sm btn-primary" type="button" id="v-carbon-open">Разобрать нагрузку</button>
+              </div>
+            </div>
+            <p class="v-stub">Учебные показания, не датчик энергосистемы. Идея одна: когда сеть «грязная», отложи стирку и зарядку.</p>
+          </article>
+          <article class="v-tile v-micro">
+            <header>
+              <p class="kicker">Микросеть</p>
+              <h3>Песочница района</h3>
+            </header>
+            <svg class="v-micro-svg" viewBox="0 0 320 72" aria-hidden="true">
+              <path d="M40 36 H280" stroke="rgba(124,255,154,.45)" stroke-width="3" fill="none"/>
+              <path d="M160 36 V62" stroke="rgba(255,159,67,.7)" stroke-width="3" fill="none"/>
+              <circle cx="40" cy="36" r="8" fill="#ffd34d"/>
+              <circle cx="120" cy="36" r="8" fill="#3ee0c3"/>
+              <circle cx="220" cy="36" r="8" fill="#7CFF9A"/>
+              <circle cx="160" cy="62" r="7" fill="#FF9F43"/>
+            </svg>
+            <p>Солнце, ветер и накопитель на одном островке. Собери сутки так, чтобы ночь не осталась без тока.</p>
+            <button class="btn btn-sm btn-primary" type="button" id="v-open-micro">Собрать контур</button>
+          </article>
+          <section class="v-tile v-board" aria-labelledby="v-board-title">
+            <header>
+              <div>
+                <p class="kicker">Район</p>
+                <h3 id="v-board-title">Таблица отрядов</h3>
+              </div>
+              <p>Места школ — учебный пример. XP вашего отряда с этого компьютера встаёт в список локально, сервера нет.</p>
+            </header>
+            <ol class="v-ranks" id="v-ranks"></ol>
+          </section>
+        </div>
+        <a class="v-teach" href="teacher.html">
+          <span><b>Панель педагога</b><span>Код класса, пакеты сценариев, ученики и кольцо ложных тревог.</span></span>
+          <em>Открыть</em>
+        </a>
+      </div>
+    </div>
+</section>
 
     <!-- экран игры -->
     <section class="screen screen-game" id="screen-game" aria-label="Расследование">
@@ -236,6 +437,55 @@
         <h3>Достижения</h3>
         <ul class="ach-list" id="ach-list"></ul>
       </section>
+    </section>
+
+    <!-- модули района -->
+    
+
+    <section class="screen screen-verdict" id="screen-verdict" aria-labelledby="verdict-title">
+      <div class="v2">
+        <header class="screen-head v-head">
+          <button class="icon-btn" type="button" data-go="lab" aria-label="Назад к инструментам"><svg class="ico"><use href="#i-back"/></svg></button>
+          <div>
+            <p class="kicker">Проверка улик</p>
+            <h2 id="verdict-title">Сканер против реальности</h2>
+            <p>Жар и ватты ещё не приговор. Сравни показание с контекстом и вынеси вердикт.</p>
+          </div>
+          <div class="v-head-stats" id="v-head-stats"></div>
+        </header>
+        <ol class="v-rail" id="v-rail" aria-label="Улики"></ol>
+        <div id="v-stage"></div>
+      </div>
+    </section>
+
+    <section class="screen screen-symbiosis" id="screen-symbiosis" aria-labelledby="sym-title">
+      <div class="v2">
+        <header class="screen-head">
+          <button class="icon-btn" type="button" data-go="lab" aria-label="Назад к инструментам"><svg class="ico"><use href="#i-back"/></svg></button>
+          <div>
+            <p class="kicker">Энергосимбиоз</p>
+            <h2 id="sym-title">Тепло, которому нашли дом</h2>
+            <p>Соедини источники с теми, кто может забрать жар. Не каждая пара одинаково щедра.</p>
+          </div>
+        </header>
+        <div class="sym-toolbar">
+          <p class="sym-legend"><span><i class="lg-hot"></i>жар пекарни</span><span><i class="lg-cool"></i>тепло дата-центра</span></p>
+          <div class="sym-actions">
+            <button class="btn btn-sm btn-primary" type="button" id="sym-example">Пример схемы</button>
+            <button class="btn btn-sm" type="button" id="sym-clear">Разобрать</button>
+          </div>
+        </div>
+        <div class="sym-board" id="sym-board">
+          <svg class="sym-svg" id="sym-svg" aria-hidden="true"></svg>
+          <div class="sym-col" id="sym-sources"></div>
+          <div class="sym-mid"><span>теплотрасса</span></div>
+          <div class="sym-col" id="sym-sinks"></div>
+        </div>
+        <div class="sym-metrics" id="sym-metrics" aria-live="polite"></div>
+        <p class="sym-cap" id="sym-cap"></p>
+        <ul class="sym-routes" id="sym-routes" aria-label="Включённые ветки"></ul>
+        <p class="v-footnote" id="sym-note"></p>
+      </div>
     </section>
   </main>
 
@@ -479,6 +729,34 @@
     <footer class="dlg-actions"></footer>
   </dialog>
 
+  <!-- модалка: песочница микросети -->
+  <dialog class="dlg dlg-micro" id="dlg-micro" aria-labelledby="micro-title">
+    <header class="dlg-head">
+      <p class="kicker">Микросеть · чертёж</p>
+      <h2 id="micro-title">Песочница района</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="micro-body">
+      <p class="micro-status"><i></i> Режим просмотра · симулятор нагрузки в следующем пакете</p>
+      <svg class="micro-line" viewBox="0 0 760 72" aria-hidden="true">
+        <path d="M70 36 H690" stroke="#7CFF9A" stroke-width="4" fill="none" stroke-dasharray="10 8" opacity=".8"/>
+        <path d="M380 36 V66" stroke="#FF9F43" stroke-width="4" fill="none"/>
+        <circle cx="70" cy="36" r="7" fill="#ffd34d"/>
+        <circle cx="270" cy="36" r="7" fill="#3ee0c3"/>
+        <circle cx="500" cy="36" r="7" fill="#7CFF9A"/>
+        <circle cx="690" cy="36" r="7" fill="#9bb5a6"/>
+        <circle cx="380" cy="66" r="6" fill="#FF9F43"/>
+      </svg>
+      <div class="micro-grid">
+        <article><span>Солнце</span><b>1,2 кВт</b><small>навес школы</small></article>
+        <article><span>Батарея</span><b>64%</b><small>18 кВт·ч</small><i class="micro-fill" style="width:64%"></i></article>
+        <article><span>Школа</span><b>0,9 кВт</b><small>свет и столовая</small></article>
+        <article class="is-wait"><span>Резерв</span><b>ожидание</b><small>генератор молчит</small></article>
+      </div>
+      <p class="v-footnote">Вход в песочницу: цифры учебные. Здесь будет смена нагрузки и остров на время грозы. Сейчас виден состав узла — солнце, накопитель, школа и тихий резерв.</p>
+    </div>
+  </dialog>
+
   <!-- модалка: подтверждение -->
   <dialog class="dlg dlg-confirm" id="dlg-confirm" aria-labelledby="cf-title">
     <h2 id="cf-title">Точно?</h2>
@@ -489,6 +767,16 @@
     </footer>
   </dialog>
 
+  <dialog class="dlg dlg-v2 v2-root" id="dlg-v2" aria-labelledby="v2-mod-title">
+    <header class="v2-mod-head">
+      <p class="v2-kicker" id="v2-mod-kicker">ЭС-02 · МОДУЛЬ</p>
+      <h2 id="v2-mod-title">Модуль</h2>
+      <button class="icon-btn" type="button" id="v2-mod-close" aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="v2-mod-body" id="v2-mod-body"></div>
+    <footer class="v2-mod-foot" id="v2-mod-foot"><div id="v2-mod-foot-extra" style="display:contents"></div></footer>
+  </dialog>
+
   <!-- уведомления -->
   <div class="toasts" id="toasts" aria-live="polite" popover="manual"></div>
 
@@ -496,30 +784,47 @@
   <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
 
   <!-- скрипты (без модулей, чтобы работало и с флешки) -->
-  <script src="js/core/utils.js"></script>
-  <script src="js/core/storage.js"></script>
-  <script src="js/core/sound.js"></script>
-  <script src="js/data/facts.js"></script>
-  <script src="js/data/cases.js"></script>
-  <script src="js/data/quiz.js"></script>
-  <script src="js/data/events.js"></script>
-  <script src="js/art/kit.js"></script>
-  <script src="js/art/characters.js"></script>
-  <script src="js/art/apartment.js"></script>
-  <script src="js/art/college.js"></script>
-  <script src="js/art/city.js"></script>
-  <script src="js/art/map.js"></script>
-  <script src="js/art/events.js"></script>
-  <script src="js/puzzles/shell.js"></script>
-  <script src="js/puzzles/apartment.js"></script>
-  <script src="js/puzzles/college.js"></script>
-  <script src="js/puzzles/city.js"></script>
-  <script src="js/tts/manifest.js"></script>
-  <script src="js/tts/iskra.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/quiz.js"></script>
-  <script src="js/events.js"></script>
-  <script src="js/game.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/core/utils.js?v=forest-c3b"></script>
+  <script src="js/core/storage.js?v=v2"></script>
+  <script src="js/core/sound.js?v=forest-c3b"></script>
+  <script src="js/data/facts.js?v=forest-c3b"></script>
+  <script src="js/data/cases.js?v=forest-c3b"></script>
+  <script src="js/data/quiz.js?v=forest-c3b"></script>
+  <script src="js/data/events.js?v=forest-c3b"></script>
+  <script src="js/art/kit.js?v=forest-c3b"></script>
+  <script src="js/art/characters.js?v=iskra-face"></script>
+  <script src="js/art/apartment.js?v=forest-c3b"></script>
+  <script src="js/art/college.js?v=forest-c3b"></script>
+  <script src="js/art/city.js?v=forest-c3b"></script>
+  <script src="js/art/map.js?v=map-layers1"></script>
+  <script src="js/art/events.js?v=forest-c3b"></script>
+  <script src="js/puzzles/shell.js?v=forest-c3b"></script>
+  <script src="js/puzzles/apartment.js?v=forest-c3b"></script>
+  <script src="js/puzzles/college.js?v=forest-c3b"></script>
+  <script src="js/puzzles/city.js?v=forest-c3b"></script>
+  <script src="js/tts/manifest.js?v=v2c-vo"></script>
+  <script src="js/tts/iskra.js?v=v2c-vo"></script>
+  <script src="js/ui.js?v=map-layers1"></script>
+  <script src="js/quiz.js?v=forest-c3b"></script>
+  <script src="js/events.js?v=forest-c3b"></script>
+  <script src="js/game.js?v=forest-c3b"></script>
+  <script src="js/data/quiz2.js?v=one-game"></script>
+  <script src="js/v2/data.js?v=unify-tools"></script>
+  <script src="js/v2/hub.js?v=hud-xp1"></script>
+  <script src="js/v2/standby.js?v=vo-c3"></script>
+  <script src="js/v2/calibrate.js?v=iskra-face"></script>
+  <script src="js/v2/quiz2.js?v=iskra-face"></script>
+  <script src="js/v2/eco.js?v=eco-glow1"></script>
+  <script src="js/v2/climate.js?v=ecp1"></script>
+  <script src="js/v2/peak.js?v=ecp1"></script>
+  <script src="js/v2/verdict.js?v=v2"></script>
+  <script src="js/v2/symbiosis.js?v=vo-c3"></script>
+  <script src="js/v2/teacher2.js?v=unify-tools"></script>
+  <script src="js/v2/carbon.js?v=forest-stub"></script>
+  <script src="js/v2/storm.js?v=forest-stub"></script>
+  <script src="js/v2/microgrid.js?v=forest-stub"></script>
+  <script src="js/v2/leaderboard.js?v=forest-stub"></script>
+  <script src="js/v2/extras.js?v=forest-stub"></script>
+  <script src="js/app.js?v=v2c"></script>
 </body>
 </html>

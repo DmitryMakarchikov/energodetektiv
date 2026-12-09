@@ -6,7 +6,8 @@
   <meta name="description" content="Памятка для педагога и журнал класса: как провести занятие по энергосбережению с игрой «Энергодетектив» и подвести итоги апробации.">
   <title>Энергодетектив — памятка для педагога</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="css/teacher.css?v=dark-forest">
+  <link rel="stylesheet" href="css/v2.css?v=dark-forest">
 </head>
 <body>
   <!-- хэдер -->
@@ -19,6 +20,59 @@
   </header>
 
   <main class="t-main">
+    <section class="t2" id="t2" aria-labelledby="t2-title">
+      <div class="t2-in">
+        <header class="t2-head">
+          <div>
+            <p class="t2-kicker">Панель педагога · офлайн</p>
+            <h2 id="t2-title">Панель педагога</h2>
+            <p class="t2-lead">Код класса, пакеты сценариев и вердикты учеников с этого компьютера. Ничего не уходит в сеть.</p>
+            <span class="t2-mode" id="t2-mode">локально</span>
+          </div>
+          <form class="t2-code" id="t2-code-form" onsubmit="return false">
+            <span>Код класса</span>
+            <input id="t2-code" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Код класса">
+            <button type="button" id="t2-copy">Копировать</button>
+            <button type="button" id="t2-newcode">Новый</button>
+            <small id="t2-code-msg" role="status"></small>
+          </form>
+        </header>
+        <div class="t2-top">
+          <div class="t2-card">
+            <h3>Пакеты сценариев</h3>
+            <ul class="t2-packs" id="t2-packs"></ul>
+          </div>
+          <div class="t2-card t2-ring-card">
+            <h3 id="t2-ring-title">Вердикты: ложная тревога</h3>
+            <div class="t2-ring" id="t2-ring"></div>
+            <p class="t2-note" id="t2-ring-note"></p>
+          </div>
+        </div>
+        <div class="t2-card">
+          <div class="t2-card-h">
+            <h3>Детективы</h3>
+            <p id="t2-students-note"></p>
+          </div>
+          <div class="t2-table-wrap">
+            <table class="t2-table" id="t2-table">
+              <thead>
+                <tr><th>Детектив</th><th>Дела</th><th>Звёзды</th><th>Акции</th><th>Улики</th><th>Точность</th><th>XP</th><th>Связи</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <nav class="t2-lessons" aria-label="Материалы урока">
+          <a href="#plan">План 45 минут</a>
+          <a href="#discuss">Вопросы</a>
+          <a href="#journal">Журнал класса</a>
+          <a href="index.html?v2=verdict">Проверка улик</a>
+          <a href="index.html?v2=symbiosis">Энергосимбиоз</a>
+          <a href="index.html">К игре</a>
+        </nav>
+      </div>
+    </section>
+
     <!-- об игре -->
     <section>
       <h2>Об игре</h2>
@@ -55,7 +109,7 @@
     </section>
 
     <!-- план занятия -->
-    <section>
+    <section id="plan">
       <h2>План занятия на 45 минут</h2>
       <ol class="t-plan">
         <li><span>0–5 мин</span><div><b>Вступление.</b> Вопрос классу: «Куда может утекать энергия в квартире, если всё выключено?» Затем — <b>тест до игры</b>: в меню «Тест знаний», 7 вопросов, около двух минут. Ученик вписывает имя — оно попадёт в таблицу результатов.</div></li>
@@ -68,7 +122,7 @@
     </section>
 
     <!-- вопросы -->
-    <section>
+    <section id="discuss">
       <h2>Вопросы для обсуждения</h2>
       <ol>
         <li>Почему сканер подсветил аквариум, но это не нарушение?</li>
@@ -154,5 +208,7 @@
   </main>
 
   <script src="js/teacher.js"></script>
+  <script src="js/v2/data.js?v=lab2"></script>
+  <script src="js/v2/teacher.js?v=lab2"></script>
 </body>
 </html>

@@ -29,12 +29,12 @@
       <stop offset="1" stop-color="#2a6dff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="${p}-zone-e">
-      <stop offset="0" stop-color="#3fe0c5" stop-opacity=".05"/><stop offset=".75" stop-color="#3fe0c5" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#3fe0c5" stop-opacity="0"/>
+      <stop offset="0" stop-color="#7CFF9A" stop-opacity=".05"/><stop offset=".75" stop-color="#7CFF9A" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7CFF9A" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="${p}-zone-t">
-      <stop offset="0" stop-color="#ffad4a" stop-opacity=".05"/><stop offset=".75" stop-color="#ffad4a" stop-opacity=".38"/>
-      <stop offset="1" stop-color="#ffad4a" stop-opacity="0"/>
+      <stop offset="0" stop-color="#FF9F43" stop-opacity=".05"/><stop offset=".75" stop-color="#FF9F43" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#FF9F43" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="${p}-cone" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff3d6" stop-opacity=".42"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/>
@@ -110,8 +110,8 @@
 
   /* человек лицом (стоит) */
   K.front = (x, y, shirt = '#7a5cc0', hair = '#3a2618', s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
-      <rect x="-14" y="64" width="11" height="58" rx="5" fill="#2b3446"/>
-      <rect x="3" y="64" width="11" height="58" rx="5" fill="#2b3446"/>
+      <rect x="-14" y="64" width="11" height="58" rx="5" fill="#243d30"/>
+      <rect x="3" y="64" width="11" height="58" rx="5" fill="#243d30"/>
       <path d="M-22 70 Q-24 24 0 22 Q24 24 22 70 Z" fill="${shirt}"/>
       <circle cx="0" cy="6" r="15" fill="#e8b894"/>
       <path d="M-15 4 Q-15 -12 0 -12 Q15 -12 15 4 Q10 -4 0 -4 Q-10 -4 -15 4 Z" fill="${hair}"/>
@@ -128,10 +128,10 @@
 
   /* настенные часы — стрелки ставятся из js */
   K.clock = (x, y, r, cls = '') => `<g class="clock ${cls}" transform="translate(${x} ${y})">
-      <circle r="${r}" fill="#f7f7f2" stroke="#2b3446" stroke-width="4"/>
-      ${[0, 1, 2, 3].map((i) => `<rect x="-1.5" y="${-r + 4}" width="3" height="6" fill="#2b3446" transform="rotate(${i * 90})"/>`).join('')}
-      <line class="hand-h" x1="0" y1="0" x2="0" y2="${-r * 0.5}" stroke="#2b3446" stroke-width="4" stroke-linecap="round"/>
-      <line class="hand-m" x1="0" y1="0" x2="0" y2="${-r * 0.78}" stroke="#2b3446" stroke-width="2.5" stroke-linecap="round"/>
+      <circle r="${r}" fill="#f7f7f2" stroke="#243d30" stroke-width="4"/>
+      ${[0, 1, 2, 3].map((i) => `<rect x="-1.5" y="${-r + 4}" width="3" height="6" fill="#243d30" transform="rotate(${i * 90})"/>`).join('')}
+      <line class="hand-h" x1="0" y1="0" x2="0" y2="${-r * 0.5}" stroke="#243d30" stroke-width="4" stroke-linecap="round"/>
+      <line class="hand-m" x1="0" y1="0" x2="0" y2="${-r * 0.78}" stroke="#243d30" stroke-width="2.5" stroke-linecap="round"/>
       <circle r="3" fill="#ff6b3d"/>
     </g>`;
 
@@ -168,9 +168,9 @@
   K.ghost = (id, x, y, cls, color) => `<g class="obj ghost ${cls}" data-obj="${id}" transform="translate(${x} ${y})">
       <g class="ghost-body">
         <path d="M0 -28 C-20 -28 -24 -10 -24 4 L-24 26 L-16 19 L-8 26 L0 19 L8 26 L16 19 L24 26 L24 4 C24 -10 20 -28 0 -28 Z" fill="${color}"/>
-        <circle cx="-8" cy="-6" r="4" fill="#0b1424"/><circle cx="8" cy="-6" r="4" fill="#0b1424"/>
-        <path d="M-6 6 q6 6 12 0" stroke="#0b1424" stroke-width="3" fill="none" stroke-linecap="round"/>
-        <path d="M3 -24 l-6 10 h5 l-2 8 l7 -11 h-5 z" fill="#ffad4a"/>
+        <circle cx="-8" cy="-6" r="4" fill="#0C1A14"/><circle cx="8" cy="-6" r="4" fill="#0C1A14"/>
+        <path d="M-6 6 q6 6 12 0" stroke="#0C1A14" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M3 -24 l-6 10 h5 l-2 8 l7 -11 h-5 z" fill="#FF9F43"/>
       </g>
     </g>`;
 
