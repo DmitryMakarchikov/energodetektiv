@@ -113,7 +113,7 @@ js/
 
 ## Технологии
 
-HTML5, CSS3, JavaScript без фреймворков и сборщиков, SVG, Web Audio API, Web Speech API, Pointer Events, localStorage. Скрипты подключаются обычными тегами `<script>`, поэтому игра открывается даже с флешки, без сервера.
+HTML5, CSS3, JavaScript без фреймворков и сборщиков, SVG, Web Audio API, Silero TTS (предзаписанные реплики), Pointer Events, localStorage. Скрипты подключаются обычными тегами `<script>`, поэтому игра открывается даже с флешки, без сервера.
 
 ## Авторы
 

@@ -1453,11 +1453,26 @@ html.reduce-motion .sb-map .v-scanline { animation: none; }
   box-shadow: inset 0 0 0 1px rgba(124, 255, 154, .2), inset 0 0 40px rgba(0, 0, 0, .35);
 }
 .ecp-map text { font-family: Sora, "Segoe UI", sans-serif; }
-#eco-park { fill: #10281c; stroke: rgba(124, 255, 154, .28); stroke-width: 1.5; transition: fill .3s; }
-#eco-park.is-on { fill: #1a6b3e; }
-#eco-trees { opacity: .35; transition: opacity .3s; }
-#eco-trees.is-on { opacity: 1; }
+#eco-park {
+  fill: rgba(16, 40, 28, .55);
+  stroke: rgba(124, 255, 154, .22);
+  stroke-width: 1.2;
+  transition: fill .35s ease, stroke .35s ease;
+}
+#eco-park.is-on {
+  fill: rgba(124, 255, 154, .1);
+  stroke: rgba(124, 255, 154, .48);
+}
+#eco-trees { opacity: .28; transition: opacity .35s ease; }
+#eco-trees.is-on { opacity: .92; }
+.ecp-map .ecp-guide {
+  pointer-events: none;
+  stroke: rgba(124, 255, 154, .07);
+}
+.ecp-map .ecp-sweep path { fill: rgba(124, 255, 154, .08) !important; }
+.ecp-map .ecp-sweep line { stroke: rgba(124, 255, 154, .45); stroke-width: 1.2; }
 .ecp-b { fill: #1a3326; stroke: rgba(124, 255, 154, .4); stroke-width: 1.4; }
+.ecp-school { fill: #274536; stroke: rgba(232, 245, 238, .42); stroke-width: 1.7; }
 .ecp-win { fill: #7CFF9A; opacity: .55; }
 #eco-q4 .b { fill: #3a2a18; stroke: #FF9F43; stroke-width: 1.5; transition: fill .3s, stroke .3s; }
 #eco-q4.is-on .b { fill: #163528; stroke: #7CFF9A; }
@@ -1475,16 +1490,18 @@ html.reduce-motion .sb-map .v-scanline { animation: none; }
 .ecp-zone .ecp-ring {
   fill: none;
   stroke: #7CFF9A;
-  stroke-dasharray: 5 7;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 6;
   opacity: .5;
   cursor: pointer;
-  transition: opacity .25s, stroke-dasharray .25s, filter .25s;
+  transition: opacity .25s, stroke-dasharray .25s, filter .25s, stroke-width .25s;
 }
 .ecp-rings .ecp-ring.is-on,
 .ecp-zone.is-on .ecp-ring {
   stroke-dasharray: none;
-  opacity: 1;
-  filter: drop-shadow(0 0 8px rgba(124, 255, 154, .65));
+  stroke-width: 2.2;
+  opacity: .95;
+  filter: drop-shadow(0 0 5px rgba(124, 255, 154, .5));
 }
 .ecp-rings .ecp-ring:focus-visible,
 .ecp-zone .ecp-ring:focus-visible { stroke: #fff; stroke-width: 3; }

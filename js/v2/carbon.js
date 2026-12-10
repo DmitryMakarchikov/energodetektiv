@@ -3,7 +3,7 @@
   const { el } = ED.u;
 
   function kicker() {
-    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Светофор · ПРОТОТИП';
+    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Светофор';
   }
   const LAMPS = [
     { id: 'inc', name: 'Накаливания', w: 60 },

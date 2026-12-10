@@ -4,7 +4,7 @@
   const NIGHT = 12;
 
   function kicker() {
-    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Контур · ПРОТОТИП';
+    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Контур';
   }
 
   function bag() {

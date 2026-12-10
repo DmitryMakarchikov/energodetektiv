@@ -163,6 +163,7 @@
       el('button', { type: 'button', class: 'btn btn-primary', id: 'q2-check', text: 'Проверить', onclick: () => checkSlider(item) }),
     ]);
     const range = document.getElementById('q2-range');
+    if (!range) return;
     range.addEventListener('input', () => {
       if (st.locked) return;
       st.slider = Number(range.value);

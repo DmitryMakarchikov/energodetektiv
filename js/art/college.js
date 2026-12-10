@@ -158,10 +158,11 @@
       <polygon class="beam" points="150,152 60,190 60,328 270,328 270,190" fill="#fffbe0" opacity=".12" pointer-events="none"/>
       <g class="slide-lesson">
         <rect x="62" y="188" width="206" height="140" fill="#1f4f8f"/>
-        <text x="74" y="214" font-size="16" font-weight="800" fill="#fff">Энергия ветра</text>
+        <text x="74" y="214" font-size="16" font-weight="800" fill="#fff">Связь района</text>
         <rect x="76" y="290" width="22" height="26" fill="#7CFF9A"/><rect x="106" y="270" width="22" height="46" fill="#7CFF9A"/><rect x="136" y="250" width="22" height="66" fill="#ffd34d"/>
-        <line x1="214" y1="316" x2="214" y2="252" stroke="#fff" stroke-width="3"/>
-        <path d="M214 252 l-14 -10 M214 252 l16 -4 M214 252 l-2 16" stroke="#fff" stroke-width="3"/>
+        <line x1="214" y1="316" x2="214" y2="248" stroke="#fff" stroke-width="3"/>
+        <rect x="206" y="246" width="6" height="12" fill="#fff"/><rect x="216" y="246" width="6" height="12" fill="#fff"/>
+        <circle cx="214" cy="240" r="3" fill="#ff3b3b"/>
       </g>
       <g class="slide-nosignal">
         <rect x="62" y="188" width="206" height="140" fill="#1b3fd6"/>

@@ -3,7 +3,7 @@
   const { el, fmt, plural } = ED.u;
 
   const BUFFERS = [
-    { id: 'park', name: 'Парк-буфер «Северный»', hint: 'тень и пыль у школы', x: 160, y: 100, r: 130, kwh: 1600, cool: 0.7 },
+    { id: 'park', name: 'Парк-буфер «Северный»', hint: 'тень и пыль у школы', x: 138, y: 56, r: 76, kwh: 1600, cool: 0.7 },
     { id: 'roofs', name: 'Зелёные крыши квартала №4', hint: 'меньше летнего перегрева', x: 555, y: 115, r: 140, kwh: 2100, cool: 0.8 },
     { id: 'yard', name: 'Деревья во дворах', hint: 'тень на фасады домов', x: 330, y: 155, r: 100, kwh: 900, cool: 0.4 },
     { id: 'alley', name: 'Аллея вдоль проспекта', hint: 'ветрозащита зимой', x: 390, y: 255, r: 150, kwh: 700, cool: 0.35 },
@@ -97,8 +97,8 @@
     const reduce = document.documentElement.classList.contains('reduce-motion');
     const spin = reduce ? '' : '<animateTransform attributeName="transform" type="rotate" from="0 392 255" to="360 392 255" dur="7s" repeatCount="indefinite"/>';
     return `<g class="ecp-sweep" pointer-events="none">${spin}
-      <path d="M392 255 L392 58 L512 132 Z" fill="rgba(124,255,154,.16)"/>
-      <line x1="392" y1="255" x2="392" y2="58" stroke="#7CFF9A" stroke-width="1.6"/>
+      <path d="M392 255 L392 58 L512 132 Z" fill="rgba(124,255,154,.1)"/>
+      <line x1="392" y1="255" x2="392" y2="58" stroke="#7CFF9A" stroke-width="1.2" opacity=".55"/>
     </g>`;
   }
 
@@ -121,16 +121,16 @@
           <path d="M28 0 H0 V28" fill="none" stroke="rgba(124,255,154,.07)"/>
         </pattern>
         <radialGradient id="ecoBuf" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#7CFF9A" stop-opacity=".34"/>
-          <stop offset="42%" stop-color="#7CFF9A" stop-opacity=".14"/>
-          <stop offset="78%" stop-color="#3dd968" stop-opacity=".05"/>
+          <stop offset="0%" stop-color="#7CFF9A" stop-opacity=".2"/>
+          <stop offset="48%" stop-color="#7CFF9A" stop-opacity=".1"/>
+          <stop offset="82%" stop-color="#3dd968" stop-opacity=".04"/>
           <stop offset="100%" stop-color="#7CFF9A" stop-opacity="0"/>
         </radialGradient>
       </defs>
       <rect width="760" height="460" fill="#08140f"/>
       <rect width="760" height="460" fill="url(#ecoGrid)"/>
       ${fills}
-      <path id="eco-park" class="${s.eco.park ? 'is-on' : ''}" d="M46 34 C 130 12, 236 26, 252 98 C 228 156, 112 170, 48 122 C 30 92, 28 54, 46 34 Z"/>
+      <path id="eco-park" class="${s.eco.park ? 'is-on' : ''}" d="M52 22 C 128 4, 218 14, 240 76 C 214 110, 126 116, 52 98 C 34 76, 34 40, 52 22 Z"/>
       <g id="eco-trees" class="${s.eco.park ? 'is-on' : ''}" fill="#1f7a45">
         <circle cx="78" cy="62" r="10"/><circle cx="102" cy="54" r="13"/><circle cx="128" cy="66" r="9"/>
         <circle cx="92" cy="84" r="8"/><circle cx="150" cy="78" r="11"/><circle cx="70" cy="96" r="7"/>
@@ -140,7 +140,7 @@
       <rect x="24" y="246" width="712" height="18" rx="4" fill="#0c1a14" stroke="rgba(255,159,67,.28)"/>
       <line x1="40" y1="255" x2="720" y2="255" stroke="rgba(255,159,67,.35)" stroke-dasharray="10 8"/>
       <rect x="384" y="28" width="16" height="400" rx="4" fill="#0c1a14" stroke="rgba(255,159,67,.22)"/>
-      <g class="ecp-b">
+      <g class="ecp-b ecp-school">
         <rect x="86" y="124" width="92" height="62" rx="4"/>
         <rect class="ecp-win" x="98" y="136" width="10" height="12"/>
         <rect class="ecp-win" x="116" y="136" width="10" height="12"/>
@@ -170,14 +170,13 @@
         <rect class="ecp-win" x="108" y="312" width="14" height="10"/>
         <rect class="ecp-win" x="130" y="312" width="14" height="10"/>
       </g>
-      <circle cx="392" cy="255" r="78" fill="none" stroke="rgba(124,255,154,.16)"/>
-      <circle cx="392" cy="255" r="140" fill="none" stroke="rgba(124,255,154,.12)"/>
-      <circle cx="392" cy="255" r="198" fill="none" stroke="rgba(124,255,154,.08)"/>
+      <circle class="ecp-guide" cx="392" cy="255" r="78" fill="none" stroke="rgba(124,255,154,.1)"/>
+      <circle class="ecp-guide" cx="392" cy="255" r="140" fill="none" stroke="rgba(124,255,154,.07)"/>
       <g class="ecp-rings">${rings}</g>
       ${sweep()}
       <g fill="#e8f5ee" font-size="12">
-        <rect x="78" y="168" width="64" height="16" rx="4" fill="rgba(8,20,15,.85)"/>
-        <text x="110" y="180" text-anchor="middle">Школа</text>
+        <rect x="76" y="166" width="68" height="18" rx="4" fill="rgba(8,20,15,.95)" stroke="rgba(232,245,238,.28)" stroke-width="1"/>
+        <text x="110" y="179" text-anchor="middle">Школа</text>
         <rect x="292" y="186" width="52" height="16" rx="4" fill="rgba(8,20,15,.85)"/>
         <text x="318" y="198" text-anchor="middle">Дворы</text>
         <rect x="520" y="196" width="78" height="16" rx="4" fill="rgba(8,20,15,.85)"/>

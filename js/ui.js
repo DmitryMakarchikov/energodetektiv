@@ -105,58 +105,24 @@
   /* защита от html в том, что вводит игрок */
   UI.esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  /* озвучка Искры: предгенерированные neural MP3 (edge-tts), Web Speech — запасной путь. */
-  UI.hasWebSpeech = () => 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  UI.canSpeak = () => (ED.iskraTts?.hasNeural?.() || UI.hasWebSpeech());
+  /* озвучка Искры: только Silero TTS (c3 WAV из audio/iskra). Web Speech / Piper / edge-tts — запрещены. */
+  UI.isCuratorVoice = () => window.ISKRA_TTS_MANIFEST?.engine === 'curator' && !!ED.iskraTts?.hasNeural?.();
+  UI.canSpeak = () => UI.isCuratorVoice();
   UI.voiceList = [];
-  UI.refreshVoices = () => {
-    if (!UI.hasWebSpeech()) return;
-    try { UI.voiceList = window.speechSynthesis.getVoices(); } catch (e) { UI.voiceList = []; }
-  };
-  UI.pickIskraVoice = () => {
-    const ru = UI.voiceList.filter((v) => /^ru/i.test(v.lang));
-    if (!ru.length) return null;
-    const rank = (v) => {
-      const n = (v.name || '').toLowerCase();
-      let s = 0;
-      if (/neural|natural|online/.test(n)) s += 8;
-      if (/google|microsoft/.test(n)) s += 4;
-      if (/dmitri|pavel|svetlana/.test(n)) s += 3;
-      if (v.localService) s += 1;
-      if (/espeak|robot|synthetic/.test(n)) s -= 6;
-      return s;
-    };
-    return ru.slice().sort((a, b) => rank(b) - rank(a))[0];
-  };
-  UI.speakWeb = (plain) => {
-    if (!UI.hasWebSpeech() || !plain) return;
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(plain);
-      u.lang = 'ru-RU';
-      const v = UI.pickIskraVoice();
-      if (v) u.voice = v;
-      u.rate = 0.96;
-      u.pitch = 1;
-      u.volume = 1;
-      window.speechSynthesis.speak(u);
-    } catch (e) { /* без голоса */ }
-  };
+  UI.refreshVoices = () => { /* Silero WAV — без системных голосов */ };
+  UI.pickIskraVoice = () => null;
+  UI.speakWeb = () => { /* запрещено: только Silero TTS */ };
   UI.speak = (text) => {
     if (!text || !store().settings.voice || !UI.canSpeak()) return;
     const plain = ED.iskraTts?.normalize ? ED.iskraTts.normalize(text) : String(text).replace(/[«»"„"]/g, '').trim();
     if (!plain) return;
     /* сначала глушим прошлую дорожку — иначе при рестарте/подсказке старый WAV продолжает играть */
     UI.hush();
-    if (ED.iskraTts?.play?.(text)) return;
-    /* при озвучке куратора Web Speech (=«старый» голос) не включаем */
-    const eng = window.ISKRA_TTS_MANIFEST?.engine;
-    if (eng === 'curator') return;
-    UI.speakWeb(plain);
+    /* нет файла в манифесте — молчим, чужой голос не подставляем */
+    ED.iskraTts?.play?.(text);
   };
   UI.hush = () => {
     try { ED.iskraTts?.stop?.(); } catch (e) { /* ничего */ }
-    try { if (UI.hasWebSpeech()) window.speechSynthesis.cancel(); } catch (e) { /* ничего */ }
   };
   UI.toggleVoice = ({ sample = false } = {}) => {
     if (!UI.canSpeak()) return false;
@@ -977,10 +943,6 @@
       if (store().settings.sound) ED.sound.play('click');
     });
 
-    if (UI.canSpeak()) {
-      UI.refreshVoices();
-      window.speechSynthesis.addEventListener('voiceschanged', UI.refreshVoices);
-    }
   };
 
   ED.ui = UI;

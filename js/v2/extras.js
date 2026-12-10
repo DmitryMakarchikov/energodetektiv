@@ -1,5 +1,5 @@
 /* Полевые протоколы лаборатории: светофор сети, шторм, микросеть, рейтинг.
-   Вслух — только фразы из каталога куратора. Подсказка на экране остаётся текстом, если файла нет. */
+   Вслух — только фразы из каталога Silero TTS (WAV). Подсказка на экране остаётся текстом, если файла нет. */
 (function (ED) {
   const { el } = ED.u;
 
@@ -10,7 +10,7 @@
   }
 
   function kicker(tag) {
-    if (ED.v2) ED.v2._kicker = `ЭС-02 · ${tag} · ПРОТОТИП`;
+    if (ED.v2) ED.v2._kicker = `ЭС-02 · ${tag}`;
   }
 
   const heard = {};
@@ -246,147 +246,7 @@
     });
   }
 
-  function microBag() {
-    const s = ED.v2.state();
-    if (!s.micro || typeof s.micro !== 'object') s.micro = { p: 2, t: 1, b: 2 };
-    ['p', 't', 'b'].forEach((k) => { s.micro[k] = Math.max(0, Math.min(8, Number(s.micro[k]) || 0)); });
-    return s;
-  }
-
-  function simulate(m) {
-    const slots = [
-      { name: 'Утро', dem: 14, sol: 2 },
-      { name: 'День', dem: 15, sol: 5 },
-      { name: 'Вечер', dem: 20, sol: 1 },
-      { name: 'Ночь', dem: 12, sol: 0 },
-    ];
-    let store = 0;
-    const cap = m.b * 6;
-    let served = 0;
-    let need = 0;
-    const rows = slots.map((slot) => {
-      const gen = m.p * slot.sol + m.t * 3;
-      let used = Math.min(gen, slot.dem);
-      let left = gen - used;
-      let gap = slot.dem - used;
-      if (gap && store) {
-        const take = Math.min(gap, store);
-        store -= take;
-        used += take;
-        gap -= take;
-      }
-      if (left && store < cap) store += Math.min(left, cap - store);
-      served += used;
-      need += slot.dem;
-      return { name: slot.name, dem: slot.dem, gen, gap, store };
-    });
-    return { rows, cover: need ? served / need : 0, cap };
-  }
-
-  function openMicro() {
-    kicker('Контур');
-    const m = microBag().micro;
-    const sim = simulate(m);
-    const pct = Math.round(sim.cover * 100);
-    const rows = sim.rows.map((r) => `<div class="v2-stat"><span>${esc(r.name)}</span><b class="${r.gap ? 'heat' : ''}">${r.gap ? `−${r.gap}` : 'закрыто'}</b></div>`).join('');
-    const step = (key, label, val) => `<div class="v2-row"><div class="meta"><strong>${label}</strong><span>${val}</span></div><span class="v2-step"><button type="button" class="btn btn-sm" data-k="${key}" data-d="-1" aria-label="Меньше">−</button><b>${val}</b><button type="button" class="btn btn-sm" data-k="${key}" data-d="1" aria-label="Больше">+</button></span></div>`;
-    const mood = pct >= 85 ? 'happy' : 'worried';
-    ED.v2.openShell('Микросеть района', `
-      <p class="v2-kicker">Кибер-роща · полевое досье · сутки контура</p>
-      <div class="v2-layout">
-        <div class="v2-panel">
-          <h3>Собери сутки</h3>
-          <p class="v2-lead">Панели кормят день, ветер дует все слоты, батарея переносит лишнее на вечер и ночь. Цифры учебные.</p>
-          ${step('p', 'Солнечные панели', m.p)}
-          ${step('t', 'Ветряки на кромке рощи', m.t)}
-          ${step('b', 'Накопитель, блоки', m.b)}
-          <svg class="v2-svg" viewBox="0 0 640 160" aria-hidden="true">
-            <rect width="640" height="160" fill="#08140f"/>
-            <path d="M70 110 V60" stroke="#7CFF9A" stroke-width="3"/>
-            <path d="M40 60 H100 L70 28 Z" fill="none" stroke="#FF9F43" stroke-width="3"/>
-            <circle cx="250" cy="48" r="22" fill="none" stroke="#FF9F43" stroke-width="3"/>
-            <path d="M250 22 V74 M228 48 H272" stroke="#FF9F43" stroke-width="2"/>
-            <rect x="430" y="70" width="120" height="48" rx="8" fill="#12261c" stroke="#7CFF9A" stroke-width="3"/>
-            <path d="M100 70 C 160 70 190 48 228 48" fill="none" stroke="#7CFF9A" stroke-width="2" stroke-dasharray="6 5"/>
-            <path d="M272 60 C 340 90 380 96 430 96" fill="none" stroke="#FF9F43" stroke-width="2" stroke-dasharray="6 5"/>
-            <text x="70" y="140" text-anchor="middle" fill="#9bb5a6" font-size="13">ветер ${m.t}</text>
-            <text x="250" y="140" text-anchor="middle" fill="#FF9F43" font-size="13">солнце ${m.p}</text>
-            <text x="490" y="140" text-anchor="middle" fill="#7CFF9A" font-size="13">дом + ${m.b * 6} ед.</text>
-          </svg>
-        </div>
-        <div class="v2-panel">
-          <h3>Покрытие суток</h3>
-          <div class="v2-ring" style="--p:${pct}"></div>
-          <div class="v2-ring-label"><b>${pct}%</b><span>закрыто</span></div>
-          ${rows}
-          <div class="v2-iskra">${ED.art.iskraFace(mood)}<p>Искра: одна только батарея ночь не вытянет. Дневное солнце должно успеть её наполнить.</p></div>
-        </div>
-      </div>`, {
-      foot: [el('button', { type: 'button', class: 'btn btn-primary', text: 'Закрыть контур', onclick: () => {
-        const cover = simulate(microBag().micro).cover;
-        if (cover < 0.85) { ED.ui.toast(`Покрыто ${Math.round(cover * 100)}%. Нужно хотя бы 85%.`, { ico: 'lock' }); return; }
-        grant('microgrid', Math.round(cover * 100), 'Микросеть собрана', { cover: Math.round(cover * 100) });
-        ED.v2.closeShell();
-      } })],
-    });
-    document.querySelectorAll('#v2-mod-body [data-k]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const box = microBag().micro;
-        box[b.dataset.k] = Math.max(0, Math.min(8, box[b.dataset.k] + Number(b.dataset.d)));
-        ED.v2.save();
-        try { ED.sound.play('click'); } catch (e) { /* тихо */ }
-        openMicro();
-      });
-    });
-  }
-
-  function podium(rows) {
-    const top = rows.slice(0, 3);
-    while (top.length < 3) top.push({ name: 'Место свободно', xp: 0, empty: true });
-    const order = [top[1], top[0], top[2]];
-    const places = ['2', '1', '3'];
-    return `<div class="v2-podium">${order.map((p, i) => `<div class="v2-pod${i === 1 ? ' first' : ''}"><small>${places[i]} место</small><strong>${esc(p.name)}</strong><b>${Math.round(p.xp)} XP</b></div>`).join('')}</div>`;
-  }
-
-  function openLeague() {
-    kicker('Район');
-    const people = [];
-    try {
-      (ED.store.profiles.list() || []).forEach((p) => {
-        const d = p.data || {};
-        const xp = (d.v2 && Number(d.v2.xp)) || 0;
-        const stars = (ED.caseOrder || []).reduce((a, id) => a + ((((d.cases || {})[id] || {}).stars) || 0), 0);
-        people.push({ name: (p.name || '').trim() || 'Без имени', xp, stars, you: !!p.current, note: 'этот компьютер' });
-      });
-    } catch (e) { /* без профилей */ }
-    const legends = (ED.v2data && ED.v2data.ranks) || [];
-    legends.forEach((r) => people.push({ name: r.name, xp: r.xp, stars: 0, note: r.note || 'учебный ориентир' }));
-    people.sort((a, b) => b.xp - a.xp || String(a.name).localeCompare(String(b.name), 'ru'));
-    const rows = people.map((p, i) => `<div class="v2-row ${p.you ? 'is-on' : ''}"><div class="meta"><strong>${i + 1}. ${esc(p.name)}${p.you ? ' · ты' : ''}</strong><span>${esc(p.note)}${p.stars ? ` · ★ ${p.stars}` : ''}</span></div><b>${Math.round(p.xp)} XP</b></div>`).join('');
-    const you = people.find((p) => p.you);
-    ED.v2.openShell('Рейтинг района', `
-      <p class="v2-kicker">Кибер-роща · полевое досье · доска агентства</p>
-      <div class="v2-layout">
-        <div class="v2-panel">
-          <h3>Пьедестал</h3>
-          ${podium(people)}
-          <div class="v2-stat"><span>Твой опыт</span><b>${you ? Math.round(you.xp) : 0} XP</b></div>
-          <div class="v2-iskra">${ED.art.iskraFace()}<p>Искра: живые строки — детективы этого компьютера. Школы в списке — учебные ориентиры, сервера нет.</p></div>
-        </div>
-        <div class="v2-panel">
-          <h3>Полная доска</h3>
-          <p class="v2-lead">Опыт копится в профиле и никуда не уходит.</p>
-          ${rows || '<p class="v2-note">Пока пусто: начни дело, и опыт появится в строке.</p>'}
-        </div>
-      </div>`, {
-      foot: [el('button', { type: 'button', class: 'btn btn-primary', text: 'К арсеналу', onclick: () => ED.v2.closeShell() })],
-    });
-  }
-
-  function publish(id, open) {
-    if (ED.v2 && typeof ED.v2.register === 'function') ED.v2.register(id, { open });
-  }
-
+  /* микросеть — только js/v2/microgrid.js; кнопки района открывают зарегистрированный модуль */
   function bindDistrict() {
     const map = [
       ['v-storm-open', 'storm'],
@@ -415,11 +275,7 @@
     });
   }
 
-  publish('carbon', openCarbon);
-  publish('storm', openStorm);
-  publish('microgrid', openMicro);
-  publish('league', openLeague);
-  publish('leaderboard', openLeague);
+  /* carbon/storm/microgrid/leaderboard — в своих файлах; не перерегистрируем */
   function bootExtras() { bindDistrict(); ensureEntry(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootExtras, { once: true });
   else bootExtras();

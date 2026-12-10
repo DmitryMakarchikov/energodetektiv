@@ -288,8 +288,12 @@
     if (s.verdict.answers[c.id]) return;
     const good = choice === c.answer;
     s.verdict.answers[c.id] = choice;
-    s.xp += good ? GAIN_OK : GAIN_TRY;
-    ED.v2.save();
+    const gain = good ? GAIN_OK : GAIN_TRY;
+    if (ED.v2.addXp) ED.v2.addXp(gain);
+    else {
+      s.xp = Math.max(0, (Number(s.xp) || 0) + gain);
+      ED.v2.save();
+    }
     try { ED.sound.play(good ? 'good' : 'bad'); } catch (e) { /* тишина */ }
     render({ announce: true });
   }
@@ -303,6 +307,17 @@
     cueCase();
   }
 
+  function verdictAward(answers) {
+    let n = 0;
+    const cases = (ED.v2data && ED.v2data.cases) || [];
+    Object.entries(answers || {}).forEach(([id, choice]) => {
+      const c = cases.find((x) => x.id === id);
+      if (!c) return;
+      n += choice === c.answer ? GAIN_OK : GAIN_TRY;
+    });
+    return n;
+  }
+
   async function retry() {
     let ok = true;
     try {
@@ -310,10 +325,14 @@
     } catch (e) { ok = true; }
     if (!ok) return;
     const s = ED.v2.state();
+    const spent = verdictAward(s.verdict.answers);
     s.verdict.answers = {};
-    s.xp = s.symAwarded ? 15 : 0;
     cursor = 0;
-    ED.v2.save();
+    if (ED.v2.addXp) ED.v2.addXp(-spent);
+    else {
+      s.xp = Math.max(0, (Number(s.xp) || 0) - spent);
+      ED.v2.save();
+    }
     try { ED.ui.hush(); } catch (e) { /* нет */ }
     render();
     cueCase();

@@ -3,7 +3,7 @@
   const { el } = ED.u;
 
   function kicker() {
-    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Ивент · ПРОТОТИП';
+    if (ED.v2) ED.v2._kicker = 'ЭС-02 · Ивент';
   }
   const LIMIT = 800;
   const LOADS = [

@@ -30,19 +30,18 @@
   ];
 
   const CARDS = [
-    { id: 'standby', reg: 'standby', tag: 'Ожидание', title: 'Охота на режим ожидания', desc: 'Фантомные ватты: телевизор, приставки, зарядки и умные розетки.', heat: true, glyph: 'bolt' },
-    { id: 'eco-radar', reg: 'eco', tag: 'Район', title: 'Экорадар', desc: 'Зелёные буферы, крыши и велохабы — купол чистого воздуха над кварталом.', glyph: 'radar' },
-    { id: 'calibrate', reg: 'calibrate', tag: 'Верстак', title: 'Калибровка ЭС-01', desc: 'Термооптика, фильтр ложных тревог, батарея и сенсор CO₂.', glyph: 'cross' },
-    { id: 'quiz2', reg: 'quiz2', tag: 'Знания', title: 'Квалификация', desc: 'Ситуации про тепло, пики и экологию — с разбором Искры.', glyph: 'quiz' },
-    { id: 'climate', reg: 'climate', tag: 'Комфорт', title: 'Климат комнат', desc: 'Держи температуру близко к цели и не грей улицу.', heat: true, glyph: 'temp' },
-    { id: 'peak', reg: 'peak', tag: 'Сеть', title: 'Пик нагрузки', desc: 'Уведи стирку и зарядку с вечернего окна 17:00–21:00.', heat: true, glyph: 'peak' },
-    { id: 'false-alarm', reg: 'verdict', tag: 'Улики', title: 'Ложная тревога', desc: 'Сканер кричит. Сверь показания с тем, как прибор работает на самом деле.', glyph: 'eye' },
-    { id: 'symbiosis', reg: 'symbiosis', tag: 'Симбиоз', title: 'Энергосимбиоз', desc: 'Тепло пекарни и дата-центра — школе, теплице и домам.', heat: true, glyph: 'link' },
-    { id: 'teacher', reg: 'teacher2', tag: 'Класс', title: 'Пульт педагога', desc: 'Код класса, пакеты сценариев и детективы этого компьютера.', glyph: 'board' },
-    { id: 'carbon', reg: 'carbon', tag: 'Светофор', title: 'Углеродный светофор', desc: 'Когда ватт зелёный, а когда сеть сидит на грязном пике.', stub: true, glyph: 'light', also: ['carbon-light'] },
-    { id: 'storm', reg: 'storm', tag: 'Ивент', title: 'Шторм в сети', desc: 'Мороз, жара или обрыв: удержать тепло и свет в районе.', stub: true, heat: true, glyph: 'storm' },
-    { id: 'microgrid', reg: 'microgrid', tag: 'Контур', title: 'Микросеть', desc: 'Солнце, ветер и накопитель на одном дворе. Песочница контура.', stub: true, glyph: 'grid' },
-    { id: 'leaderboard', reg: 'league', tag: 'Район', title: 'Рейтинг района', desc: 'Детективы класса и этого компьютера — кто копит опыт.', glyph: 'cup' },
+    { id: 'eco-radar', reg: 'eco', tag: 'Район', title: 'Экорадар', desc: 'Размещение зелёных буферов и оценка качества воздуха в квартале.', glyph: 'radar' },
+    { id: 'calibrate', reg: 'calibrate', tag: 'Сканер', title: 'Калибровка ЭС-01', desc: 'Настройка термооптики, фильтра ложных тревог и датчика CO₂.', glyph: 'cross' },
+    { id: 'quiz2', reg: 'quiz2', tag: 'Проверка', title: 'Квалификация', desc: 'Контрольные ситуации по теплу, нагрузке и экологии.', glyph: 'quiz' },
+    { id: 'climate', reg: 'climate', tag: 'Комфорт', title: 'Климат помещений', desc: 'Поддержание заданной температуры без обогрева улицы.', heat: true, glyph: 'temp' },
+    { id: 'peak', reg: 'peak', tag: 'Сеть', title: 'Пик нагрузки', desc: 'Перенос энергоёмких приборов за пределы интервала 17:00–21:00.', heat: true, glyph: 'peak' },
+    { id: 'false-alarm', reg: 'verdict', tag: 'Вердикт', title: 'Ложная тревога', desc: 'Сопоставление показаний сканера с назначением прибора.', glyph: 'eye' },
+    { id: 'symbiosis', reg: 'symbiosis', tag: 'Симбиоз', title: 'Энергосимбиоз', desc: 'Передача избыточного тепла пекарни и дата-центра потребителям района.', heat: true, glyph: 'link' },
+    { id: 'teacher', reg: 'teacher2', tag: 'Класс', title: 'Панель педагога', desc: 'Журнал класса и результаты расследований.', glyph: 'board' },
+    { id: 'carbon', reg: 'carbon', tag: 'Сеть', title: 'Углеродный светофор', desc: 'Оценка периода, когда потребление опирается на более чистую генерацию.', glyph: 'light', also: ['carbon-light'] },
+    { id: 'storm', reg: 'storm', tag: 'Режим', title: 'Шторм в сети', desc: 'Сохранение тепла и освещения района при морозе, жаре или обрыве.', heat: true, glyph: 'storm' },
+    { id: 'microgrid', reg: 'microgrid', tag: 'Контур', title: 'Микросеть', desc: 'Солнечная генерация, вышка связи и накопитель на одном контуре.', glyph: 'grid' },
+    { id: 'leaderboard', reg: 'league', tag: 'Рейтинг', title: 'Рейтинг района', desc: 'Сводные результаты детективов класса.', glyph: 'cup' },
   ];
 
   const GLYPH = {
@@ -295,20 +294,22 @@
         <svg class="v2-svg" viewBox="0 0 640 280" role="img" aria-label="Схема микросети">
           <rect width="640" height="280" fill="#08140f"/>
           <path d="M40 200 H600" stroke="rgba(124,255,154,.25)" stroke-width="2"/>
-          <path d="M120 200 V120" stroke="#7CFF9A" stroke-width="3"/>
-          <path d="M90 120 H150 L120 78 Z" fill="none" stroke="#FF9F43" stroke-width="3"/>
+          <path d="M120 200 V78" stroke="#d5dbe2" stroke-width="4"/>
+          <rect x="108" y="78" width="8" height="16" fill="#eef2f6"/>
+          <rect x="124" y="78" width="8" height="16" fill="#eef2f6"/>
+          <circle class="tower-beacon" cx="120" cy="70" r="4" fill="#ff3b3b"/>
           <circle cx="300" cy="86" r="26" fill="none" stroke="#FF9F43" stroke-width="3"/>
           <path d="M300 52 V120 M274 86 H326" stroke="#FF9F43" stroke-width="2"/>
           <rect x="430" y="130" width="90" height="70" rx="6" fill="#12261c" stroke="#7CFF9A" stroke-width="3"/>
-          <path d="M120 120 C 200 120, 230 86, 274 86" fill="none" stroke="#7CFF9A" stroke-width="2" stroke-dasharray="6 5"/>
+          <path d="M120 94 C 200 110, 230 86, 274 86" fill="none" stroke="#7CFF9A" stroke-width="2" stroke-dasharray="6 5"/>
           <path d="M326 110 C 380 140, 400 150, 430 160" fill="none" stroke="#FF9F43" stroke-width="2" stroke-dasharray="6 5"/>
-          <text x="120" y="230" text-anchor="middle" fill="#9bb5a6" font-size="13">ветер</text>
+          <text x="120" y="230" text-anchor="middle" fill="#9bb5a6" font-size="13">связь</text>
           <text x="300" y="230" text-anchor="middle" fill="#FF9F43" font-size="13">солнце</text>
           <text x="475" y="230" text-anchor="middle" fill="#7CFF9A" font-size="13">дом + накопитель</text>
         </svg>
         <div class="v2-panel">
           <h3>Песочница</h3>
-          <p class="v2-lead">Контур нарисован: панели, ветряк и дом уже на одной линии. Ползунки мощности появятся в следующем протоколе.</p>
+          <p class="v2-lead">Схема контура: солнечные панели, вышка связи и дом. Регуляторы мощности будут добавлены в следующем протоколе.</p>
           <div class="v2-stat"><span>Готовность схемы</span><b>каркас</b></div>
           <div class="v2-gauge-bar" style="--w:38%"><i></i></div>
           <div class="v2-iskra">${ED.art.iskraFace()}<p>Искра: лишнюю дневную генерацию лучше складывать в накопитель, а не выбрасывать в пик.</p></div>
@@ -326,7 +327,7 @@
           <div class="v2-iskra">${ED.art.iskraFace()}<p>Искра: модуль «${esc(card.title)}» уже в списке инструментов. Как только протокол подключится, карточка откроет его сама.</p></div>
         </div>
         <div class="v2-panel"><h3>Пока рядом</h3>
-          <div class="v2-stat"><span>Охота на ожидание</span><b>standby</b></div>
+          <div class="v2-stat"><span>Экорадар</span><b>район</b></div>
           <div class="v2-stat"><span>Калибровка</span><b>ЭС-01</b></div>
         </div>
       </div>`;
@@ -445,9 +446,7 @@
       V2.refreshMapTools();
       V2.refreshChips();
       try { ED.ui.hush(); } catch (e) { /* без голоса */ }
-      if (ED.ui && ED.ui.voiceCue) {
-        ED.ui.voiceCue('lab', 'Добро пожаловать в лабораторию Энергодетектива два ноль. Выбери модуль на панели.');
-      }
+      /* приветствие лаборатории куратор не записал — молчим, чужой голос не подставляем */
       const strip = $('#map-tools');
       if (strip) {
         strip.classList.add('is-focus');

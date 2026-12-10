@@ -153,14 +153,23 @@
       <text x="10" y="5">${text}</text>
     </g>`;
 
-  /* ротор ветряка: три одинаковые лопасти через 120°.
-     невидимый круг делает рамку группы симметричной — тогда CSS крутит её ровно вокруг ступицы */
-  K.rotor = (len, color = '#8fa6c9', hub = '#c9d6ea') => {
-    const blade = `M-3 0 Q-7 ${(-len * 0.55).toFixed(1)} 0 ${-len} Q6 ${(-len * 0.55).toFixed(1)} 3 0 Z`;
-    return `<g class="spin">
-      <circle r="${len}" fill="none"/>
-      ${[0, 120, 240].map((a) => `<path d="${blade}" fill="${color}" transform="rotate(${a})"/>`).join('')}
-      <circle r="${Math.max(3, len * 0.09).toFixed(1)}" fill="${hub}"/>
+  /* вышка сотовой связи: ствол, секторные антенны, красный проблесковый огонь.
+     основание группы — у земли, огонь вверху. */
+  K.tower = (h = 120) => {
+    const top = -h;
+    const ant = top + Math.max(8, h * 0.07);
+    return `<g class="cell-tower">
+      <ellipse cx="0" cy="2" rx="${(h * 0.11).toFixed(1)}" ry="3" fill="#000" opacity=".28"/>
+      <rect x="${(-h * 0.09).toFixed(1)}" y="${(-h * 0.045).toFixed(1)}" width="${(h * 0.18).toFixed(1)}" height="${(h * 0.07).toFixed(1)}" rx="1" fill="#4a5148"/>
+      <path d="M${(-h * 0.028).toFixed(1)} 0 L${(-h * 0.012).toFixed(1)} ${top.toFixed(1)} L${(h * 0.012).toFixed(1)} ${top.toFixed(1)} L${(h * 0.028).toFixed(1)} 0 Z" fill="#d5dbe2"/>
+      <path d="M${(-h * 0.012).toFixed(1)} 0 L${(-h * 0.004).toFixed(1)} ${top.toFixed(1)} L${(h * 0.004).toFixed(1)} ${top.toFixed(1)} L${(h * 0.008).toFixed(1)} 0 Z" fill="#9aa3ad"/>
+      <g fill="#eef2f6" stroke="#6d7680" stroke-width="${Math.max(0.4, h * 0.006).toFixed(2)}">
+        <rect x="${(-h * 0.055).toFixed(1)}" y="${ant.toFixed(1)}" width="${(h * 0.04).toFixed(1)}" height="${(h * 0.09).toFixed(1)}" rx="0.4"/>
+        <rect x="${(h * 0.015).toFixed(1)}" y="${ant.toFixed(1)}" width="${(h * 0.04).toFixed(1)}" height="${(h * 0.09).toFixed(1)}" rx="0.4"/>
+        <rect x="${(-h * 0.016).toFixed(1)}" y="${(ant - h * 0.02).toFixed(1)}" width="${(h * 0.032).toFixed(1)}" height="${(h * 0.07).toFixed(1)}" rx="0.4"/>
+      </g>
+      <circle class="tower-glow" cx="0" cy="${(top - h * 0.025).toFixed(1)}" r="${(h * 0.045).toFixed(1)}" fill="#ff2a2a" opacity=".4"/>
+      <circle class="tower-beacon" cx="0" cy="${(top - h * 0.025).toFixed(1)}" r="${(h * 0.016).toFixed(1)}" fill="#ff3b3b"/>
     </g>`;
   };
 

@@ -1,4 +1,4 @@
-/* нейро-озвучка Искры: голос куратора (2 записи: 1–12 и с 13), Web Speech — только если нет файла */
+/* озвучка Искры: Silero TTS (c3 WAV). Без Web Speech / Piper / других движков. */
 (function (ED) {
   const BASE = 'audio/iskra/';
   const manifest = window.ISKRA_TTS_MANIFEST || { files: {} };
@@ -12,18 +12,22 @@
     _plainToId: manifest.plainToId || {},
 
     normalize,
-    hasNeural: () => Object.keys(manifest.files || {}).length > 0,
+    hasNeural: () => manifest.engine === 'curator' && Object.keys(manifest.files || {}).length > 0,
 
     urlFor(text) {
+      if (manifest.engine !== 'curator') return null;
       const plain = normalize(text);
       if (!plain) return null;
       const tid = this._plainToId[plain];
-      if (!tid) return null;
+      if (!tid || !/^[0-9a-f]{12}$/.test(tid)) return null;
       const file = manifest.files[tid];
-      return file ? `${BASE}${file}?v=${cacheVer}` : null;
+      /* только точный файл куратора c3_<id>.wav; иначе молчим */
+      if (file !== `c3_${tid}.wav`) return null;
+      return `${BASE}${file}?v=${cacheVer}`;
     },
 
     stop() {
+      try { window.speechSynthesis?.cancel(); } catch (e) { /* веб-речи нет */ }
       if (this._audio) {
         try { this._audio.pause(); this._audio.currentTime = 0; } catch (e) { /* ничего */ }
         this._audio = null;
@@ -41,7 +45,6 @@
         const p = a.play();
         if (p && typeof p.then === 'function') {
           p.catch(() => {
-            /* автоплей запрещён / файл битый — снимем флаг, чтобы UI ушёл в Web Speech */
             if (this._audio === a) this._audio = null;
           });
         }

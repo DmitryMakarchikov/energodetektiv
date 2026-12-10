@@ -768,9 +768,13 @@ main { position: relative; }
 .map-wrap.is-heat .map-pin:not(.is-locked) .pin-ring { filter: drop-shadow(0 0 8px rgba(255, 159, 67, .55)); }
 .map-wrap.is-eco .eco-roof { fill: #7CFF9A !important; }
 .map-wrap.is-eco .eco-tree { filter: drop-shadow(0 0 6px rgba(124, 255, 154, .35)); }
-.map-wrap .eco-turbine .spin path { fill: #3d9a68; }
-.map-wrap .eco-turbine .spin circle:last-of-type { fill: #e7f6d8; }
-.map-wrap.is-eco .eco-turbine { filter: drop-shadow(0 0 8px rgba(124, 255, 154, .3)); }
+.tower-beacon { animation: tower-blink 1.5s steps(1, end) infinite; }
+.tower-glow { animation: tower-blink 1.5s steps(1, end) infinite; }
+@keyframes tower-blink {
+  0%, 46% { opacity: 1; }
+  50%, 100% { opacity: .12; }
+}
+.map-wrap.is-eco .eco-tower { filter: drop-shadow(0 0 8px rgba(255, 60, 60, .35)); }
 .map-wrap.is-eco .scan-route { stroke: #7CFF9A; opacity: .85; stroke-dasharray: 6 8; }
 .map-wrap.is-scan .scan-route { animation: route-dash 12s linear infinite; }
 @keyframes route-dash { to { stroke-dashoffset: -260; } }
