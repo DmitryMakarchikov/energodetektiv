@@ -374,7 +374,7 @@
     });
 
     props.push(isoTower(248, 348, 150));
-    props.push(isoTower(590, 268, 128));
+    props.push(isoTower(640, 318, 136));
     props.push(isoTower(1045, 430, 142));
 
     props.sort((a, b) => a.y - b.y);
