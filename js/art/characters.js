@@ -105,8 +105,8 @@
       <circle cx="640" cy="110" r="78" fill="url(#mn-moon)" opacity=".45"/>
       <circle cx="640" cy="110" r="34" fill="#fff6d8"/>
       <path d="M0 400 Q160 330 320 380 T640 360 T800 380 V600 H0 Z" fill="url(#mn-hill)"/>
+      ${tower(150, 470, 0.72)}${tower(390, 470, 0.58)}${tower(700, 470, 0.66)}
       ${city}
-      ${tower(150, 468, 1)}${tower(360, 468, 0.82)}${tower(700, 468, 0.92)}
       <rect x="0" y="468" width="800" height="132" fill="#08140f"/>
       <path d="M0 500 H800" stroke="#1a3a2a" stroke-width="3"/>
       <g class="sweep"><polygon points="262,538 820,230 820,560" fill="url(#mn-beam)"/></g>

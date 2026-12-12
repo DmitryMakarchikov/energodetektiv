@@ -158,7 +158,7 @@
   K.tower = (h = 220) => {
     const n = (v) => v.toFixed(1);
     const top = -h;
-    const base = h * 0.2;
+    const base = h * 0.07;
     const neck = h * 0.04;
     const sw = Math.max(1.8, h * 0.012);
     const wAt = (t) => base + (neck - base) * t;
@@ -182,7 +182,7 @@
     return `<g class="cell-tower">
       <ellipse cx="0" cy="4" rx="${n(base * 1.15)}" ry="${n(h * 0.028)}" fill="#000" opacity=".4"/>
       <rect x="${n(-h * 0.09)}" y="${n(-h * 0.045)}" width="${n(h * 0.11)}" height="${n(h * 0.07)}" rx="2" fill="#d5dde6" stroke="#7f8c9a" stroke-width="${n(sw * 0.7)}"/>
-      <path d="M${n(-base)} 0 L${n(-neck)} ${n(top)} L${n(neck)} ${n(top)} L${n(base)} 0 Z" fill="#e7eef6" stroke="#f7fafc" stroke-width="${n(sw)}" stroke-linejoin="round"/>
+      <path d="M${n(-base)} 0 L${n(-neck)} ${n(top)} L${n(neck)} ${n(top)} L${n(base)} 0 Z" fill="#b7c3cf" stroke="#e8eef4" stroke-width="${n(sw * 0.6)}" stroke-linejoin="round"/>
       <path d="${belts} ${zig}" fill="none" stroke="#d5dee8" stroke-width="${n(sw * 0.85)}" stroke-linejoin="round"/>
       <rect x="${n(-h * 0.16)}" y="${n(head)}" width="${n(h * 0.32)}" height="${n(h * 0.02)}" rx="1" fill="#f7fafc" stroke="#8b98a6" stroke-width="${n(sw * 0.4)}"/>
       <g fill="#f3f6f9" stroke="#667484" stroke-width="${n(sw * 0.45)}">

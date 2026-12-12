@@ -265,6 +265,35 @@
     };
   }
 
+  /* узкая изометрическая мачта: тот же ракурс, что у домов, рисуется в их очереди */
+  function isoTower(x, y, h = 150) {
+    const td = 8;
+    const hw = 5;
+    const gl = [x - hw, y];
+    const gf = [x, y + td];
+    const gr = [x + hw, y];
+    const gb = [x, y - td * 0.55];
+    const ul = [gl[0], gl[1] - h];
+    const uf = [gf[0], gf[1] - h];
+    const ur = [gr[0], gr[1] - h];
+    const ub = [gb[0], gb[1] - h];
+    const ay = y - h;
+    return {
+      y: y - 8,
+      html: `<g class="eco-tower">
+        <ellipse cx="${x + 4}" cy="${y + 8}" rx="14" ry="5" fill="#04110c" opacity=".4"/>
+        ${quad(gl, gf, uf, ul, '#7d8b98')}
+        ${quad(gr, gf, uf, ur, '#c5d0db')}
+        ${quad(ul, ub, ur, uf, '#e6edf3')}
+        <rect x="${x - 14}" y="${ay + 6}" width="5" height="14" rx="0.8" fill="#d5dee8" transform="rotate(-24 ${x - 11} ${ay + 13})"/>
+        <rect x="${x - 2}" y="${ay + 2}" width="4.5" height="16" rx="0.8" fill="#eef3f8"/>
+        <rect x="${x + 9}" y="${ay + 6}" width="5" height="14" rx="0.8" fill="#b7c3cf" transform="rotate(22 ${x + 11} ${ay + 13})"/>
+        <circle class="tower-glow" cx="${x}" cy="${ay - 8}" r="7" fill="#ff2a2a" opacity=".55"/>
+        <circle class="tower-beacon" cx="${x}" cy="${ay - 8}" r="3.2" fill="#ff1e1e" stroke="#fff" stroke-width="0.8"/>
+      </g>`,
+    };
+  }
+
   const tree = (x, y, r = 12) => ({
     y,
     html: `<g class="eco-tree">
@@ -344,10 +373,12 @@
       props.push(tree(tx, ty, 10 + (i % 3) * 3));
     });
 
+    props.push(isoTower(248, 348, 150));
+    props.push(isoTower(590, 268, 128));
+    props.push(isoTower(1045, 430, 142));
+
     props.sort((a, b) => a.y - b.y);
     const district = props.map((p) => p.html).join('');
-
-    const tower = (tx, ty) => `<g class="eco-tower" transform="translate(${tx} ${ty})">${ED.kit.tower(168)}</g>`;
 
     const drone = `<g class="map-drone" transform="translate(520 170)">
       <ellipse cx="0" cy="20" rx="24" ry="7" fill="#7CFF9A" opacity=".12"/>
@@ -378,7 +409,6 @@
         <ellipse cx="150" cy="320" rx="110" ry="70" fill="url(#mp-eco)"/>
       </g>
       ${district}
-      ${tower(168, 545)}${tower(560, 575)}${tower(860, 590)}
       ${drone}
       <text x="1000" y="610" font-size="14" fill="#5a7a68" letter-spacing="3">р. ЭНЕРГИЧКА</text>
       ${cases.map((c) => pin(c, compact)).join('')}
