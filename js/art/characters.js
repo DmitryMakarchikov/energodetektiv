@@ -92,7 +92,7 @@
       x += w + 6;
       n++;
     }
-    const tower = (tx, ty, s) => `<g transform="translate(${tx} ${ty}) scale(${s})">${ED.kit.tower(150)}</g>`;
+    const tower = (tx, ty, s) => `<g transform="translate(${tx} ${ty}) scale(${s})">${ED.kit.tower(230)}</g>`;
     return `<svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs>
         <linearGradient id="mn-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06140f"/><stop offset=".55" stop-color="#0C1A14"/><stop offset="1" stop-color="#1a2e22"/></linearGradient>
@@ -105,8 +105,8 @@
       <circle cx="640" cy="110" r="78" fill="url(#mn-moon)" opacity=".45"/>
       <circle cx="640" cy="110" r="34" fill="#fff6d8"/>
       <path d="M0 400 Q160 330 320 380 T640 360 T800 380 V600 H0 Z" fill="url(#mn-hill)"/>
-      ${tower(150, 270, 0.9)}${tower(250, 300, 0.7)}${tower(560, 290, 0.8)}
       ${city}
+      ${tower(150, 468, 1)}${tower(360, 468, 0.82)}${tower(700, 468, 0.92)}
       <rect x="0" y="468" width="800" height="132" fill="#08140f"/>
       <path d="M0 500 H800" stroke="#1a3a2a" stroke-width="3"/>
       <g class="sweep"><polygon points="262,538 820,230 820,560" fill="url(#mn-beam)"/></g>

@@ -153,23 +153,47 @@
       <text x="10" y="5">${text}</text>
     </g>`;
 
-  /* вышка сотовой связи: ствол, секторные антенны, красный проблесковый огонь.
-     основание группы — у земли, огонь вверху. */
-  K.tower = (h = 120) => {
+  /* Вышка как в городских играх: широкая ферма, площадка с тремя секторными
+     антеннами, тарелка и красный авиационный огонь. Основание — у земли. */
+  K.tower = (h = 220) => {
+    const n = (v) => v.toFixed(1);
     const top = -h;
-    const ant = top + Math.max(8, h * 0.07);
+    const base = h * 0.2;
+    const neck = h * 0.04;
+    const sw = Math.max(1.8, h * 0.012);
+    const wAt = (t) => base + (neck - base) * t;
+    const levels = [0.22, 0.42, 0.62, 0.8, 0.94];
+    const belts = levels.map((t) => {
+      const y = top * t;
+      const w = wAt(t);
+      return `M${n(-w)} ${n(y)} H${n(w)}`;
+    }).join(' ');
+    const steps = [0, ...levels];
+    const zig = steps.slice(0, -1).map((t, i) => {
+      const t2 = steps[i + 1];
+      const y0 = top * t;
+      const y1 = top * t2;
+      const w0 = wAt(t);
+      const w1 = wAt(t2);
+      return `M${n(-w0)} ${n(y0)} L${n(w1)} ${n(y1)} M${n(w0)} ${n(y0)} L${n(-w1)} ${n(y1)}`;
+    }).join(' ');
+    const head = top + h * 0.015;
+    const light = top - h * 0.055;
     return `<g class="cell-tower">
-      <ellipse cx="0" cy="2" rx="${(h * 0.11).toFixed(1)}" ry="3" fill="#000" opacity=".28"/>
-      <rect x="${(-h * 0.09).toFixed(1)}" y="${(-h * 0.045).toFixed(1)}" width="${(h * 0.18).toFixed(1)}" height="${(h * 0.07).toFixed(1)}" rx="1" fill="#4a5148"/>
-      <path d="M${(-h * 0.028).toFixed(1)} 0 L${(-h * 0.012).toFixed(1)} ${top.toFixed(1)} L${(h * 0.012).toFixed(1)} ${top.toFixed(1)} L${(h * 0.028).toFixed(1)} 0 Z" fill="#d5dbe2"/>
-      <path d="M${(-h * 0.012).toFixed(1)} 0 L${(-h * 0.004).toFixed(1)} ${top.toFixed(1)} L${(h * 0.004).toFixed(1)} ${top.toFixed(1)} L${(h * 0.008).toFixed(1)} 0 Z" fill="#9aa3ad"/>
-      <g fill="#eef2f6" stroke="#6d7680" stroke-width="${Math.max(0.4, h * 0.006).toFixed(2)}">
-        <rect x="${(-h * 0.055).toFixed(1)}" y="${ant.toFixed(1)}" width="${(h * 0.04).toFixed(1)}" height="${(h * 0.09).toFixed(1)}" rx="0.4"/>
-        <rect x="${(h * 0.015).toFixed(1)}" y="${ant.toFixed(1)}" width="${(h * 0.04).toFixed(1)}" height="${(h * 0.09).toFixed(1)}" rx="0.4"/>
-        <rect x="${(-h * 0.016).toFixed(1)}" y="${(ant - h * 0.02).toFixed(1)}" width="${(h * 0.032).toFixed(1)}" height="${(h * 0.07).toFixed(1)}" rx="0.4"/>
+      <ellipse cx="0" cy="4" rx="${n(base * 1.15)}" ry="${n(h * 0.028)}" fill="#000" opacity=".4"/>
+      <rect x="${n(-h * 0.09)}" y="${n(-h * 0.045)}" width="${n(h * 0.11)}" height="${n(h * 0.07)}" rx="2" fill="#d5dde6" stroke="#7f8c9a" stroke-width="${n(sw * 0.7)}"/>
+      <path d="M${n(-base)} 0 L${n(-neck)} ${n(top)} L${n(neck)} ${n(top)} L${n(base)} 0 Z" fill="#e7eef6" stroke="#f7fafc" stroke-width="${n(sw)}" stroke-linejoin="round"/>
+      <path d="${belts} ${zig}" fill="none" stroke="#d5dee8" stroke-width="${n(sw * 0.85)}" stroke-linejoin="round"/>
+      <rect x="${n(-h * 0.16)}" y="${n(head)}" width="${n(h * 0.32)}" height="${n(h * 0.02)}" rx="1" fill="#f7fafc" stroke="#8b98a6" stroke-width="${n(sw * 0.4)}"/>
+      <g fill="#f3f6f9" stroke="#667484" stroke-width="${n(sw * 0.45)}">
+        <rect x="${n(-h * 0.15)}" y="${n(head - h * 0.075)}" width="${n(h * 0.04)}" height="${n(h * 0.08)}" rx="0.8"/>
+        <rect x="${n(-h * 0.02)}" y="${n(head - h * 0.09)}" width="${n(h * 0.04)}" height="${n(h * 0.095)}" rx="0.8"/>
+        <rect x="${n(h * 0.11)}" y="${n(head - h * 0.075)}" width="${n(h * 0.04)}" height="${n(h * 0.08)}" rx="0.8"/>
       </g>
-      <circle class="tower-glow" cx="0" cy="${(top - h * 0.025).toFixed(1)}" r="${(h * 0.045).toFixed(1)}" fill="#ff2a2a" opacity=".4"/>
-      <circle class="tower-beacon" cx="0" cy="${(top - h * 0.025).toFixed(1)}" r="${(h * 0.016).toFixed(1)}" fill="#ff3b3b"/>
+      <ellipse cx="${n(h * 0.13)}" cy="${n(head + h * 0.04)}" rx="${n(h * 0.035)}" ry="${n(h * 0.045)}" fill="none" stroke="#e8eef5" stroke-width="${n(sw * 0.7)}"/>
+      <line x1="0" y1="${n(top)}" x2="0" y2="${n(light)}" stroke="#f7f9fc" stroke-width="${n(sw)}"/>
+      <circle class="tower-glow" cx="0" cy="${n(light)}" r="${n(h * 0.07)}" fill="#ff2424"/>
+      <circle class="tower-beacon" cx="0" cy="${n(light)}" r="${n(h * 0.028)}" fill="#ff1a1a" stroke="#fff" stroke-width="${n(sw * 0.4)}"/>
     </g>`;
   };
 

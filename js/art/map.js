@@ -347,7 +347,7 @@
     props.sort((a, b) => a.y - b.y);
     const district = props.map((p) => p.html).join('');
 
-    const tower = (tx, ty) => `<g class="eco-tower" transform="translate(${tx} ${ty})">${ED.kit.tower(92)}</g>`;
+    const tower = (tx, ty) => `<g class="eco-tower" transform="translate(${tx} ${ty})">${ED.kit.tower(168)}</g>`;
 
     const drone = `<g class="map-drone" transform="translate(520 170)">
       <ellipse cx="0" cy="20" rx="24" ry="7" fill="#7CFF9A" opacity=".12"/>
@@ -378,7 +378,7 @@
         <ellipse cx="150" cy="320" rx="110" ry="70" fill="url(#mp-eco)"/>
       </g>
       ${district}
-      ${tower(1100, 90)}${tower(1150, 120)}${tower(60, 60)}
+      ${tower(168, 545)}${tower(560, 575)}${tower(860, 590)}
       ${drone}
       <text x="1000" y="610" font-size="14" fill="#5a7a68" letter-spacing="3">р. ЭНЕРГИЧКА</text>
       ${cases.map((c) => pin(c, compact)).join('')}
